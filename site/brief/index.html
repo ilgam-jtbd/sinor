@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시놀 신버전 제품 브리프 · 홈·모임·여가·만남 (실물 분석 반영본)</title>
+<meta name="description" content="시놀 4대 메뉴 개편 — 고객 문제부터 화면·비즈니스 임팩트·검색 전략까지 한 번에 보는 제품 브리프">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시놀 신버전 제품 브리프 — 홈·모임·여가·만남">
+<meta property="og:description" content="고객 문제부터 화면·비즈니스 임팩트·검색 전략까지 한 번에 보는 전 직군 리뷰본 (대외비)">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&display=swap">
+<style>
+/* 실제 시놀 앱과 동일한 폰트 — 릴리즈 APK(v1.8.37) 에셋에서 추출해 사용 글자만 서브셋 후 내장.
+   FontManifest 확인: 시놀 = Paperlogy(400/500/600/700/800) + Pretendard(M/SB/B), 시럽 = Pretendard */
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/5226d49b27b9f228.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/63d3c3f1db40d4dc.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/34f636b185d4d039.woff2) format('woff2')}
+</style>
+<style>
+:root{
+  --pink:#FF2D78; --pink-d:#E01560; --pink-50:#FFEAF1; --pink-100:#FFD6E4;
+  --blue:#3D6AF2; --blue-d:#2B52CC; --blue-50:#EAF0FF;
+  --kakao:#FEE500;
+  --bg:#FFFFFF; --canvas:#F6F7F9; --card:#FFFFFF; --surface:#F3F4F6; --surface-2:#ECEEF1;
+  --ink:#1A1A1A; --ink-2:#565961; --ink-3:#9297A0;
+  --line:#EDEEF1; --line-2:#E1E3E8;
+  --ok:#16A06A; --danger:#E5484D; --warn:#C77700;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:24px;
+  --sh-sm:0 1px 2px rgba(20,22,30,.04),0 2px 6px rgba(20,22,30,.05);
+  --sh-md:0 2px 4px rgba(20,22,30,.05),0 10px 24px rgba(20,22,30,.08);
+  --sh-lg:0 10px 20px rgba(20,22,30,.10),0 28px 56px rgba(20,22,30,.14);
+  --sans:"Paperlogy","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:"Source Code Pro",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);background:#F4F5F8;color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+svg{display:block}
+a{color:inherit}
+.eb{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== logo — 시놀 두 하트(핑크·블루 그라디언트) + 워드마크 ===== */
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo .lg-fb{display:inline-flex;align-items:center;gap:7px}
+.logo .lg-fb .hearts{width:32px;height:26px}
+.logo.sm .lg-fb .hearts{width:26px;height:21px}
+.logo.lg .lg-fb .hearts{width:40px;height:33px}
+.logo .lg-fb b{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.logo.sm .lg-fb b{font-size:17px}
+.logo.lg .lg-fb b{font-size:26px}
+.logo.on-dark .lg-fb b{color:#fff}
+
+/* ===== 브리프 레이아웃 (전 직군 설명 레이어) ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sect{padding:64px 0 8px}
+.sect-hd{max-width:760px;margin-bottom:28px}
+.sect-hd .eb{color:var(--pink)}
+.sect-hd h2{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1.25}
+.sect-hd p{font-size:16px;color:var(--ink-2);margin-top:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#FF2D78 0%,#F5259A 42%,#3D6AF2 100%);color:#fff;padding:26px 0 76px}
+.hero::before{content:"";position:absolute;top:-30%;right:-10%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.32),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-40%;left:-8%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(30,40,120,.35),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hnav{display:flex;align-items:center;justify-content:space-between;padding:6px 0 44px}
+.hnav .tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+.hero h1{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1.14;margin-top:16px;max-width:820px}
+.hero h1 .u{background:linear-gradient(transparent 62%,rgba(255,255,255,.32) 0)}
+.hero .lead{font-size:18px;line-height:1.7;margin-top:20px;max-width:640px;opacity:.96}
+.hero .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.hero .chips span{font-family:var(--mono);font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);padding:8px 13px;border-radius:999px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:-.01em;transition:transform .16s,box-shadow .16s}
+.hbtn.solid{background:#fff;color:var(--pink-d);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hbtn.solid:hover{transform:translateY(-2px)}
+.hbtn.line{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hbtn.line:hover{background:rgba(255,255,255,.12)}
+
+/* 문제 3-카드 */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard2{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.pcard2::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pink),var(--blue))}
+.pcard2 .k{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--pink);letter-spacing:.06em}
+.pcard2 h3{font-size:19px;font-weight:800;margin:10px 0 8px;letter-spacing:-.02em}
+.pcard2 p{font-size:14.5px;color:var(--ink-2)}
+.quote{margin-top:26px;background:linear-gradient(135deg,#161A2B,#0F1729);color:#fff;border-radius:var(--r-xl);padding:38px 34px;position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;top:-40%;right:-6%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,120,.35),transparent 62%)}
+.quote .eb{color:#FF7AAB;position:relative}
+.quote p{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.4;margin-top:12px;position:relative}
+.quote p b{color:#FF9FC9}
+.quote .src{font-family:var(--mono);font-size:12px;opacity:.7;margin-top:16px;position:relative}
+
+/* stat 타일 */
+.statg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat2{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm)}
+.stat2 .n{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat2 .n.pink{color:var(--pink)} .stat2 .n.blue{color:var(--blue)} .stat2 .n.danger{color:var(--danger)}
+.stat2 .l{font-size:14px;font-weight:700;margin-top:8px}
+.stat2 .d{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.5}
+
+/* 레버 리스트 */
+.lever{display:flex;flex-direction:column;gap:14px}
+.lvr{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:var(--r-md);padding:20px 22px;box-shadow:var(--sh-sm)}
+.lvr.blue{border-left-color:var(--blue)}
+.lvr .big{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--pink);flex:0 0 auto;min-width:96px}
+.lvr.blue .big{color:var(--blue)}
+.lvr .t h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.lvr .t p{font-size:14px;color:var(--ink-2);margin-top:5px}
+
+/* 4대 메뉴 해법 */
+.menug{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--sh-md);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.mcard:hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+.mcard .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--pink-50)}
+.mcard.b .ico{background:var(--blue-50)}
+.mcard .ico svg{width:28px;height:28px;stroke:var(--pink);stroke-width:1.9;fill:none}
+.mcard.b .ico svg{stroke:var(--blue)}
+.mcard h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.mcard .role{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--pink);margin-top:4px}
+.mcard.b .role{color:var(--blue)}
+.mcard .desc{font-size:14.5px;color:var(--ink-2);margin-top:12px}
+.mcard .kv{margin-top:16px;border-top:1px dashed var(--line-2);padding-top:14px;display:flex;flex-direction:column;gap:9px}
+.mcard .kv div{display:flex;gap:10px;font-size:13.5px}
+.mcard .kv .kk{flex:0 0 76px;color:var(--ink-3);font-weight:700}
+.mcard .kv .vv{color:var(--ink);flex:1}
+
+/* 프로토타입 스테이지 (기존 유지) */
+.protostage{background:linear-gradient(180deg,#EEF0F3,#E7EAEF);border-radius:var(--r-xl);padding:34px 16px 40px;margin-top:8px}
+.protostage .phd{text-align:center;margin-bottom:8px}
+.protostage .phd .eb{color:var(--pink)}
+.protostage .phd h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.protostage .phd p{font-size:14px;color:#6B7078;margin-top:6px}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:5px;margin-top:16px;gap:3px;box-shadow:var(--sh-sm)}
+.toggle button{padding:10px 24px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-3);transition:.2s}
+.toggle button.on{background:var(--pink);color:#fff}
+.tapnote{text-align:center;color:#8A8F98;font-size:11.5px;margin-top:12px;font-family:var(--mono);letter-spacing:.03em}
+.frames{display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:26px}
+
+.phone{width:392px;max-width:100%;height:812px;background:var(--bg);border-radius:44px;border:11px solid #101216;box-shadow:var(--sh-lg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:128px;height:30px;background:#101216;border-radius:0 0 18px 18px;z-index:60}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;background:var(--canvas)}
+.screen::-webkit-scrollbar{width:0}
+.view{display:none}.view.on{display:block}
+.view.on>*{animation:rise .34s cubic-bezier(.2,.7,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.03s}.view.on>*:nth-child(3){animation-delay:.06s}
+.view.on>*:nth-child(4){animation-delay:.09s}.view.on>*:nth-child(n+5){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on>*{animation:none}}
+
+.apphead{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:40px 18px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.hh-title{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.hicons{display:flex;align-items:center;gap:16px}
+.ic-btn{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink-2);font-size:11px;font-weight:600;position:relative}
+.ic-btn svg{width:23px;height:23px;stroke:var(--ink);stroke-width:1.7;fill:none}
+.ic-btn .dot{position:absolute;top:-2px;right:6px;width:7px;height:7px;border-radius:999px;background:var(--pink);border:1.5px solid #fff}
+
+.searchbar{margin:14px 18px 4px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--ink-3);display:flex;align-items:center;gap:10px;font-weight:500}
+.searchbar svg{width:20px;height:20px;stroke:var(--ink-3);stroke-width:2;fill:none;flex:0 0 auto}
+
+.sec{padding:22px 18px 4px;position:relative}
+.sec .eb{color:var(--pink);margin-bottom:6px;display:block}
+.sec h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sec .subttl{font-size:13.5px;color:var(--ink-3);margin-top:3px}
+.seclink{position:absolute;right:18px;bottom:6px;font-size:13px;color:var(--ink-3);font-weight:700}
+
+.img-slot{position:relative;background:linear-gradient(135deg,var(--pink-50),var(--blue-50));background-size:cover;background-position:center;overflow:hidden}
+.img-slot img{width:100%;height:100%;object-fit:cover;display:block}
+
+.today{display:flex;gap:12px;overflow-x:auto;padding:10px 18px 16px;scroll-snap-type:x mandatory}
+.today::-webkit-scrollbar{height:0}
+.tcard{scroll-snap-align:start;flex:0 0 84%;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);background:var(--card);border:1px solid var(--line)}
+.tcard .tph{height:128px}
+.tcard .tb{padding:13px 15px}
+.tcard .tb .eb{color:var(--pink)}
+.tcard .tb h3{font-size:16px;font-weight:800;margin-top:5px;letter-spacing:-.01em}
+.tcard .tb p{font-size:13px;color:var(--ink-2);margin-top:3px}
+
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:8px 18px 4px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 8px;text-align:center;box-shadow:var(--sh-sm);transition:.16s}
+.qcard:active{transform:scale(.96)}
+.qcard .qi{width:30px;height:30px;margin:0 auto;stroke:var(--pink);stroke-width:1.8;fill:none}
+.qcard .lb{font-size:15px;font-weight:800;margin-top:8px;color:var(--ink)}
+.qcard .dc{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin:10px 18px;box-shadow:var(--sh-sm);overflow:hidden;transition:.16s}
+.card:active{transform:scale(.99);box-shadow:var(--sh-md)}
+.card .thumb{height:140px;position:relative}
+.pill{position:absolute;top:12px;left:12px;color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;z-index:2}
+.pill.pink{background:var(--pink)} .pill.blue{background:var(--blue)}
+.card .bd{padding:15px 17px}
+.card .bd h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card .meta{font-size:13.5px;color:var(--ink-2);margin-top:6px;display:flex;flex-wrap:wrap;gap:5px 13px;align-items:center}
+.card .price{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.card .price s{color:var(--ink-3)} .card .price b{color:var(--pink);font-size:19px;font-weight:800}
+.seats{color:var(--danger);font-weight:800;display:inline-flex;align-items:center;gap:5px}
+.seats::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--danger);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+.cta{display:block;width:calc(100% - 36px);margin:6px 18px 4px;background:var(--pink);color:#fff;border-radius:var(--r-md);padding:15px;font-size:16px;font-weight:800;text-align:center;min-height:52px;box-shadow:var(--sh-sm);transition:.16s;letter-spacing:-.01em}
+.cta:active{transform:scale(.98)}
+.cta.blue{background:var(--blue)} .cta.ghost{background:var(--card);color:var(--pink);border:1.5px solid var(--pink-100);box-shadow:none}
+.cta.kakao{background:var(--kakao);color:#3A2E00}
+.cta+.cta{margin-top:8px}
+
+.hrow{display:flex;gap:13px;overflow-x:auto;padding:8px 18px 16px;scroll-snap-type:x mandatory}
+.hrow::-webkit-scrollbar{height:0}
+.gcard{scroll-snap-align:start;flex:0 0 60%;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-sm)}
+.gcard .gt{height:100px}
+.gcard .gb{padding:12px 14px}
+.gcard .gb h4{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.gcard .gb .gm{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.gcard .gb .fill{margin-top:9px;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.gcard .gb .fill i{display:block;height:100%;border-radius:999px;background:var(--pink)}
+.gcard .gb .cnt{font-size:12px;color:var(--pink);font-weight:700;margin-top:6px;font-family:var(--mono)}
+
+.catgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:12px 18px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 4px;text-align:center;box-shadow:var(--sh-sm);transition:.16s}
+.cat:active{transform:scale(.95)}
+.cat svg{width:24px;height:24px;margin:0 auto;stroke:var(--blue);stroke-width:1.8;fill:none}
+.cat .l{font-size:12.5px;font-weight:700;margin-top:7px;color:var(--ink)}
+
+.lrow{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);margin:9px 18px;padding:12px 14px;box-shadow:var(--sh-sm);transition:.16s}
+.lrow:active{transform:scale(.99)}
+.lrow .av{width:48px;height:48px;border-radius:13px;flex:0 0 auto;overflow:hidden}
+.lrow .li{flex:1;min-width:0}
+.lrow .li h4{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.lrow .li p{font-size:13px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .unread{background:var(--pink);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.lrow .chev{color:var(--ink-3);font-size:20px}
+
+.stats{display:flex;gap:9px;padding:6px 18px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 8px;text-align:center;box-shadow:var(--sh-sm)}
+.stat .n{font-size:18px;font-weight:800;color:var(--pink);font-family:var(--mono);letter-spacing:-.02em}
+.stat .l{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+
+.pcard{margin:14px 18px 4px;background:var(--pink-50);border-radius:var(--r-lg);padding:18px}
+.pcard .top{display:flex;align-items:center;gap:14px}
+.pcard .pic{width:56px;height:56px;border-radius:999px;overflow:hidden;flex:0 0 auto;background:#fff}
+.pcard .pic img{width:100%;height:100%;object-fit:cover}
+.pcard h3{font-size:18px;font-weight:800}
+.pcard .sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.pcard .edit{margin-left:auto;background:var(--pink);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:800}
+.pcard .row3{display:flex;background:#fff;border-radius:var(--r-md);margin-top:14px;overflow:hidden}
+.pcard .row3 div{flex:1;text-align:center;padding:14px 6px}
+.pcard .row3 div+div{border-left:1px solid var(--line)}
+.pcard .row3 .n{font-size:16px;font-weight:800;font-family:var(--mono)}
+.pcard .row3 .l{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+.purpose{margin:11px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.purpose::before{content:"";position:absolute;top:0;left:0;bottom:0;width:5px;background:var(--pink)}
+.purpose.b::before{background:var(--blue)}
+.purpose .eb{color:var(--ink-3)}
+.purpose h3{font-size:19px;font-weight:800;margin:5px 0 7px;letter-spacing:-.02em}
+.purpose p{font-size:14px;color:var(--ink-2)}
+.purpose .go{margin-top:12px;display:inline-flex;align-items:center;gap:6px;color:var(--pink);font-weight:800;font-size:15px}
+.purpose.b .go{color:var(--blue)}
+.badge18{display:inline-block;background:var(--surface);color:var(--ink-2);font-family:var(--mono);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:10px}
+.purpose .ptop{display:flex;align-items:flex-start;gap:12px}
+.purpose .pico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:var(--pink-50);display:grid;place-items:center}
+.purpose.b .pico{background:var(--blue-50)}
+.purpose .pico svg{width:25px;height:25px;stroke:var(--pink);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.purpose.b .pico svg{stroke:var(--blue)}
+.purpose .ptop h3{margin:3px 0 0}
+.purpose .tag{font-size:13.5px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.feat3>div{background:var(--surface);border-radius:13px;padding:12px 6px;text-align:center}
+.feat3 svg{width:24px;height:24px;margin:0 auto 7px;stroke:var(--pink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.purpose.b .feat3 svg{stroke:var(--blue)}
+.feat3 b{display:block;font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.02em}
+.hlbar{margin-top:12px;background:var(--pink-50);border-radius:13px;padding:12px 14px;font-size:14px;color:var(--pink-d);font-weight:700;line-height:1.45}
+.hlbar b{font-weight:800}
+
+.trust{margin:11px 18px;background:var(--pink-50);border:1px solid var(--pink-100);border-radius:var(--r-lg);padding:18px 20px}
+.trust h3{font-size:17px;font-weight:800;color:var(--pink-d);letter-spacing:-.01em}
+.trust ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.trust li{font-size:14.5px;color:var(--ink);display:flex;gap:9px;align-items:flex-start}
+.trust li b{color:var(--pink-d)} .chk{color:var(--ok);font-weight:800;flex:0 0 auto}
+
+.review{margin:9px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 17px;box-shadow:var(--sh-sm)}
+.review .stars{color:#F5A623;font-size:14px;letter-spacing:2px}
+.review p{font-size:14.5px;color:var(--ink);margin:7px 0;line-height:1.55}
+.review .who{font-size:12.5px;color:var(--ink-3);font-family:var(--mono)}
+
+.overlay{position:absolute;inset:0;background:var(--canvas);z-index:70;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.overlay.on{transform:none}
+.ovhead{position:sticky;top:0;background:var(--bg);padding:40px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.ovhead button{font-size:23px;color:var(--ink);width:40px;height:40px}
+.ovhead h2{font-size:19px;font-weight:800}
+.ovbody{flex:1;overflow-y:auto;padding:0 0 24px}
+.mlist{display:flex;flex-direction:column;margin-top:6px}
+.mitem{display:flex;align-items:center;gap:14px;padding:16px 20px;border-top:1px solid var(--line);font-size:16px;font-weight:600}
+.mitem .e{width:24px;height:24px;stroke:var(--ink-2);stroke-width:1.8;fill:none}
+.mitem .chev{margin-left:auto;color:var(--ink-3)}
+.mitem .pt{margin-left:auto;color:var(--pink);font-weight:800;font-family:var(--mono)}
+
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line-2);padding:8px 4px calc(9px + env(safe-area-inset-bottom));z-index:50}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;color:var(--ink-3);font-size:13px;font-weight:700;min-height:50px;transition:.15s;letter-spacing:-.01em}
+.tab svg{width:25px;height:25px;stroke:var(--ink-3);stroke-width:1.8;fill:none;transition:.18s}
+.tab{position:relative}
+.tab.on{color:var(--pink)} .tab.on svg{stroke:var(--pink)}
+/* 대화방 리스트 (홈 「나에게 온 대화방」 · 모임 대화 탭 공용) */
+.croom{display:flex;align-items:center;gap:12px;margin:9px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;box-shadow:var(--sh-sm);cursor:pointer}
+.croom .cav{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;background:linear-gradient(135deg,var(--pink-50),var(--blue-50))}
+.croom .cbd{flex:1;min-width:0}
+.croom .cbd h4{font-size:16px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.croom .cbd p{margin-top:3px;font-size:13.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.croom .cmeta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.croom .ctime{font-size:11.5px;color:var(--ink-3)}
+.croom .cnum{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.croom .ctag{font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:var(--surface-2);color:var(--ink-3)}
+.croom .ctag.b{background:var(--blue-50);color:var(--blue-d)}
+
+.appwrap.off{display:none}
+.webwrap{display:none}.webwrap.on{display:flex}
+.webbar{background:#2B2E33;padding:10px 13px;display:flex;align-items:center;gap:9px}
+.webbar .u{background:#43474D;border-radius:999px;padding:6px 14px;flex:1;font-family:var(--mono);font-size:12px;color:#C8CCD2;text-align:center}
+.wtop{padding:16px 18px 0;display:flex;justify-content:center}
+.wnav{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 0}
+.wnav a{flex:1 0 33.33%;text-align:center;padding:15px 6px;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.wnav a.on{color:var(--pink)}
+.wsec{padding:20px 18px 4px}
+.wsec .eb{color:var(--pink);display:block;margin-bottom:6px}
+.wsec h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.wbanner{margin:14px 18px;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--line)}
+.wbanner .bimg{height:160px;position:relative}
+.wbanner .btag{position:absolute;top:14px;left:16px;color:#fff;z-index:2}
+.wbanner .btag .eb{opacity:.95}
+.wbanner .btag h3{font-size:20px;font-weight:800;margin-top:5px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.installrow{display:flex;gap:10px;padding:4px 18px 0}
+.installrow .st{flex:1;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-md);padding:11px;text-align:center;font-size:13px;font-weight:700;box-shadow:var(--sh-sm)}
+.installrow .st small{display:block;color:var(--ink-3);font-size:11px;font-weight:600;font-family:var(--mono)}
+.installrow a.st{text-decoration:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+.installrow a.st svg{width:18px;height:18px;fill:var(--ink);flex:0 0 auto}
+.dlwrap{margin:10px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-sm)}
+.dlapp{display:flex;align-items:center;gap:12px}
+.dlicon{width:54px;height:54px;border-radius:16px;background:var(--pink-50);display:grid;place-items:center;flex:0 0 auto}
+.dlicon svg{width:32px;height:26px}
+.dlname b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.dlname span{display:block;font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.dlbtns{display:flex;gap:9px;margin-top:15px}
+.dlbtns a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:12px 8px;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:-.02em}
+.dlbtns a svg{width:20px;height:20px;fill:#fff;flex:0 0 auto}
+.dlbtns a small{display:block;font-size:10px;font-weight:600;opacity:.72;font-family:var(--mono);letter-spacing:0}
+.dlnote{margin-top:12px;font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.wfoot{margin-top:20px;border-top:1px solid var(--line);padding:18px}
+.wfoot .fl{display:flex;flex-wrap:wrap;gap:11px 16px}
+.wfoot .fl a{font-size:13px;color:var(--ink-2);text-decoration:none;font-weight:600}
+.wfoot .cp{margin-top:13px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+/* 웹뷰 재구성 v2 — 매출 우선 IA */
+.whero{margin:14px 18px 0;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-md)}
+.whero .bimg{height:172px;position:relative}
+.whero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,26,.12) 0%,rgba(20,8,26,.68) 100%);z-index:1}
+.whero .htx{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;z-index:2}
+.whero .htx .eb{opacity:.96;color:#fff}
+.whero .htx h2{font-size:22px;font-weight:800;margin-top:6px;line-height:1.3;text-shadow:0 1px 12px rgba(0,0,0,.5);text-wrap:balance}
+.herobtns{display:flex;gap:9px;margin:11px 18px 0}
+.herobtns a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--r-md);padding:13px 8px;font-size:15.5px;font-weight:800;text-decoration:none;letter-spacing:-.01em;min-height:56px;box-shadow:var(--sh-sm)}
+.herobtns a small{font-size:11px;font-weight:600;opacity:.85;font-family:var(--mono);letter-spacing:0}
+.herobtns a.p{background:var(--pink);color:#fff}
+.herobtns a.s{background:var(--blue);color:#fff}
+.herohint{font-size:12.5px;color:var(--ink-3);text-align:center;margin:10px 18px 0;line-height:1.5}
+.goaltag{display:inline-flex;align-items:center;gap:7px;margin:2px 18px 0;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--surface);border-radius:999px;padding:6px 13px}
+.goaltag .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);flex:0 0 auto}
+.goaltag b{color:var(--pink-d)}
+.goaltag.app .dot{background:var(--blue)} .goaltag.app b{color:var(--blue-d)}
+.goaltag.lead .dot{background:var(--ok)} .goaltag.lead b{color:var(--ok)}
+.purpose.clk{cursor:pointer}
+#webwrap .card[onclick],#webwrap .lrow[onclick],#webwrap .purpose[onclick]{cursor:pointer}
+.empathy{margin:11px 18px 0;background:var(--card);border:1px dashed var(--pink-100);border-radius:var(--r-lg);padding:15px 16px}
+.empathy .eh{font-size:13.5px;font-weight:800;color:var(--pink-d);letter-spacing:-.01em}
+.empathy .eh span{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);font-family:var(--mono);margin-top:3px}
+.empathy .er{display:flex;gap:8px;margin-top:12px}
+.empathy .er div{flex:1;text-align:center;background:var(--pink-50);border-radius:11px;padding:11px 5px;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35;letter-spacing:-.02em}
+.sharebar{margin:14px 18px 0;background:var(--surface);border-radius:var(--r-lg);padding:16px}
+.sharebar h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.sharebar p{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+.sharebtns{display:flex;gap:9px;margin-top:13px}
+.sharebtns a{flex:1;text-align:center;border-radius:var(--r-md);padding:12px;font-size:14px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.sharebtns a.kko{background:var(--kakao);color:#3A2E00}
+.sharebtns a.sms{background:var(--card);color:var(--ink);border:1.5px solid var(--line-2)}
+.appinline{display:flex;gap:9px;margin:12px 18px 0}
+.appinline a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:12px 8px;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.appinline a svg{width:19px;height:19px;fill:#fff;flex:0 0 auto}
+.storystrip{margin:12px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 6px;box-shadow:var(--sh-sm)}
+.storystrip .sh{display:flex;flex-direction:column;gap:3px;padding:0 2px 4px}
+.storystrip .sh .eb{color:var(--pink)}
+.storystrip .sh .mo{font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+.storystrip .lrow{margin:8px 0}
+/* 웹 헤더 다운로드 칩 + 스크롤 고정 다운로드 바 (성공지표 2순위 = 앱 다운로드) */
+.wtop{justify-content:space-between;align-items:center}
+.wdl{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:800;text-decoration:none;letter-spacing:-.01em;box-shadow:var(--sh-sm)}
+.wdl svg{width:16px;height:16px;fill:#fff;flex:0 0 auto}
+.dlbar{position:absolute;left:11px;right:11px;bottom:11px;z-index:55;display:flex;align-items:center;gap:11px;background:rgba(20,22,28,.97);color:#fff;border-radius:16px;padding:12px 12px 12px 15px;box-shadow:0 12px 30px rgba(0,0,0,.28);transform:translateY(140%);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s;pointer-events:none}
+.dlbar.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.dlbar .dtx{flex:1;min-width:0;line-height:1.25}
+.dlbar .dtx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.dlbar .dtx span{display:block;font-size:11.5px;color:#C6CAD2;margin-top:2px}
+.dlbar .dgo{background:var(--pink);color:#fff;border-radius:11px;padding:11px 16px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.dlbar .dx{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:17px;line-height:1;display:grid;place-items:center}
+/* 웹 컨텍스트 토글 — 웹 단독 vs 앱 내 웹뷰(web.sinor.co.kr, 역컴파일로 확인) */
+.webctx{display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:4px;margin-top:10px}
+.webctx button{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-3);transition:.2s}
+.webctx button.on{background:var(--ink);color:#fff}
+/* 앱 내 웹뷰일 때: 브라우저 주소창 대신 앱 헤더, 설치 유도 전부 숨김 */
+.webwrap.inapp .webbar{display:none}
+.webwrap.inapp .appbar{display:flex}
+.appbar{display:none;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px}
+.appbar .bk{font-size:19px;color:var(--ink);line-height:1;width:26px}
+.appbar .ti{flex:1;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.appbar .cl{font-size:17px;color:var(--ink-3);line-height:1}
+.webwrap.inapp .wdl,.webwrap.inapp #webdlbar,.webwrap.inapp .dlwrap,.webwrap.inapp .appinline,.webwrap.inapp .sharebar{display:none!important}
+.webwrap.inapp .inappnote{display:block}
+.inappnote{display:none;margin:12px 18px;background:var(--blue-50);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--blue-d);font-weight:700;line-height:1.5}
+/* 이벤트 스트립 — 친구초대 5,000원 · 모임개설 11만P (앱 설치 + 매출 동시 레버) */
+/* 이벤트 배너 — 구글 애드 표준 「라지 모바일 배너」 320×100 (3.2:1) 비율.
+   ① 실제 광고 인벤토리와 같은 규격이라 슬롯 교체·성과 비교가 쉽습니다
+      (앱이 이미 AppLovin·Pangle·Adrop을 쓰며 이 규격을 서빙합니다)
+   ② 전폭이라 5060 가독성 기준(본문 17px 이상)을 지킬 공간이 나옵니다
+   ③ 320×50은 한글 17px에 너무 낮고, 300×250은 두 개면 홈을 잠식해 수익 카드를 밀어냅니다 */
+.evstrip{display:flex;flex-direction:column;gap:10px;margin:12px 18px 0}
+.evstrip .ev{display:flex;align-items:center;gap:14px;aspect-ratio:320/100;min-height:98px;
+  border-radius:var(--r-lg);padding:0 18px;text-decoration:none;box-shadow:var(--sh-sm)}
+.evstrip .ev.iv{background:linear-gradient(115deg,#FFE9F1 0%,#FFD6E4 100%)}
+.evstrip .ev.op{background:linear-gradient(115deg,#E9F0FF 0%,#D9E4FF 100%)}
+.evstrip .evtx{flex:1;min-width:0}
+.evstrip .evtag{display:inline-block;background:rgba(255,255,255,.9);border-radius:999px;
+  padding:3px 10px;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.evstrip .ev.iv .evtag{color:var(--pink-d)} .evstrip .ev.op .evtag{color:var(--blue-d)}
+.evstrip .ev b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  margin-top:5px;font-size:19px;font-weight:800;color:var(--ink);line-height:1.25;letter-spacing:-.03em;
+  word-break:keep-all;overflow-wrap:break-word}
+.evstrip .ev b i{font-style:normal;font-size:24px}
+.evstrip .ev.iv b i{color:var(--pink-d)} .evstrip .ev.op b i{color:var(--blue-d)}
+.evstrip .ev .cta2{flex:0 0 auto;font-size:17px;font-weight:800;white-space:nowrap;
+  background:rgba(255,255,255,.72);border-radius:999px;padding:11px 15px;min-height:48px;
+  display:inline-flex;align-items:center}
+.evstrip .ev.iv .cta2{color:var(--pink-d)} .evstrip .ev.op .cta2{color:var(--blue-d)}
+@media(max-width:380px){.evstrip .ev b{font-size:17.5px} .evstrip .ev b i{font-size:21px}
+  .evstrip .ev .cta2{font-size:15.5px;padding:11px 12px}}
+/* 맥락별 CTA 전환 — .evstrip .ev .cta2 보다 특정성이 높아야 숨김이 적용된다 */
+.evstrip .ev .ev-app{display:none}
+.webwrap.inapp .evstrip .ev .ev-web{display:none}
+.webwrap.inapp .evstrip .ev .ev-app{display:inline-flex}
+.evbig{margin:10px 18px 0;display:flex;align-items:center;gap:13px;background:var(--blue-50);border:1px solid #D9E4FF;border-radius:var(--r-lg);padding:15px 16px;text-decoration:none}
+.evbig .pt{flex:0 0 auto;background:var(--blue);color:#fff;border-radius:13px;padding:12px 14px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.evbig .tx{flex:1;min-width:0}
+.evbig .tx b{display:block;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.evbig .tx span{display:block;font-size:17px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.evbig .ch{color:var(--blue-d);font-size:20px;flex:0 0 auto}
+.startbar{display:flex;gap:8px;margin:14px 18px 0}
+.startbar .go{flex:1;background:var(--pink);color:#fff;border-radius:var(--r-md);padding:15px;font-size:16px;font-weight:800;text-align:center}
+.startbar .q{width:64px;background:var(--kakao);color:#3A2E00;border-radius:var(--r-md);display:grid;place-items:center;font-size:14px;font-weight:800}
+.note{background:#F4F6FF;border:1px solid var(--blue-50);border-radius:var(--r-md);margin:14px 18px;padding:13px 15px;font-size:13px;color:var(--blue-d);line-height:1.55}
+.note b{color:#1E2A5E}
+
+/* 매핑 표 */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
+table.map{width:100%;border-collapse:collapse;font-size:14px;background:#fff;min-width:640px}
+table.map th,table.map td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+table.map thead th{background:var(--surface);font-size:12px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+table.map tbody tr:last-child td{border-bottom:none}
+table.map td b{color:var(--pink)}
+.tag2{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--pink-50);color:var(--pink-d)}
+.tag2.b{background:var(--blue-50);color:var(--blue-d)}
+
+/* 비즈니스 임팩트 카드 */
+.bizg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.biz{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm)}
+.biz .h{display:flex;align-items:center;gap:10px}
+.biz .h .dotc{width:10px;height:10px;border-radius:3px;background:var(--pink)}
+.biz.b .h .dotc{background:var(--blue)}
+.biz h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.biz .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:14px;letter-spacing:-.02em}
+.biz ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.biz li{font-size:13.5px;color:var(--ink-2);padding-left:16px;position:relative}
+.biz li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--line-2)}
+.biz li b{color:var(--ink)}
+
+.metricrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm)}
+.mbox.warn{background:#FFF8EE;border-color:#F5E2BE}
+.mbox h4{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.mbox h4 .pip{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ok);color:#fff}
+.mbox.warn h4 .pip{background:var(--warn)}
+.mbox ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.mbox li{font-size:14px;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:9px}
+.mbox li:last-child{border-bottom:none;padding-bottom:0}
+.mbox li b{color:var(--ink);font-weight:700}
+.mbox li .v{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+
+.events{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.evt{background:#0F1729;color:#fff;border-radius:var(--r-md);padding:14px 18px;font-family:var(--mono);font-size:13px;flex:1;min-width:200px}
+.evt b{color:#FF9FC9;font-weight:700}
+.evt small{display:block;color:#9AA3C0;font-family:var(--sans);font-size:12px;margin-top:5px;letter-spacing:0}
+
+/* 직군별 가이드 */
+.roleg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm);border-top:4px solid var(--pink)}
+.role:nth-child(2){border-top-color:var(--blue)}
+.role:nth-child(3){border-top-color:#7A5AF5}
+.role:nth-child(4){border-top-color:var(--ok)}
+.role:nth-child(5){border-top-color:var(--warn)}
+.role .who{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+.role h4{font-size:18px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.role p{font-size:14px;color:var(--ink-2);margin-top:10px}
+.role .look{margin-top:12px;font-size:13px;color:var(--pink);font-weight:700}
+
+/* 다음 단계 타임라인 */
+.steps{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line-2);margin-left:8px}
+.step{position:relative;padding:0 0 26px 28px}
+.step::before{content:"";position:absolute;left:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--pink)}
+.step.blue::before{border-color:var(--blue)}
+.step.gray::before{border-color:var(--ink-3)}
+.step h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.step p{font-size:14px;color:var(--ink-2);margin-top:5px}
+.step .cond{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11.5px;font-weight:700;background:var(--pink-50);color:var(--pink-d);padding:4px 11px;border-radius:999px}
+
+.callout{background:linear-gradient(135deg,#0F1729,#161A2B);color:#fff;border-radius:var(--r-xl);padding:34px;margin-top:24px;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;top:-30%;right:-4%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(61,106,242,.4),transparent 62%)}
+.callout .eb{color:#8FB0FF;position:relative}
+.callout h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:10px;position:relative}
+.callout p{font-size:15.5px;opacity:.92;margin-top:12px;position:relative;max-width:720px}
+
+footer.pg{background:#0F1116;color:#C8CCD2;margin-top:72px;padding:44px 0 40px}
+footer.pg .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+footer.pg .conf{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+footer.pg .conf span{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid #2A2E38}
+footer.pg .c-ok{color:#4ADE9B;border-color:#1E4A38}
+footer.pg .c-likely{color:#8FB0FF;border-color:#22345E}
+footer.pg .c-est{color:#F5C77E;border-color:#4A3A1E}
+footer.pg small{display:block;font-size:12px;color:#7B818D;margin-top:16px;line-height:1.7;max-width:640px}
+footer.pg .r b{color:#fff}
+
+@media(max-width:900px){
+  .pgrid,.statg,.bizg,.roleg{grid-template-columns:1fr 1fr}
+  .menug{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+}
+@media(max-width:560px){
+  .sect{padding:44px 0 4px}
+  .sect-hd h2{font-size:24px}
+  .pgrid,.statg,.bizg,.roleg,.metricrow{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .hero .lead{font-size:16px}
+  .quote p{font-size:20px}
+  .phone{height:740px;border-radius:36px}
+  .lvr{flex-direction:column;gap:8px}
+  .lvr .big{min-width:0}
+}
+
+/* ===== v4 추가: 우측 기획주석 패턴 ===== */
+.protogrid{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:30px;justify-content:center;align-items:start;margin-top:26px}
+@media(max-width:900px){.protogrid{grid-template-columns:1fr;gap:22px}.protogrid .phone{margin:0 auto}}
+.annos{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.anno-guide{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-sm)}
+.anno-guide .eb{color:var(--pink);display:block;margin-bottom:8px}
+.anno-guide h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.anno-guide p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.issuebox{background:#FFF8EE;border:1px solid #F5E2BE;border-radius:var(--r-lg);padding:16px 18px}
+.issuebox .ttl{font-size:14px;font-weight:800;color:var(--warn);display:flex;align-items:center;gap:7px}
+.issuebox ul{list-style:none;margin-top:11px;display:flex;flex-direction:column;gap:9px}
+.issuebox li{font-size:13px;color:var(--ink);line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.issuebox li .ck{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--warn);color:#fff;padding:2px 7px;border-radius:999px;flex:0 0 auto;margin-top:1px}
+.annostep{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--sh-sm);display:flex;gap:13px;align-items:flex-start}
+.annostep .num{width:26px;height:26px;border-radius:50%;background:var(--pink);color:#fff;font-family:var(--mono);font-size:13px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.annostep.b .num{background:var(--blue)}
+.annostep .as-t h5{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.annostep .as-t p{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.annostep .as-t .tag2{margin-top:7px}
+.expect{background:var(--blue-50);border:1px solid #CFE0FF;border-radius:var(--r-md);padding:12px 15px;font-size:13px;color:var(--blue-d);font-weight:600;display:flex;gap:8px;align-items:center}
+.expect b{color:#1E2A5E}
+
+
+/* v5: 실측 티커(가짜 활동 대신 실측 회전) */
+.ticker{margin-top:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:12px;padding:11px 16px;overflow:hidden;position:relative;height:44px}
+.ticker .tk{position:absolute;inset:11px 16px;font-family:var(--mono);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker .tk.on{opacity:1;transform:none}
+.ticker .tk b{color:#FFE3F0}
+/* v5: 검색·발견 채널 카드 */
+.chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.chgrid{grid-template-columns:1fr}}
+.chc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-sm);border-top:4px solid var(--blue)}
+.chc.warn{border-top-color:var(--warn)} .chc.risk{border-top-color:var(--danger)} .chc.ok{border-top-color:var(--ok)}
+.chc .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chc h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.chc .st{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blue-50);color:var(--blue-d)}
+.chc.warn .st{background:#FFF3DD;color:var(--warn)} .chc.risk .st{background:#FDE8E8;color:var(--danger)} .chc.ok .st{background:#E2F6EC;color:var(--ok)}
+.chc .diag{font-size:13.5px;color:var(--ink-2);margin-top:9px}
+.chc .act{margin-top:12px;border-top:1px dashed var(--line-2);padding-top:11px;font-size:13.5px}
+.chc .act b{color:var(--ink)}
+.chc .own{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:8px}
+/* v5: 웹 FAQ 블록(AEO 자리) */
+.faq{margin:11px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.faq .fq{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:700}
+.faq .fq small{display:block;font-weight:500;color:var(--ink-2);margin-top:5px;font-size:13px}
+.faq .fq:last-child{border-bottom:none}
+.schema-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;background:var(--blue-50);color:var(--blue-d);padding:3px 9px;border-radius:999px;margin:0 18px 4px}
+
+
+/* v7: 실제 시놀 만남 이미지 3장 그리드 */
+.simg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:11px 18px 4px}
+.simg3 figure{margin:0;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-sm)}
+.simg3 figure .im{height:82px;background:linear-gradient(135deg,var(--pink-50),var(--blue-50))}
+.simg3 figure img{width:100%;height:100%;object-fit:cover;display:block}
+.simg3 figcaption{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;padding:7px 4px;letter-spacing:-.01em}
+.srcnote{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-align:center;margin:2px 18px 0}
+
+
+/* v8: 마이페이지 실물(시럽 앱 「내 정보」) */
+.myhead{justify-content:space-between}
+.myhead .myicons{display:flex;gap:18px}
+.myhead .myicons .ic-btn svg{stroke:var(--ink)}
+.pcard .row3 .mi{font-size:20px;line-height:1}
+.pcard .row3 .l{font-size:12.5px;color:var(--ink-2);margin-top:6px;font-weight:600}
+.pcard .row3 .n{font-size:15px;font-weight:800;margin-top:3px;font-family:var(--sans)}
+.mybanner{margin:12px 18px;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(120deg,#DCE9FF,#EAF2FF);display:flex;align-items:center;padding:16px 18px;position:relative;box-shadow:var(--sh-sm)}
+.mybanner .mbtxt{flex:1;z-index:2}
+.mybanner .mbtxt .logo b{color:var(--ink)}
+.mybanner .mbtxt h3{font-size:18px;font-weight:800;margin-top:8px;letter-spacing:-.02em;line-height:1.3}
+.mybanner .mbtxt h3 b{color:var(--blue-d)}
+.mybanner .mbtxt p{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.mybanner .mbimg{font-size:40px;flex:0 0 auto;opacity:.9}
+.mysec{padding:20px 18px 4px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.mygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;padding:12px 18px}
+.myq{background:var(--surface);border-radius:var(--r-lg);padding:20px 8px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:.16s}
+.myq:active{transform:scale(.96)}
+.myq .mqi{font-size:34px;line-height:1}
+.myq .mql{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+
+
+/* v9: 대화 모임/1:1 2탭 (대표 요구) */
+.chattabs{display:flex;gap:0;margin:6px 18px 8px;border-bottom:1.5px solid var(--line)}
+.cht{flex:1;padding:12px 0;font-size:15px;font-weight:700;color:var(--ink-3);position:relative;letter-spacing:-.01em}
+.cht.on{color:var(--pink)}
+.cht.on::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:2.5px;background:var(--pink);border-radius:2px}
+.cht .cdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-left:6px;vertical-align:middle}
+.cht.on .cdot{display:none}
+.chatpane{display:none} .chatpane.on{display:block}
+
+
+/* v10: 대화 필터 칩 + 방 성격 뱃지 (모임 탭 하위 구분) */
+.chips-row{display:flex;gap:7px;padding:4px 18px 10px;overflow-x:auto}
+.chips-row::-webkit-scrollbar{height:0}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-2);transition:.15s}
+.chip.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.rtag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:-.01em}
+.rtag.club{background:var(--surface-2);color:var(--ink-2)}
+.rtag.trip{background:var(--blue-50);color:var(--blue-d)}
+.rtag.meet{background:var(--pink-50);color:var(--pink-d)}
+.lrow .li p b{color:var(--pink-d)}
+
+</style>
+</head>
+<body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i on" href="/brief/" aria-current=page>제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav><div style="background:#EEF1F6;border-bottom:1px solid #D9DEE7;font:15px/1.5 Pretendard,system-ui,sans-serif;padding:10px 16px;text-align:center"><a href="/brief/rules/" style="color:#14213D;font-weight:700">화면 설계 규칙 보기</a> <span style="color:#4A5568">· 이전 앱·웹 목업 v2.0·v3.0의 유효한 규칙을 이 브리프로 합쳤습니다</span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="sh-pink" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#FF9FC9"/><stop offset=".55" stop-color="#FF57A5"/><stop offset="1" stop-color="#F5259A"/>
+  </linearGradient>
+  <linearGradient id="sh-blue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6AA0F2"/><stop offset=".6" stop-color="#3D6AF2"/><stop offset="1" stop-color="#1E52C8"/>
+  </linearGradient>
+  <symbol id="sinor-hearts" viewBox="0 0 128 104">
+    <path transform="rotate(-10 44 52)" fill="url(#sh-pink)" d="M44 90 C44 90 12 66 12 40 C12 25 23 16 34 16 C40 16 44 20 44 26 C44 20 48 16 54 16 C65 16 76 25 76 40 C76 66 44 90 44 90 Z"/>
+    <path transform="rotate(74 90 58)" fill="url(#sh-blue)" d="M90 92 C90 92 58 68 58 42 C58 27 69 18 80 18 C86 18 90 22 90 28 C90 22 94 18 100 18 C111 18 122 27 122 42 C122 68 90 92 90 92 Z"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></symbol>
+  <symbol id="i-travel" viewBox="0 0 24 24"><path d="M2 12l20-8-8 20-2.5-8.5L2 12z"/></symbol>
+  <symbol id="i-meet" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-groups" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 14.6c2.4.4 4 2.3 4 5.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10a6.5 6.5 0 1 1 13 0c0 4.4-6.5 10-6.5 10z"/><circle cx="12" cy="11" r="2.4"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h5M15 17h5"/><circle cx="16" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></symbol>
+  <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 7.6-7 9.4-4.1-1.8-7-5-7-9.4V5.8z"/><path d="M9 12.2l2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-mgr" viewBox="0 0 24 24"><circle cx="8.5" cy="8.2" r="3.2"/><path d="M2.6 20c0-3.3 2.6-5.4 5.9-5.4s5.9 2.1 5.9 5.4"/><path d="M15.6 4.4h5.8v5h-2.1l-1.8 2.1V9.4h-1.9z"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M3.2 8.6h17.6v9.9a1.5 1.5 0 0 1-1.5 1.5H4.7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.2 8.6 6.2 4h11.6l3 4.6"/><path d="M7.8 12.6l1.6 4 1.6-4 1.6 4 1.6-4"/></symbol>
+  <symbol id="i-gplay" viewBox="0 0 24 24"><path d="M3.6 2.2 14.9 12 3.6 21.8a1.4 1.4 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path d="m16.6 10.3 3.4 1.7-3.4 1.7L14.2 12z"/><path d="M3.6 2.2 14.9 12l1.7-1.7L5.1 1.9a1.4 1.4 0 0 0-1.5.3z"/><path d="M3.6 21.8 14.9 12l1.7 1.7L5.1 22.1a1.4 1.4 0 0 1-1.5-.3z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.4 1.9-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.6.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1 1-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.5 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.2-.9-2.2-3.9z"/><path d="M14.3 5.9c.6-.8 1.1-1.9 1-3-1 0-2.2.6-2.9 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.3z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0v4a3 3 0 0 1-3 3h-1v-6h4"/><path d="M4 17v-4h4v7H7a3 3 0 0 1-3-3z"/></symbol>
+  <symbol id="i-cat-loc" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cat-run" viewBox="0 0 24 24"><circle cx="15" cy="5" r="2"/><path d="M5 20l4-5 3 2 2-4 4 3"/><path d="M9 15l-1-4 5-2 3 3"/></symbol>
+  <symbol id="i-cat-cul" viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-cat-hobby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></symbol>
+</defs></svg>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hnav">
+      <span class="logo lg on-dark"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>시놀</b></span></span>
+      <span class="tag">PRODUCT BRIEF · 2026.08 · 대외비</span>
+    </div>
+    <div class="eyebrow">시놀 신버전 · 4대 목적형 메뉴 개편</div>
+    <h1>콘텐츠는 있습니다.<br><span class="u">연결</span>이 없을 뿐입니다.</h1>
+    <p class="lead">누적 가입 11만+·모임 1,750개+를 가진 시놀을 왜 다시 열 이유가 흐릴까요. 답은 "무엇을 하러 들어가는 앱인지"가 안 보이기 때문입니다. 홈·모임·여가·만남 — 시니어가 자기 목적을 바로 고르는 4대 메뉴로 다시 짭니다.</p>
+    <div class="chips">
+      <span>누적 가입 11만+ (IR)</span><span>모임 1,750개+</span><span>30일 활성 [확인 필요]</span><span>앱 도달 1.4%</span><span>시럽인연 재결제 47%</span>
+    </div>
+      <div class="ticker" aria-live="polite">
+        <span class="tk on">🔎 28일간 <b>4,232명</b>이 앱·웹에서 직접 검색 — 홈에 검색 진입점이 없는데도</span>
+        <span class="tk">📈 단체미팅 이탈률 <b>12.0%</b> — 사이트 최고 구매 의도, 광고 미투입 상태</span>
+        <span class="tk">🤖 AI 검색(챗GPT 등) 유입 <b>61명/28일</b> — 봇 차단 상태에서도 발생</span>
+        <span class="tk">📰 시니어 칼럼 <b>191편</b> · 검색 유입 1위 — 하단 전환 카드 미연결</span>
+      </div>
+    <div class="btns">
+      <a class="hbtn solid" href="#proto">▶ 동작 프로토타입 보기</a>
+      <a class="hbtn line" href="#solution">4대 메뉴 해법</a>
+      <a class="hbtn line" href="#impact">비즈니스 임팩트</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. 문제 -->
+  <section class="sect" id="problem">
+    <div class="sect-hd reveal">
+      <span class="eb">The Problem · 고객 관점</span>
+      <h2>우리가 푸는 문제</h2>
+      <p>액티브 시니어(5060)는 나이가 들수록 새로운 사람을 만날 <b>기회</b>가 줄어듭니다. 그러나 <b>연결되고 싶은 마음</b>은 줄지 않습니다. 시놀은 이 간극을 메우는 서비스입니다.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard2 reveal"><div class="k">겪는 사람</div><h3>만날 기회가 준다</h3><p>은퇴·자녀 독립 후 관계망이 좁아지는 5060. 국내 최대 시니어 커뮤니티에 누적 가입 11만+가 쌓여 있습니다.</p></div>
+      <div class="pcard2 reveal"><div class="k">고통의 크기</div><h3>앱을 열 이유가 흐리다</h3><p>모임·만남·여행 자산은 있지만 홈에 나열만 되어 있어, 다시 방문할 목적이 서지 않습니다. 다시 들어오는 비율도 과거보다 내려왔습니다(30일 활성 기준선 [확인 필요]).</p></div>
+      <div class="pcard2 reveal"><div class="k">필요한 리소스</div><h3>새로 만들 게 아니다</h3><p>콘텐츠 부족이 아니라 <b>연결 부족</b>이 진단입니다. 기존 9개 홈 섹션을 4대 목적 메뉴로 재배치 — 신규 개발이 아니라 라우팅 재설계입니다.</p></div>
+    </div>
+    <div class="quote reveal">
+      <span class="eb">시놀이 풀고 싶은 문제</span>
+      <p>액티브 시니어, 새로운 사람을 만날 기회는 줄어도<br><b>연결되고 싶은 마음은 줄지 않습니다.</b></p>
+      <div class="src">출처 — 시놀 종합전략 v3 · 브랜드 캠페인 「우리가 풀고 싶은 문제」</div>
+    </div>
+  </section>
+
+  <!-- 2. 진단 -->
+  <section class="sect" id="diagnosis">
+    <div class="sect-hd reveal">
+      <span class="eb">Diagnosis · 숫자로 본 현실</span>
+      <h2>지표를 쪼개면 병목이 보입니다</h2>
+      <p><span style="font-family:var(--mono)">MAU = f(신규·리텐션·부활)</span> · <span style="font-family:var(--mono)">매출 = 결제고객 × 객단가</span>. 총량이 아니라 단계별로 보면, 사람은 오는데(신규·유입) 남지도 사지도 못하는(리텐션·전환) 구조입니다.</p>
+    </div>
+    <div class="statg">
+      <div class="stat2 reveal"><div class="n">11만+</div><div class="l">누적 가입 (IR)</div><div class="d">사람 기준 71,083명 (2026.08) · 모임 1,750개+</div></div>
+      <div class="stat2 reveal"><div class="n danger">[확인 필요]</div><div class="l">30일 활성 기준선</div><div class="d">12/15 주간회의 뒤 확정 · 화면에는 확정값만 씁니다</div></div>
+      <div class="stat2 reveal"><div class="n danger">1.4%</div><div class="l">앱 설치 도달률</div><div class="d">웹 방문 5,750명 중 앱 다운로드 페이지 도달 79명</div></div>
+      <div class="stat2 reveal"><div class="n warn">20건</div><div class="l">결제 기록 (7개월)</div><div class="d">무통장 입금이 안 잡힘 — 판정 자체가 불가능한 상태</div></div>
+    </div>
+    <div class="note" style="margin:22px 0 0;max-width:none">측정 공백이 개편의 <b>선행 조건</b>입니다 — 네이버 검색광고 전환추적 미설치(7일 427클릭·전환 0), 서치콘솔 미연결, purchase 이벤트 20건/7개월. <b>이 상태로 화면을 바꾸면 좋아졌는지 나빠졌는지 알 수 없습니다.</b> 그래서 GA4·GTM·전환추적 설정이 배포보다 먼저입니다.</div>
+  </section>
+
+  <!-- 3. 레버 -->
+  <section class="sect" id="lever">
+    <div class="sect-hd reveal">
+      <span class="eb">The Lever · 어디를 먼저 키우나</span>
+      <h2>전환율은 높은데 비중이 낮은 곳</h2>
+      <p>이미 잘 사는 손님이 있는데 그 문을 홈에서 안 보여주고 있습니다. 여기가 최소 리소스로 최대 임팩트가 나는 레버입니다.</p>
+    </div>
+    <div class="lever">
+      <div class="lvr reveal"><div class="big">12.0%</div><div class="t"><h4>단체미팅 — 사이트 최고 구매 의도</h4><p>이탈률 12.0%로 전 페이지 중 가장 낮은데(=사고 싶은 사람), 홈에서는 카드 하나로만 노출됩니다. 홈·만남 양쪽에서 앞세워야 합니다.</p></div></div>
+      <div class="lvr blue reveal"><div class="big">7.0%</div><div class="t"><h4>시럽인연 상담 — 매출 49%인데 광고 비중 5.6%</h4><p>상담 페이지 이탈 7.0%로 전환 흐름은 정상. 그런데 검색광고 예산의 5.6%만 배정됩니다. 매출의 절반을 만드는 상품에 유입을 몰아줘야 합니다.</p></div></div>
+      <div class="lvr reveal"><div class="big">191편</div><div class="t"><h4>시니어 칼럼 — 최대 유입 자산, 전환 미연결</h4><p>조회 2,312·유입 1위지만 구매 의도는 낮습니다(이탈 38%). 읽고 끝나지 않게 칼럼 하단을 앱 설치·모임으로 연결하는 것이 부활(resurrection) 레버입니다.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 4. 해법 -->
+  <section class="sect" id="solution">
+    <div class="sect-hd reveal">
+      <span class="eb">The Solution · 정보구조</span>
+      <h2>해법: 4대 목적형 메뉴</h2>
+      <p>"무엇을 하러 들어가는 앱인가"를 하단 4개로 답합니다. 각 메뉴는 <b>고객 목적</b>·<b>담는 서비스</b>·<b>비즈니스 역할</b>을 하나씩 가집니다.</p>
+    </div>
+    <div class="menug">
+      <div class="mcard reveal"><div class="ico"><svg><use href="#i-home"/></svg></div><h3>홈</h3><div class="role">Discovery · 발견</div><p class="desc">오늘 해볼 것을 추천으로 던집니다. 상단에 <b>나에게 온 대화방</b>을 두어 다시 열게 하고, 3대 수익 서비스를 콘텐츠 사이에 끼워 발견을 만듭니다.</p><div class="kv"><div><span class="kk">고객 목적</span><span class="vv">뭐 재밌는 거 없나 둘러보기</span></div><div><span class="kk">담는 것</span><span class="vv"><b>대화방</b>·이벤트 배너·추천·단체미팅·시럽인연·내 지역 모임</span></div><div><span class="kk">비즈니스</span><span class="vv">리텐션(재방문) + 수익 서비스로의 유입</span></div></div></div>
+      <div class="mcard b reveal"><div class="ico"><svg><use href="#i-groups"/></svg></div><h3>모임</h3><div class="role">Retention · 관계 자산</div><p class="desc">1,750개+ 모임과 대화방(모임·1:1)을 여기로 모읍니다. 참여가 곧 재방문 습관이 되는 리텐션 엔진입니다.</p><div class="kv"><div><span class="kk">고객 목적</span><span class="vv">취미·동호회로 꾸준히 만나기</span></div><div><span class="kk">담는 것</span><span class="vv">카테고리·내 주변·인기·새 모임·개설·<b>대화방</b>·스토리</span></div><div><span class="kk">비즈니스</span><span class="vv">리텐션 · 커뮤니티 밀도(비용 자동화 대상)</span></div></div></div>
+      <div class="mcard reveal"><div class="ico"><svg><use href="#i-travel"/></svg></div><h3>여가</h3><div class="role">Revenue + 발견 · 3in1</div><p class="desc">클래스·운세·여행을 한 탭에 묶습니다. 시놀트립 구독(연 49,900원)이 수익 축이고, 클래스·운세는 재방문을 만드는 발견 콘텐츠입니다.</p><div class="kv"><div><span class="kk">고객 목적</span><span class="vv">배우고·보고·떠나며 하루를 채우기</span></div><div><span class="kk">담는 것</span><span class="vv">클래스(71개)·운세(사주)·여행(시놀트립)</span></div><div><span class="kk">비즈니스</span><span class="vv">구독 매출 · 재방문 · 클래스 B2C(검토)</span></div></div></div>
+      <div class="mcard b reveal"><div class="ico"><svg><use href="#i-meet"/></svg></div><h3>만남</h3><div class="role">Revenue · 매칭 66%</div><p class="desc">목적별로 분기합니다 — 가볍게(시럽) · 진지하게(시럽인연) · 함께(단체미팅). 매출의 66%가 여기서 나옵니다.</p><div class="kv"><div><span class="kk">고객 목적</span><span class="vv">친구·이성친구·결혼·재혼 상대 찾기</span></div><div><span class="kk">담는 것</span><span class="vv">시럽 / 시럽인연(전용 사이트) / 단체미팅</span></div><div><span class="kk">비즈니스</span><span class="vv">객단가 300~400만 · 재결제 47%</span></div></div></div>
+    </div>
+    <div class="note" style="margin:22px 0 0;max-width:none"><b>채팅은 탭에서 빠집니다.</b> 없애는 게 아니라 <b>맥락에서 진입</b>합니다 — 모임 상세 → 모임 대화, 프로필 → 1:1 대화, 헤더 아이콘 → 전체 대화. 개발 관점에서는 재개발이 아니라 라우팅 변경입니다.</div>
+  </section>
+
+  <!-- 5. 라이브 프로토타입 (기존 유지) -->
+  <section class="sect" id="proto">
+    <div class="sect-hd reveal">
+      <span class="eb">Live Prototype · 직접 눌러보세요</span>
+      <h2>동작하는 화면</h2>
+      <p>와이어프레임이 아니라 실제 색·문구·데이터가 든 클릭 가능한 화면입니다. 상단에서 앱/웹을 전환하고, 하단 4대 메뉴와 카드를 눌러 이동해 보세요.</p>
+    </div>
+    <div class="protostage reveal">
+      <div class="phd">
+        <span class="eb">SINOR APP / WEB</span>
+        <h3>시놀 · 홈 · 모임 · 여가 · 만남</h3>
+        <p>실제 시놀·시럽·시럽인연·시놀클래스·사주인연 콘텐츠 반영(2026-08-12 확인) · 시니어 접근성(본문 17px·터치 48px)</p>
+        <div class="toggle">
+          <button id="tg-app" class="on" onclick="setMode('app')">앱 화면</button>
+          <button id="tg-web" onclick="setMode('web')">웹 화면</button>
+        </div>
+        <div class="webctx" id="webctx" style="display:none">
+          <button id="wc-web" class="on" onclick="setWebCtx('standalone')">웹 단독</button>
+          <button id="wc-app" onclick="setWebCtx('inapp')">앱 내 웹뷰</button>
+        </div>
+        <div class="tapnote">TAP BOTTOM MENU &amp; CARDS →</div>
+      </div>
+
+      <div class="protogrid">
+        <!-- ============ APP ============ -->
+        <div class="phone appwrap" id="appwrap">
+          <div class="notch"></div>
+          <div class="screen" id="appscreen">
+
+            <div class="overlay" id="mypage">
+              <div class="ovhead myhead">
+                <span class="logo sm"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>내 정보</b></span></span>
+                <div class="myicons">
+                  <button class="ic-btn"><svg><use href="#i-help"/></svg>설정</button>
+                  <button class="ic-btn" onclick="closeMy()"><svg><use href="#i-help"/></svg>문의</button>
+                </div>
+              </div>
+              <div class="ovbody">
+                <div class="pcard">
+                  <div class="top">
+                    <div class="pic"><svg viewBox="0 0 24 24" style="width:100%;height:100%;padding:12px;stroke:#C9CDD4;stroke-width:1.6;fill:none"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>
+                    <div><h3>와이제이</h3><div class="sub">만 54세 · 서울특별시 종로구</div></div>
+                    <button class="edit">수정</button>
+                  </div>
+                  <div class="row3">
+                    <div><div class="mi">⭐</div><div class="l">포인트</div><div class="n">11,100</div></div>
+                    <div><div class="mi">💗</div><div class="l">하트</div><div class="n">0개</div></div>
+                    <div><div class="mi">🧾</div><div class="l">결제 내역</div><div class="n">최근 0건</div></div>
+                  </div>
+                </div>
+                <!-- 나에게 온 대화방 — 마이페이지 상단 (대표님 지시) -->
+                <div class="mysec" style="display:flex;align-items:center;justify-content:space-between">나에게 온 대화방 <span class="cnum" style="background:var(--pink);color:#fff">3</span></div>
+                <div class="croom" onclick="closeMy();go('groups')">
+                  <span class="cav">👥</span>
+                  <div class="cbd"><h4>8/17 강남 단체미팅</h4><p>[운영 공지] 집결 장소는 강남역 3번 출구입니다</p></div>
+                  <span class="cmeta"><span class="ctime">10분 전</span><span class="cnum">2</span></span>
+                </div>
+                <div class="croom" onclick="closeMy();go('groups')">
+                  <span class="cav">💬</span>
+                  <div class="cbd"><h4>김○수 님</h4><p>안녕하세요, 모임에서 뵀습니다</p></div>
+                  <span class="cmeta"><span class="ctime">1시간 전</span><span class="cnum">1</span></span>
+                </div>
+                <div class="croom" onclick="closeMy();go('groups')">
+                  <span class="cav">✈️</span>
+                  <div class="cbd"><h4>제주 한림 2박3일 · 8월 출발</h4><p>출발 3일 전 준비물 안내드립니다</p></div>
+                  <span class="cmeta"><span class="ctime">어제</span><span class="ctag b">여행</span></span>
+                </div>
+
+                <div class="mybanner">
+                  <div class="mbtxt"><span class="logo sm on-dark"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>시놀</b></span></span><h3>매월 고민 없이<br><b>시놀트립</b> 같이 떠나요</h3><p>여행 떠날 때마다 따라오는 혜택</p></div>
+                  <div class="mbimg">✈️🧳</div>
+                </div>
+                <div class="mysec">무엇이 필요하신가요?</div>
+                <div class="mygrid">
+                  <button class="myq"><span class="mqi">🔮</span><span class="mql">오늘의 운세</span></button>
+                  <button class="myq"><span class="mqi">🥠</span><span class="mql">정통 사주</span></button>
+                  <button class="myq"><span class="mqi">🍀</span><span class="mql">로또 번호</span></button>
+                  <button class="myq"><span class="mqi">🏨</span><span class="mql">여행 3% 할인</span></button>
+                  <button class="myq"><span class="mqi">📋</span><span class="mql">여행문의</span></button>
+                  <button class="myq"><span class="mqi">🕊️</span><span class="mql">장례 상조</span></button>
+                </div>
+                <div class="srcnote" style="margin:12px 18px 18px">실제 시럽 앱 「내 정보」 화면 반영 (2026-08)</div>
+              </div>
+            </div>
+
+            <!-- HOME -->
+            <div class="view on" id="v-home">
+              <div class="apphead">
+                <span class="logo sm"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>시놀</b></span></span>
+                <div class="hicons">
+                  <button class="ic-btn" onclick="go('groups')"><svg><use href="#i-bell"/></svg>알림</button>
+                  <button class="ic-btn" onclick="openMy()"><svg><use href="#i-help"/></svg>마이<span class="dot" title="새 대화 3"></span></button>
+                </div>
+              </div>
+              <div class="searchbar" onclick="go('groups')"><svg><use href="#i-search"/></svg> 무엇을 찾으세요?</div>
+
+              <!-- 이벤트 2종 — 첫 화면 최상단. .evstrip 재사용, 앱은 네이티브 동작이라 앱 내 이동 -->
+              <div class="evstrip">
+                <a class="ev iv" href="#" onclick="return appEvent('invite')">
+                  <span class="evtx"><span class="evtag">친구초대 이벤트</span><b>친구도 나도 <i>5,000원</i> 받기</b></span>
+                  <span class="cta2">친구 초대하기</span>
+                </a>
+                <a class="ev op" href="#" onclick="return appEvent('group_create')">
+                  <span class="evtx"><span class="evtag">모임개설 이벤트</span><b>모임 열면 <i>11만 포인트</i></b></span>
+                  <span class="cta2">모임 개설하기</span>
+                </a>
+              </div>
+
+              <!-- 나에게 온 대화방 — 대표님 피드백: 대화 발견성. 홈 상단 + 마이 뱃지 -->
+              <div class="sec"><span class="seclink" onclick="openMy()">전체 ›</span><span class="eb">Chat · 새 대화 3</span><h2>나에게 온 대화방</h2></div>
+              <div class="croom" onclick="go('groups')">
+                <span class="cav">👥</span>
+                <div class="cbd"><h4>8/17 강남 단체미팅</h4><p>[운영 공지] 집결 장소는 강남역 3번 출구입니다</p></div>
+                <span class="cmeta"><span class="ctime">10분 전</span><span class="cnum">2</span></span>
+              </div>
+              <div class="croom" onclick="go('groups')">
+                <span class="cav">💬</span>
+                <div class="cbd"><h4>김○수 님</h4><p>안녕하세요, 모임에서 뵀습니다</p></div>
+                <span class="cmeta"><span class="ctime">1시간 전</span><span class="cnum">1</span></span>
+              </div>
+              <div class="croom" onclick="go('groups')">
+                <span class="cav">✈️</span>
+                <div class="cbd"><h4>제주 한림 2박3일 · 8월 출발</h4><p>출발 3일 전 준비물 안내드립니다</p></div>
+                <span class="cmeta"><span class="ctime">어제</span><span class="ctag b">여행</span></span>
+              </div>
+
+              <div class="sec"><span class="eb">Today</span><h2>오늘 시놀에서 해볼 것</h2><div class="subttl">와이제이 님을 위한 추천</div></div>
+              <div class="today">
+                <div class="tcard" onclick="go('meet')"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" alt="단체미팅"></div><div class="tb"><span class="eb">단체미팅 · 마감 임박</span><h3>8/17 강남 5060 단체미팅</h3><p>잔여 3석 · 지금 신청하기</p></div></div>
+                <div class="tcard" onclick="go('life')"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="시놀트립"></div><div class="tb"><span class="eb">시놀트립</span><h3>제주 한림 2박, 멤버십가로</h3><p>정가 32만 → 24만</p></div></div>
+                <div class="tcard" onclick="go('groups')"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=500&q=80" alt="트레킹"></div><div class="tb"><span class="eb">일정 · 참여</span><h3>서울둘레길 트레킹 (제10코스)</h3><p>8/9 · 양재시민의숲역</p></div></div>
+              </div>
+
+              <div class="sec"><span class="eb">Meeting</span><h2>이번 주 단체미팅</h2></div>
+              <div class="card" onclick="go('meet')">
+                <div class="thumb img-slot"><span class="pill pink">잔여 3석</span><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/dab66cdd6546c.png" alt="시놀 단체미팅 파티" onerror="this.src='https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80'"></div>
+                <div class="bd"><h3>[서울·강남] 시놀 50+ 추억의 단체미팅</h3>
+                  <div class="meta"><span>8/17 (토) 오후 5시</span><span>강남</span><span class="seats">잔여 3석</span></div>
+                  <div class="price"><b>99,000원</b> · 성혼비 없음</div></div>
+              </div>
+              <button class="cta" onclick="go('meet')">신청하기</button>
+
+              <div class="sec"><span class="seclink" onclick="go('groups')">전체 ›</span><span class="eb">Near me</span><h2>내 지역 모임</h2></div>
+              <div class="hrow">
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=400&q=80" alt="산책"></div><div class="gb"><h4>강남 아침 산책</h4><div class="gm">토 오전 7시 · 양재천</div><div class="fill"><i style="width:50%"></i></div><div class="cnt">4 / 8명</div></div></div>
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=400&q=80" alt="바둑"></div><div class="gb"><h4>분당 바둑 동호회</h4><div class="gm">매주 화 · 정자동</div><div class="fill"><i style="width:60%"></i></div><div class="cnt">6 / 10명</div></div></div>
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=400&q=80" alt="수채화"></div><div class="gb"><h4>서초 수채화</h4><div class="gm">목 오후 2시</div><div class="fill"><i style="width:75%"></i></div><div class="cnt">9 / 12명</div></div></div>
+              </div>
+
+              <!-- 시럽인연 — 홈에서도 매출 블록 노출 (매출 49%) -->
+              <div class="sec"><span class="eb">시럽인연 · 결혼·재혼</span><h2>진지한 인연을 찾는다면</h2></div>
+              <div class="purpose">
+                <div class="ptop"><div class="pico"><svg><use href="#i-meet"/></svg></div>
+                  <div><span class="eb">전문 매니저 1:1</span><h3>시럽인연</h3><div class="tag">성혼비 없이 총액이 끝납니다</div></div></div>
+                <div class="feat3">
+                  <div><svg><use href="#i-verify"/></svg><b>신원<br>3중 인증</b></div>
+                  <div><svg><use href="#i-mgr"/></svg><b>매니저<br>1:1 매칭</b></div>
+                  <div><svg><use href="#i-won"/></svg><b>성혼비<br>없음</b></div>
+                </div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="n">46,366</div><div class="l">시럽인연 회원</div></div>
+                <div class="stat"><div class="n">9,273+</div><div class="l">누적 매칭</div></div>
+                <div class="stat"><div class="n">47%</div><div class="l">재결제율</div></div>
+              </div>
+              <button class="cta blue" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">시럽인연 알아보기</button>
+
+              <div class="sec"><span class="eb">Fortune</span><h2>사주로 보는 나의 연애운</h2></div>
+              <div class="card" onclick="openMy()"><div class="bd"><h3>생년월일로 보는 올해 연애운</h3><div class="meta">무료 · 오늘의 운세 · 정통 사주와 함께</div></div></div>
+              <button class="cta blue" onclick="openMy()">무료로 연애운 보기</button>
+
+              <div class="sec"><span class="seclink" onclick="go('groups')">전체 ›</span><span class="eb">New</span><h2>새로 열린 모임</h2></div>
+              <div class="hrow">
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=400&q=80" alt="사진"></div><div class="gb"><h4>중년 사진 출사</h4><div class="gm">오늘 개설 · 서울숲</div><div class="fill"><i style="width:20%"></i></div><div class="cnt">2 / 10명</div></div></div>
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=400&q=80" alt="파크골프"></div><div class="gb"><h4>파크골프</h4><div class="gm">어제 개설 · 한강</div><div class="fill"><i style="width:33%"></i></div><div class="cnt">3 / 9명</div></div></div>
+                <div class="gcard" onclick="go('groups')"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="노래"></div><div class="gb"><h4>추억의 팝송</h4><div class="gm">2일 전 · 홍대</div><div class="fill"><i style="width:45%"></i></div><div class="cnt">5 / 11명</div></div></div>
+              </div>
+
+              <!-- 생활 편의 — 실제 앱 에셋(assets/images/icons/my_profile/*) 기준 구성 -->
+              <div class="sec"><span class="eb">Life · 생활 편의</span><h2>무엇이 필요하신가요?</h2></div>
+              <div class="mygrid" style="padding:0 18px">
+                <button class="myq" onclick="openMy()"><span class="mqi">🔮</span><span class="mql">오늘의 운세</span></button>
+                <button class="myq" onclick="openMy()"><span class="mqi">🍀</span><span class="mql">행운 번호</span></button>
+                <button class="myq" onclick="go('life')"><span class="mqi">🏨</span><span class="mql">리조트 할인</span></button>
+                <button class="myq" onclick="openMy()"><span class="mqi">🏥</span><span class="mql">병원 · 임플란트</span></button>
+                <button class="myq" onclick="openMy()"><span class="mqi">💐</span><span class="mql">꽃 배달</span></button>
+                <button class="myq" onclick="openMy()"><span class="mqi">🕊️</span><span class="mql">장례 상조</span></button>
+              </div>
+              <div class="srcnote">실제 시놀 앱 에셋 기준 — 운세·행운번호·리조트·병원·임플란트·꽃배달·상조·맛집·투어·공동구매</div>
+
+              <div class="sec"><span class="seclink">전체 ›</span><span class="eb">Column · 191</span><h2>칼럼 · 정보</h2></div>
+              <div class="lrow" onclick="go('groups')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=100&q=80" alt="맨발걷기"></div><div class="li"><h4>맨발걷기, 정말 효과 있을까</h4><p>건강 · 하단 카드 → <b>취미 모임</b></p></div><span class="chev">›</span></div>
+              <div class="lrow" onclick="go('meet')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=100&q=80" alt="재혼"></div><div class="li"><h4>60대 재혼 준비 체크리스트</h4><p>재혼 · 하단 카드 → <b>시럽인연 상담</b></p></div><span class="chev">›</span></div>
+              <div class="lrow" onclick="go('life')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="또래 여행"></div><div class="li"><h4>또래와 떠나는 국내 여행 코스 5선</h4><p>여행 · 하단 카드 → <b>시놀트립</b></p></div><span class="chev">›</span></div>
+
+              <div class="sec"><span class="eb">Travel</span><h2>이번 주 여행</h2></div>
+              <div class="card" onclick="go('life')">
+                <div class="thumb img-slot"><span class="pill blue">시놀트립</span><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="여행"></div>
+                <div class="bd"><h3>제주 한림 오션뷰 2박 3일</h3>
+                  <div class="meta"><span>8월 상시 출발</span><span>전용 버스</span></div>
+                  <div class="price"><s>정가 320,000원</s> → <b>240,000원</b> <span>멤버십가</span></div></div>
+              </div>
+              <button class="cta ghost" onclick="go('life')">멤버십가로 보기</button>
+              <div style="height:14px"></div>
+            </div>
+
+            <!-- TRAVEL -->
+            <div class="view" id="v-life">
+              <div class="apphead"><span class="hh-title">여가</span><button class="ic-btn" onclick="openMy()"><svg><use href="#i-help"/></svg>마이<span class="dot" title="새 대화 3"></span></button></div>
+              <div class="chattabs">
+                <button class="cht on" onclick="chatTab(this,'lf-class')">클래스</button>
+                <button class="cht" onclick="chatTab(this,'lf-saju')">운세</button>
+                <button class="cht" onclick="chatTab(this,'lf-trip')">여행</button>
+              </div>
+
+              <!-- ① 클래스 — sinorclass.netlify.app 실제 프로그램 반영 -->
+              <div id="lf-class" class="chatpane on">
+                <div class="sec"><span class="eb">50+ 액티브 라이프스타일</span><h2>오늘 배우고 싶은 것</h2><div class="subttl">전체 71개 프로그램 · 신청은 앱에서</div></div>
+                <div class="catgrid">
+                  <div class="cat"><svg><use href="#i-cat-run"/></svg><div class="l">신체활동 21</div></div>
+                  <div class="cat"><svg><use href="#i-cat-cul"/></svg><div class="l">문화활동 17</div></div>
+                  <div class="cat"><svg><use href="#i-cat-hobby"/></svg><div class="l">정서·인지 14</div></div>
+                  <div class="cat"><svg><use href="#i-help"/></svg><div class="l">정보제공 19</div></div>
+                </div>
+
+                <div class="sec"><span class="seclink">전체 시간표 ›</span><span class="eb">Today · 화요일</span><h2>오늘의 시간표</h2></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=100&q=80" alt="파크골프"></div><div class="li"><h4>파크골프 자율 라운딩 <span class="pill pink" style="position:static;display:inline-block;margin-left:4px">인기</span></h4><p>오전 8:00~9:00 · 파크골프장 · 신체활동</p></div><span class="chev">›</span></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=100&q=80" alt="근육마사지"></div><div class="li"><h4>뭉친 근육 풀고 가뿐한 하루, 소도구 근육마사지</h4><p>오전 10:30~11:30 · GX룸 · 신체활동</p></div><span class="chev">›</span></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=100&q=80" alt="퍼스널컬러"></div><div class="li"><h4>나에게 맞는 퍼스널컬러로 뷰티&amp;스타일링 <span class="pill pink" style="position:static;display:inline-block;margin-left:4px">인기</span></h4><p>오후 2:00~3:00 · 세미나실 · 문화활동</p></div><span class="chev">›</span></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=100&q=80" alt="맥주"></div><div class="li"><h4>비어도슨트 — 맥주를 말하다 <span class="pill pink" style="position:static;display:inline-block;margin-left:4px">인기</span></h4><p>저녁 7:00~8:30 · 라운지 · 문화활동</p></div><span class="chev">›</span></div>
+
+                <div class="sec"><span class="eb">Popular</span><h2>이번 달 인기 프로그램</h2></div>
+                <div class="hrow">
+                  <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="트롯트"></div><div class="gb"><h4>트롯트 보컬 트레이닝</h4><div class="gm">문화활동 · 대강당</div></div></div>
+                  <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="스마트폰"></div><div class="gb"><h4>스마트폰 내 손안의 컴퓨터</h4><div class="gm">정보제공 · 커뮤니티룸</div></div></div>
+                  <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=400&q=80" alt="라인댄스"></div><div class="gb"><h4>시니어 라인댄스</h4><div class="gm">신체활동 · 대강당</div></div></div>
+                  <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="핸드드립"></div><div class="gb"><h4>핸드드립 전문가 과정</h4><div class="gm">문화활동 · 라운지</div></div></div>
+                </div>
+
+                <div class="sec"><span class="eb">Special · 자격증</span><h2>취미에서 일자리까지</h2><div class="subttl">국가기술자격 취득 과정</div></div>
+                <div class="purpose">
+                  <div class="ptop"><div class="pico"><svg><use href="#i-verify"/></svg></div>
+                    <div><span class="eb">건축도장기능사 · 방수기능사</span><h3>집수리 자격증 과정</h3><div class="tag">노후에 기술 하나를 남기고 싶다면</div></div></div>
+                  <div class="hlbar">건설 현장 도장공 일당 <b>15만~25만원</b> 수준 · 3~5년이면 숙련공</div>
+                  <div class="go">과정 문의하기 →</div>
+                </div>
+                <div class="purpose b">
+                  <div class="ptop"><div class="pico"><svg><use href="#i-cat-cul"/></svg></div>
+                    <div><span class="eb">실습 중심</span><h3>바리스타 자격증 과정</h3><div class="tag">카페 근무 · 소규모 창업으로</div></div></div>
+                  <div class="go">과정 문의하기 →</div>
+                </div>
+                <div class="srcnote">실제 시놀클래스(sinorclass) 프로그램 반영 — 정보제공 19 · 신체활동 21 · 정서/인지 14 · 문화활동 17</div>
+                <div class="note"><b>운영 메모:</b> 시놀클래스 원본은 <b>기관·기업 대상 B2B 도입 페이지</b>입니다. 이 탭은 <b>회원이 직접 신청하는 B2C 화면</b>으로 각색했습니다 — 강의료·정원·신청 방식은 B2C 기준으로 별도 확정이 필요합니다(미확정).</div>
+                <div style="height:14px"></div>
+              </div>
+
+              <!-- ② 운세 — silovesaju.netlify.app 실제 구조 반영 -->
+              <div id="lf-saju" class="chatpane">
+                <div class="sec"><span class="eb">사주인연 · by 시럽인연</span><h2>사주는 참고용, 인생은 실전</h2></div>
+                <div class="today">
+                  <div class="tcard"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=500&q=80" alt="만세력 사주"></div><div class="tb"><span class="eb">🔮 만세력 사주</span><h3>사주팔자 원국 풀이</h3><p>종합운·연애운·재물운·직업운·건강운</p></div></div>
+                  <div class="tcard"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80" alt="커플 궁합"></div><div class="tb"><span class="eb">💘 커플 궁합</span><h3>두 사람의 궁합</h3><p>연애·결혼 상대와의 합</p></div></div>
+                  <div class="tcard"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=500&q=80" alt="업무 궁합"></div><div class="tb"><span class="eb">🤝 업무 궁합</span><h3>일에서 맞는 사람</h3><p>동료·동업자와의 합</p></div></div>
+                </div>
+                <div class="hlbar" style="margin:12px 18px 0">생년월일을 <b>한 번만 등록</b>하면 매일 <b>오늘의 운세</b>를 여기서 바로 봅니다</div>
+
+                <div class="sec"><span class="eb">만세력 사주풀이</span><h2>생년월일시를 넣어 보세요</h2><div class="subttl">결혼 상태에 맞춰 연애운·결혼운을 풀어드립니다</div></div>
+                <div class="purpose">
+                  <div class="feat3">
+                    <div><svg><use href="#i-tune"/></svg><b>양력·음력<br>선택</b></div>
+                    <div><svg><use href="#i-verify"/></svg><b>미혼·기혼<br>이혼·사별</b></div>
+                    <div><svg><use href="#i-help"/></svg><b>태어난 시간<br>몰라도 가능</b></div>
+                  </div>
+                  <div class="hlbar">결과를 다 보시면 <b>사주요정</b>과 추가로 대화할 수 있습니다</div>
+                </div>
+                <button class="cta blue">무료로 사주 보기</button>
+                <div class="srcnote">사주 풀이는 전통 해석 기반의 <b>참고 자료</b>이며 의료·투자·법률·인사 결정을 대신하지 않습니다</div>
+
+                <div class="sec"><span class="eb">Daily</span><h2>오늘의 운세 · 행운 번호</h2></div>
+                <div class="mygrid" style="padding:0 18px">
+                  <button class="myq"><span class="mqi">🔮</span><span class="mql">오늘의 운세</span></button>
+                  <button class="myq"><span class="mqi">🥠</span><span class="mql">정통 사주</span></button>
+                  <button class="myq"><span class="mqi">🍀</span><span class="mql">행운 번호</span></button>
+                </div>
+                <div class="srcnote">실제 사주인연(silovesaju) 구조 반영 · 한국어·English·中文 지원</div>
+                <div style="height:14px"></div>
+              </div>
+
+              <!-- ③ 여행 — 기존 시놀트립 전체 이관 -->
+              <div id="lf-trip" class="chatpane">
+              <div class="today" style="padding-top:16px">
+                <div class="tcard" style="flex:0 0 92%"><div class="tph img-slot"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" alt="멤버십"></div><div class="tb"><span class="eb">시놀트립 멤버십</span><h3>연 49,900원으로 전 여행 멤버십가</h3><p>월 4,158원 · 지금 가입</p></div></div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="n">49,900</div><div class="l">연 멤버십(원)</div></div>
+                <div class="stat"><div class="n">최대 25%</div><div class="l">멤버십 할인</div></div>
+                <div class="stat"><div class="n">45%</div><div class="l">시럽인연 만족도</div></div>
+              </div>
+              <div class="sec"><span class="eb">This week</span><h2>이번 주 추천 여행</h2></div>
+              <div class="card">
+                <div class="thumb img-slot"><span class="pill blue">오션뷰</span><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="제주"></div>
+                <div class="bd"><h3>제주 한림 오션뷰 2박 3일</h3><div class="meta"><span>8월 상시</span><span>전용 버스</span><span>조식</span></div>
+                  <div class="price"><s>정가 320,000원</s> → <b>240,000원</b> <span>멤버십가</span></div></div>
+              </div>
+              <button class="cta">멤버십 가입하고 예약</button>
+              <button class="cta ghost">전화로 예약 · 02-508-5670</button>
+              <div class="sec"><span class="eb">Region</span><h2>지역별 여행</h2></div>
+              <div class="catgrid">
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">강원</div></div>
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">제주</div></div>
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">경상</div></div>
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">충청</div></div>
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">전라</div></div>
+              </div>
+              <!-- 시놀트립 멤버십 — 실제 앱 membership 에셋 구조(문제→해법→혜택→추천→FAQ) 반영 -->
+              <div class="sec"><span class="eb">Membership · 시놀트립</span><h2>혼자 가기 어려운 이유</h2><div class="subttl">50+ 여행에서 가장 자주 막히는 네 가지</div></div>
+              <div class="feat3" style="grid-template-columns:repeat(2,1fr);margin:10px 18px 0">
+                <div><svg><use href="#i-groups"/></svg><b>같이 갈<br>사람이 없다</b></div>
+                <div><svg><use href="#i-pin"/></svg><b>숙소를<br>고르기 어렵다</b></div>
+                <div><svg><use href="#i-tune"/></svg><b>일정 짜기가<br>번거롭다</b></div>
+                <div><svg><use href="#i-search"/></svg><b>검색해도<br>또래가 없다</b></div>
+              </div>
+              <div class="sec"><span class="eb">Solution</span><h2>시놀트립이 대신합니다</h2></div>
+              <div class="feat3" style="grid-template-columns:repeat(2,1fr);margin:10px 18px 0">
+                <div><svg><use href="#i-groups"/></svg><b>또래 동행<br>자동 매칭</b></div>
+                <div><svg><use href="#i-verify"/></svg><b>검증된 숙소<br>제휴가</b></div>
+                <div><svg><use href="#i-mgr"/></svg><b>인솔 가이드<br>동행</b></div>
+                <div><svg><use href="#i-bell"/></svg><b>출발·집결<br>운영 공지</b></div>
+              </div>
+              <div class="sec"><span class="eb">Benefit</span><h2>멤버십 혜택</h2></div>
+              <div class="trust">
+                <h3>연 49,900원 · 한 번 가입으로 1년</h3>
+                <ul>
+                  <li><span class="chk">✓</span><span>전 상품 <b>멤버십가</b> 적용 — 제주 2박 3일 정가 320,000원 → <b>240,000원</b></span></li>
+                  <li><span class="chk">✓</span><span>동행 매칭 · 인솔 가이드 · 집결 안내 포함</span></li>
+                  <li><span class="chk">✓</span><span>신청 완료 시 <b>일정 대화방 자동 초대</b> — 출발 전까지 공지를 한곳에서</span></li>
+                </ul>
+              </div>
+              <button class="cta" onclick="alert('멤버십 결제 · trip_membership_purchase')">멤버십 가입하고 예약</button>
+              <div class="srcnote">첫 여행 한 번으로 멤버십 비용을 넘는 할인 — 가입이 곧 재방문 장치</div>
+              <div class="sec"><span class="eb">Reviews</span><h2>다녀온 분들 후기</h2></div>
+              <div class="review"><div class="stars">★★★★★</div><p>"혼자였으면 못 갔을 여행인데, 또래분들과 함께라 편하고 즐거웠어요. 버스까지 태워주니 몸이 편합니다."</p><div class="who">김○자 · 제주 2박 3일</div></div>
+              <div class="note"><b>운영 메모:</b> 하나투어 제휴 상품은 이 화면에서 팔지 않습니다. 광고 성과(노출·클릭)만 측정하고, 판매·결제는 시놀트립 멤버십으로 자사에서 완결합니다.</div>
+              <div class="sec"><span class="eb">Group tour</span><h2>단체 여행도 함께</h2><div class="subttl">시놀클래스 특별 프로그램 연계</div></div>
+              <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=100&q=80" alt="국내 단체여행"></div><div class="li"><h4>국내 단체 여행</h4><p>당일 · 1박2일 · 2박3일 · <b>Door-to-door 픽업</b></p></div><span class="chev">›</span></div>
+              <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=100&q=80" alt="해외 단체여행"></div><div class="li"><h4>해외 단체 여행</h4><p>출국부터 귀국까지 <b>동반 인솔</b> · 한식 포함 식사</p></div><span class="chev">›</span></div>
+              <div class="srcnote">운영 사례 — 울릉도·독도, 안동 묵계마을 체험, 제주 여가마을, 요트투어</div>
+              <div style="height:14px"></div>
+              </div>
+            </div>
+
+            <!-- MEET -->
+            <div class="view" id="v-meet">
+              <div class="apphead"><span class="hh-title">만남</span><button class="ic-btn" onclick="openMy()"><svg><use href="#i-help"/></svg>마이<span class="dot" title="새 대화 3"></span></button></div>
+              <div class="sec"><span class="eb">Group · 가장 인기</span><h2>함께 만나요 — 단체미팅</h2><div class="subttl">6:6 · 본인인증 참가자만 · 구매 의도가 가장 높은 상품</div></div>
+              <div class="card"><div class="thumb img-slot"><span class="pill pink">잔여 3석</span><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/dab66cdd6546c.png" alt="시놀 단체미팅 파티" onerror="this.src='https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80'"></div><div class="bd"><h3>[서울·강남] 5060 품격 단체미팅</h3><div class="meta"><span>8/17 (토) 17시</span><span class="seats">잔여 3석</span></div><div class="meta"><span style="color:var(--ink-3)">중앙일보 보도 · 6:6 · 국내 최초 품격있는 중년의 만남</span></div><div class="price"><b>99,000원</b> · 성혼비 없음 · 본인인증 참가자만</div></div></div>
+              <div class="card"><div class="thumb img-slot"><span class="pill blue">모집 중</span><img src="https://images.unsplash.com/photo-1543096222-72de739f7917?auto=format&fit=crop&w=600&q=80" alt="대구 단체미팅"></div><div class="bd"><h3>[대구·수성] 5060 단체미팅</h3><div class="meta"><span>8/24 (토) 17시</span><span class="seats">잔여 7석</span></div><div class="price"><b>99,000원</b> · 성혼비 없음</div></div></div>
+              <button class="cta">단체미팅 전체 일정 보기</button>
+
+              <div class="sec"><span class="eb">Meet</span><h2>어떤 만남을 찾으세요?</h2><div class="subttl">목적에 맞게 골라 보세요</div></div>
+              <div class="purpose b">
+                <div class="ptop">
+                  <div class="pico"><svg><use href="#i-groups"/></svg></div>
+                  <div><span class="eb">가볍게 시작</span><h3>친구 · 이성친구 — 시럽</h3><div class="tag">老맨스가 필요할 땐?</div></div>
+                </div>
+                <div class="feat3">
+                  <div><svg><use href="#i-pin"/></svg><b>내 주변<br>동네친구</b></div>
+                  <div><svg><use href="#i-tune"/></svg><b>관심사·거리<br>나이로 검색</b></div>
+                  <div><svg><use href="#i-block"/></svg><b>연락처 차단<br>지인 회피</b></div>
+                </div>
+                <span class="badge18">시럽 앱 · 성인(18+) 등급 안내</span>
+                <div class="go">시럽으로 이동 →</div>
+              </div>
+              <div class="purpose clk" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">
+                <div class="ptop">
+                  <div class="pico"><svg><use href="#i-meet"/></svg></div>
+                  <div><span class="eb">진지한 인연 · 프리미엄</span><h3>결혼 · 재혼 — 시럽인연</h3><div class="tag">전문 매니저가 직접 연결합니다</div></div>
+                </div>
+                <div class="feat3">
+                  <div><svg><use href="#i-verify"/></svg><b>신원<br>3중 인증</b></div>
+                  <div><svg><use href="#i-mgr"/></svg><b>매니저<br>1:1 매칭</b></div>
+                  <div><svg><use href="#i-won"/></svg><b>품격 있는<br>1:1 상담</b></div>
+                </div>
+                <div class="go">시럽인연 전용 사이트에서 상담 →</div>
+              </div>
+
+              <!-- 쇼핑 패턴 — 만남 상품 3종을 가격과 함께 한 화면에서 비교 -->
+              <div class="sec"><span class="eb">Shop · 만남 상품</span><h2>상품별로 골라 보세요</h2><div class="subttl">목적과 예산에 맞게 · 가격은 실제 판매가 기준</div></div>
+              <div class="tablewrap" style="margin:10px 18px">
+                <table class="map" style="min-width:0;font-size:13.5px">
+                  <thead><tr><th>상품</th><th>가격</th><th>목적</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>단체미팅</b></td><td>회당 <b>99,000원~</b></td><td>6:6 · 본인인증 참가자만</td></tr>
+                    <tr><td><b>시럽</b></td><td>앱 내 결제</td><td>1:1 · 친구·이성친구 (18+)</td></tr>
+                    <tr><td><b>시럽인연</b></td><td>전용 사이트 상담</td><td>결혼·재혼 · 매니저 1:1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="srcnote">단체미팅은 이 화면에서 바로 신청 · 시럽인연은 전용 사이트에서 프리미엄 상담으로 진행됩니다</div>
+              <button class="cta" onclick="go('meet')">단체미팅 신청하기</button>
+              <button class="cta blue" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">시럽인연 알아보기</button>
+              <div class="trust">
+                <h3>시럽인연이 다른 점</h3>
+                <ul>
+                  <li><span class="chk">✓</span><span><b>성혼비 없음</b> — 시장 관행은 가입비 외 성혼비 100~500만원 별도</span></li>
+                  <li><span class="chk">✓</span><span>신원·직업·혼인 서류 <b>3중 검증</b></span></li>
+                  <li><span class="chk">✓</span><span>전담 매니저 1:1 · 핵심 고객 <b>재결제율 47%</b></span></li>
+                  <li><span class="chk">✓</span><span>시놀, <b>중소벤처기업부 장관 표창</b> 수상 (2025.11)</span></li>
+                </ul>
+              </div>
+                            <div class="simg3">
+                <figure><div class="im"><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/5bc5c6c461710.png" alt="철저한 신원 인증" onerror="this.parentNode.parentNode.style.display='none'"></div><figcaption>철저한 신원 인증</figcaption></figure>
+                <figure><div class="im"><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/ba3aaf7d81608.png" alt="전문 매니저 1:1 매칭" onerror="this.parentNode.parentNode.style.display='none'"></div><figcaption>전문 매니저 1:1</figcaption></figure>
+                <figure><div class="im"><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/dab66cdd6546c.png" alt="다양한 미팅 파티" onerror="this.parentNode.parentNode.style.display='none'"></div><figcaption>다양한 미팅 파티</figcaption></figure>
+              </div>
+              <div class="srcnote">실제 시럽인연 콘텐츠 · 상세 상담과 가격 안내는 전용 사이트에서 진행합니다</div>
+              <!-- 시럽인연 = 프리미엄 별도 사이트(silovematch.sinor.co.kr). 앱 내 가격표는 제거, 상담은 전용 사이트로 링크아웃 (대표님 피드백) -->
+              <div class="purpose clk" onclick="window.open('https://silovematch.sinor.co.kr','_blank')" style="border-color:var(--blue-50)">
+                <div class="ptop"><div class="pico"><svg><use href="#i-meet"/></svg></div>
+                  <div><span class="eb">시럽인연 전용관</span><h3>품격 있는 결혼·재혼 상담</h3><div class="tag">전담 매니저가 조건에 맞는 분을 직접 연결합니다</div></div></div>
+                <div class="go">silovematch.sinor.co.kr에서 상담 예약 →</div>
+              </div>
+              <button class="cta blue" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">시럽인연 전용 사이트로 상담하기</button>
+
+              <div class="sec"><span class="eb">시럽 · 가볍게 시작</span><h2>친구부터 만나고 싶다면</h2></div>
+              <div class="purpose b">
+                <div class="ptop"><div class="pico"><svg><use href="#i-groups"/></svg></div>
+                  <div><span class="eb">1:1 · 시럽 앱</span><h3>친구 · 이성친구</h3><div class="tag">내 주변에서 관심사로 편하게</div></div></div>
+                <div class="feat3">
+                  <div><svg><use href="#i-pin"/></svg><b>내 주변<br>동네친구</b></div>
+                  <div><svg><use href="#i-tune"/></svg><b>관심사·거리<br>나이로 검색</b></div>
+                  <div><svg><use href="#i-block"/></svg><b>연락처 차단<br>지인 회피</b></div>
+                </div>
+                <span class="badge18">시럽 앱 · 성인(18+) 등급 안내</span>
+                <div class="go">시럽 보러가기 →</div>
+              </div>
+
+              <div class="sec"><span class="eb">FAQ</span><h2>자주 묻는 질문</h2></div>
+              <div class="faq">
+                <div class="fq">성혼비가 따로 있나요?<small>없습니다. 가입비로 끝납니다. 업계 관행인 성혼비 100~500만원이 시럽인연에는 없습니다.</small></div>
+                <div class="fq">회원 검증은 어떻게 하나요?<small>신분·직업·혼인 서류를 단계별로 확인합니다. 중소벤처기업부 장관 표창(2025.11).</small></div>
+                <div class="fq">단체미팅은 어떤 분이 신청하나요?<small>50~60대 싱글, 앱 프로필 공개가 부담스러운 분입니다. 6:6 · 본인인증 참가자만 참여합니다.</small></div>
+                <div class="fq">상담하면 바로 가입해야 하나요?<small>아닙니다. 상담은 무료이고, 조건과 비용을 확인한 뒤 결정하시면 됩니다.</small></div>
+              </div>
+              <div class="srcnote">회원 46,366 · 누적 매칭 9,273+ · 재결제율 47%</div>
+              <div style="height:14px"></div>
+            </div>
+
+            <!-- GROUPS -->
+            <div class="view" id="v-groups">
+              <div class="apphead"><span class="hh-title">모임 찾기</span><button class="ic-btn" onclick="openMy()"><svg><use href="#i-help"/></svg>마이<span class="dot" title="새 대화 3"></span></button></div>
+              <div class="searchbar"><svg><use href="#i-search"/></svg> 어떤 모임을 찾으세요?</div>
+              <div class="catgrid">
+                <div class="cat"><svg><use href="#i-cat-loc"/></svg><div class="l">지역</div></div>
+                <div class="cat"><svg><use href="#i-cat-run"/></svg><div class="l">운동</div></div>
+                <div class="cat"><svg><use href="#i-travel"/></svg><div class="l">여행</div></div>
+                <div class="cat"><svg><use href="#i-cat-cul"/></svg><div class="l">문화</div></div>
+                <div class="cat"><svg><use href="#i-cat-hobby"/></svg><div class="l">취미</div></div>
+              </div>
+              <div class="stats">
+                <div class="stat"><div class="n">1,750+</div><div class="l">운영 모임</div></div>
+                <div class="stat"><div class="n">11만+</div><div class="l">누적 가입</div></div>
+                <div class="stat"><div class="n">강남</div><div class="l">내 지역</div></div>
+              </div>
+              <div class="sec"><span class="seclink">전체 ›</span><span class="eb">My groups · 가입 4</span><h2>내 가입 모임</h2></div>
+              <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?auto=format&fit=crop&w=100&q=80" alt="사랑방"></div><div class="li"><h4>5학년 사랑방</h4><p>전체 · 자동 가입</p></div><span class="chev">›</span></div>
+              <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=100&q=80" alt="시놀트립"></div><div class="li"><h4>시놀트립</h4><p>마포구 · 1,672명 가입 · 8/30 영종도</p></div><span class="chev">›</span></div>
+              <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=100&q=80" alt="클럽"></div><div class="li"><h4>CLUB NO.1</h4><p>서초구 · 128명 가입 · 8/12 정모</p></div><span class="chev">›</span></div>
+              <div class="sec"><span class="eb">Discover · 내 근처 모임 찾기</span><h2>주제별 모임</h2></div>
+              <div class="hrow">
+                <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=400&q=80" alt="친목"></div><div class="gb"><h4>친목 모임</h4><div class="gm">인생을 재밌게</div></div></div>
+                <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=400&q=80" alt="취미배움"></div><div class="gb"><h4>취미 배움 모임</h4><div class="gm">인생을 알차게</div></div></div>
+                <div class="gcard"><div class="gt img-slot"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="노래"></div><div class="gb"><h4>추억의 팝송</h4><div class="gm">홍대 · 5/11명</div></div></div>
+              </div>
+              <a class="evbig" href="#" onclick="return appEvent('group_create')">
+                <span class="pt">11만P</span>
+                <span class="tx"><b>모임을 열면 11만 포인트</b><span>모임개설 이벤트 · 바로 적립</span></span>
+                <span class="ch">›</span>
+              </a>
+              <button class="cta" onclick="appEvent('group_create')">＋ 내 모임 만들기</button>
+
+              <!-- 커뮤니티 패턴 — 모임 + 스토리 탭 통합 (기존 앱 story 탭 흡수) -->
+              <div class="sec"><span class="eb">Community</span><h2>우리들의 이야기</h2><div class="subttl">모임 후기와 시니어칼럼을 한 곳에서</div></div>
+              <div class="chattabs">
+                <button class="cht on" onclick="chatTab(this,'st-review')">모임 후기</button>
+                <button class="cht" onclick="chatTab(this,'st-column')">시니어칼럼</button>
+              </div>
+              <div id="st-review" class="chatpane on">
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=100&q=80" alt="성혼 후기"></div><div class="li"><h4>“혼자일 줄 알았던 60대, 다시 설렙니다”</h4><p>시럽인연 성혼 · 서울 · 62세</p></div><span class="chev">›</span></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1543096222-72de739f7917?auto=format&fit=crop&w=100&q=80" alt="단체미팅 후기"></div><div class="li"><h4>“단체미팅에서 편하게, 부담 없이 만났어요”</h4><p>5060 단체미팅 · 강남 · 58세</p></div><span class="chev">›</span></div>
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=100&q=80" alt="여행 후기"></div><div class="li"><h4>“또래분들과 함께라 몸도 마음도 편했어요”</h4><p>시놀트립 · 제주 2박 3일</p></div><span class="chev">›</span></div>
+                <button class="cta ghost">후기 더 보기</button>
+              </div>
+              <div id="st-column" class="chatpane">
+                <div class="lrow"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=100&q=80" alt="맨발걷기"></div><div class="li"><h4>맨발걷기, 정말 효과 있을까</h4><p>건강 · 하단 카드 → 취미 모임</p></div><span class="chev">›</span></div>
+                <div class="lrow" onclick="go('meet')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=100&q=80" alt="재혼"></div><div class="li"><h4>60대 재혼 준비 체크리스트</h4><p>재혼 · 하단 카드 → 시럽인연 상담</p></div><span class="chev">›</span></div>
+                <div class="lrow" onclick="go('life')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="또래 여행"></div><div class="li"><h4>또래와 떠나는 국내 여행 코스 5선</h4><p>여행 · 하단 카드 → 시놀트립</p></div><span class="chev">›</span></div>
+                <button class="cta ghost">칼럼 191편 전체 보기</button>
+              </div>
+
+              <!-- 대화방 — 모임 / 1:1 탭 분리 (대표님 피드백) -->
+              <div class="sec"><span class="eb">Chat</span><h2>대화방</h2><div class="subttl">모임 대화와 1:1 대화를 나눠 봅니다</div></div>
+              <div class="chattabs">
+                <button class="cht on" onclick="chatTab(this,'gc-group')">모임 대화 <span class="cnum" style="min-width:18px;height:18px;font-size:11px">2</span></button>
+                <button class="cht" onclick="chatTab(this,'gc-direct')">1:1 대화 <span class="cnum" style="min-width:18px;height:18px;font-size:11px">1</span></button>
+              </div>
+              <div id="gc-group" class="chatpane on">
+                <div class="croom">
+                  <span class="cav">👥</span>
+                  <div class="cbd"><h4>8/17 강남 단체미팅</h4><p>[운영 공지] 집결 장소는 강남역 3번 출구입니다</p></div>
+                  <span class="cmeta"><span class="ctime">10분 전</span><span class="cnum">2</span></span>
+                </div>
+                <div class="croom">
+                  <span class="cav">✈️</span>
+                  <div class="cbd"><h4>제주 한림 2박3일 · 8월 출발</h4><p>출발 3일 전 준비물 안내드립니다</p></div>
+                  <span class="cmeta"><span class="ctime">어제</span><span class="ctag b">여행</span></span>
+                </div>
+                <div class="croom">
+                  <span class="cav">🥾</span>
+                  <div class="cbd"><h4>북한산 둘레길 걷기 모임</h4><p>이번 주 토요일 9시 불광역에서 뵈어요</p></div>
+                  <span class="cmeta"><span class="ctime">2일 전</span></span>
+                </div>
+                <div class="srcnote">여행·단체미팅은 <b>결제 완료 시 해당 일정 방에 자동 초대</b>됩니다</div>
+              </div>
+              <div id="gc-direct" class="chatpane">
+                <div class="croom">
+                  <span class="cav">💬</span>
+                  <div class="cbd"><h4>김○수 님</h4><p>안녕하세요, 모임에서 뵀습니다</p></div>
+                  <span class="cmeta"><span class="ctime">1시간 전</span><span class="cnum">1</span></span>
+                </div>
+                <div class="croom">
+                  <span class="cav">💬</span>
+                  <div class="cbd"><h4>박○영 님</h4><p>다음 정모 때 뵐게요</p></div>
+                  <span class="cmeta"><span class="ctime">3일 전</span></span>
+                </div>
+                <div class="srcnote">1:1 대화는 <b>모임장·참여 회원</b>과의 개인 대화입니다</div>
+              </div>
+
+              <div class="note"><b>대화 진입은 세 곳입니다</b> — ① 홈 「나에게 온 대화방」 ② 여기 모임 탭의 대화방(모임/1:1) ③ 마이페이지 상단. 새 대화가 오면 <b>헤더의 「마이」에 빨간 점</b>이 뜹니다(대표님 피드백 반영). 목록에서는 숫자, 탭·아이콘에서는 점 — 점은 <b>대화방을 실제로 열 때</b> 사라집니다.</div>
+              <div style="height:14px"></div>
+            </div>
+
+          </div>
+          <div class="tabbar">
+            <button class="tab on" id="t-home" onclick="go('home')"><svg><use href="#i-home"/></svg>홈</button>
+            <button class="tab" id="t-groups" onclick="go('groups')"><svg><use href="#i-groups"/></svg>모임</button>
+            <button class="tab" id="t-life" onclick="go('life')"><svg><use href="#i-travel"/></svg>여가</button>
+            <button class="tab" id="t-meet" onclick="go('meet')"><svg><use href="#i-meet"/></svg>만남</button>
+          </div>
+        </div>
+
+        <!-- ============ WEB ============ -->
+        <div class="phone webwrap" id="webwrap">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="webbar"><span class="u">sinor.co.kr</span></div>
+            <div class="appbar"><span class="bk">‹</span><span class="ti">시놀</span><span class="cl">✕</span></div>
+            <div class="wtop"><span class="logo"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>시놀</b></span></span><a class="wdl" href="https://sinor.co.kr/download" target="_blank" rel="noopener"><svg><use href="#i-gplay"/></svg>앱 설치</a></div>
+            <div class="wnav">
+              <a class="on" href="https://sinor.co.kr/" target="_blank" rel="noopener">홈</a>
+              <a href="https://sinor.co.kr/jeju" target="_blank" rel="noopener">여행</a>
+              <a href="https://sinor.co.kr/meeting" target="_blank" rel="noopener">만남</a>
+              <a href="https://sinor.co.kr/moim" target="_blank" rel="noopener">모임</a>
+              <a href="https://sinor.co.kr/information" target="_blank" rel="noopener">칼럼</a>
+            </div>
+
+            <!-- HERO — 매출 전환 우선(1순위): 상담·신청 -->
+            <div class="whero">
+              <div class="bimg img-slot">
+                <img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/dab66cdd6546c.png" alt="시놀 만남·여행·모임" onerror="this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'">
+                <div class="ov"></div>
+                <div class="htx"><span class="eb">50+ 인생 2막, 시놀에서</span><h3 style="display:none"></h3><h2>다시 만나고,<br>다시 떠나는 하루</h2></div>
+              </div>
+            </div>
+            <div class="herobtns">
+              <a class="p" href="https://silovematch.sinor.co.kr" target="_blank" rel="noopener">무료 인연 상담<small>결혼·재혼 · 전담 매니저 1:1</small></a>
+              <a class="s" href="https://sinor.co.kr/meeting" target="_blank" rel="noopener">단체미팅 신청<small>이번 주 · 99,000원</small></a>
+            </div>
+            <div class="herohint">앱 설치 없이 <b>웹에서 바로 상담·신청·결제</b>가 됩니다.</div>
+            <div class="inappnote">앱 내 웹뷰(<b>web.sinor.co.kr</b>) 상태입니다 — 이미 앱 안이므로 <b>설치 유도를 모두 숨깁니다</b>. 목표는 상담·신청·결제 완결.</div>
+            <div class="evstrip">
+              <a class="ev iv" href="https://sinor.co.kr/?utm_source=app&amp;utm_medium=invite&amp;utm_campaign=inviteFriendsByLink" target="_blank" rel="noopener">
+                <span class="evtx"><span class="evtag">친구초대 이벤트</span><b>친구도 나도 <i>5,000원</i> 받기</b></span>
+                <span class="cta2 ev-web">앱 받고 초대</span><span class="cta2 ev-app">친구 초대하기</span>
+              </a>
+              <a class="ev op" href="https://sinor.co.kr/download" target="_blank" rel="noopener">
+                <span class="evtx"><span class="evtag">모임개설 이벤트</span><b>모임 열면 <i>11만 포인트</i></b></span>
+                <span class="cta2 ev-web">앱에서 개설</span><span class="cta2 ev-app">모임 개설하기</span>
+              </a>
+            </div>
+
+            <!-- 만남 — 매출 66% (최우선 수익 블록) -->
+            <div class="wsec"><span class="eb">만남 · 매출의 66%</span><h2>어떤 만남을 찾으세요?</h2></div>
+            <div class="goaltag"><span class="dot"></span>이 구역 목표 — <b>상담·신청(매출)</b> · 앱 유도 없음</div>
+            <div class="purpose b clk" onclick="window.open('https://sinor.co.kr/silove','_blank')">
+              <div class="ptop"><div class="pico"><svg><use href="#i-groups"/></svg></div>
+                <div><span class="eb">1:1 · 가볍게</span><h3>친구 · 이성친구 — 시럽</h3><div class="tag">내 주변에서 관심사로 편하게</div></div></div>
+              <span class="badge18">시럽 앱 · 성인(18+) 등급 안내</span>
+              <div class="go">시럽 보러가기 →</div>
+            </div>
+            <div class="card" onclick="window.open('https://sinor.co.kr/meeting','_blank')"><div class="thumb img-slot"><span class="pill pink">잔여 3석</span><img src="https://cdn.imweb.me/upload/S20220224fb2dc3639636b/dab66cdd6546c.png" alt="시놀 단체미팅" onerror="this.src='https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80'"></div><div class="bd"><span class="eb" style="color:var(--pink)">단체미팅 · 함께</span><h3>[서울·강남] 5060 품격 단체미팅</h3><div class="meta"><span>8/17 (토) 17시</span><span class="seats">잔여 3석</span></div><div class="price"><b>99,000원</b> · 성혼비 없음 · 본인인증 참가자만</div></div></div>
+            <button class="cta" onclick="window.open('https://sinor.co.kr/meeting','_blank')">웹에서 바로 신청</button>
+            <div class="purpose clk" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">
+              <div class="ptop"><div class="pico"><svg><use href="#i-meet"/></svg></div>
+                <div><span class="eb">진지한 인연 · 프리미엄</span><h3>시럽인연</h3><div class="tag">전문 매니저가 직접 연결합니다</div></div></div>
+              <div class="feat3">
+                <div><svg><use href="#i-verify"/></svg><b>신원<br>3중 인증</b></div>
+                <div><svg><use href="#i-mgr"/></svg><b>매니저<br>1:1 매칭</b></div>
+                <div><svg><use href="#i-won"/></svg><b>품격 있는<br>1:1 상담</b></div>
+              </div>
+              <div class="go">silovematch.sinor.co.kr 전용관 →</div>
+            </div>
+            <div class="empathy">
+              <div class="eh">재혼도, 자녀도, 사별도 — 눈치 보지 않아도 됩니다<span>일본 마리슈 「리본 마크」 벤치마크 · 본인이 스스로 다는 공감 배지</span></div>
+              <div class="er"><div>재혼 이해</div><div>자녀 이해</div><div>사별 공감</div></div>
+            </div>
+            <button class="cta blue" onclick="window.open('https://silovematch.sinor.co.kr','_blank')">시럽인연 전용 사이트로 상담하기</button>
+            <div class="storystrip">
+              <div class="sh"><span class="eb">우리들의 이야기 · 후기</span><span class="mo">성혼·매칭 후기가 상담 전환을 높입니다</span></div>
+              <div class="lrow" onclick="window.open('https://silovematch.sinor.co.kr','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=100&q=80" alt="성혼 후기"></div><div class="li"><h4>“혼자일 줄 알았던 60대, 다시 설렙니다”</h4><p>시럽인연 성혼 · 서울 · 62세</p></div><span class="chev">›</span></div>
+              <div class="lrow" onclick="window.open('https://sinor.co.kr/meeting','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1543096222-72de739f7917?auto=format&fit=crop&w=100&q=80" alt="단체미팅 후기"></div><div class="li"><h4>“단체미팅에서 편하게, 부담 없이 만났어요”</h4><p>5060 단체미팅 · 강남 · 58세</p></div><span class="chev">›</span></div>
+            </div>
+
+            <!-- 여행 — 구독 매출 -->
+            <div class="wsec"><span class="eb">여행 · 시놀트립</span><h2>구독하고, 이벤트로 떠나기</h2></div>
+            <div class="goaltag"><span class="dot"></span>이 구역 목표 — <b>멤버십 구독 결제(매출)</b> · 앱 유도 없음</div>
+            <div class="card" onclick="window.open('https://sinor.co.kr/jeju','_blank')"><div class="thumb img-slot"><span class="pill blue">구독 멤버십</span><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="시놀트립"></div><div class="bd"><span class="eb" style="color:var(--blue)">시놀트립 멤버십</span><h3>연 49,900원, 매달 떠나는 또래 여행</h3><div class="price">가입 즉시 <b>전 상품 멤버십가</b></div></div></div>
+            <div class="card" onclick="window.open('https://sinor.co.kr/jeju','_blank')"><div class="thumb img-slot"><span class="pill blue">이벤트 여행</span><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="제주 여행"></div><div class="bd"><h3>제주 한림 2박 3일</h3><div class="price"><s>320,000원</s> → <b>240,000원</b> <span>멤버십가</span></div></div></div>
+            <button class="cta ghost" onclick="window.open('https://sinor.co.kr/jeju','_blank')">시놀트립 구독하고 예약</button>
+
+            <!-- 모임 — 앱 다운로드(2순위): 앱 유도는 여기서만 -->
+            <div class="wsec"><span class="eb">모임 · 취미·동호회 커뮤니티</span><h2>1,750개+ 모임, 앱에서 참여</h2></div>
+            <div class="goaltag app"><span class="dot"></span>이 구역 목표 — <b>앱 설치</b> · 참여·채팅은 앱에서</div>
+            <div class="lrow" onclick="window.open('https://sinor.co.kr/moim','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=100&q=80" alt="등산 모임"></div><div class="li"><h4>북한산 둘레길 걷기 모임</h4><p>마포구 · 1,672명 · 이번 주 토요일</p></div><span class="chev">›</span></div>
+            <div class="lrow" onclick="window.open('https://sinor.co.kr/moim','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=100&q=80" alt="음악 모임"></div><div class="li"><h4>7080 통기타 · 노래 모임</h4><p>강남구 · 매주 목요일 저녁</p></div><span class="chev">›</span></div>
+            <a class="evbig" href="https://sinor.co.kr/download" target="_blank" rel="noopener">
+              <span class="pt">11만P</span>
+              <span class="tx"><b>모임을 열면 11만 포인트</b><span>모임개설 이벤트 · 개설은 앱에서</span></span>
+              <span class="ch">›</span>
+            </a>
+            <div class="appinline">
+              <a href="https://play.google.com/store/apps/details?id=com.sinor.gathering" target="_blank" rel="noopener"><svg><use href="#i-gplay"/></svg>앱에서 모임 참여</a>
+              <a href="https://apps.apple.com/kr/app/id6503413274" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>앱에서 모임 참여</a>
+            </div>
+
+            <!-- 칼럼 — 검색 유입 엔진 (하단 관련 상품·앱 설치 카드) -->
+            <div class="wsec"><span class="eb">칼럼 · 191편</span><h2>시니어칼럼</h2></div>
+            <div class="goaltag lead"><span class="dot"></span>이 구역 목표 — <b>검색 유입 → 관련 상품·앱 설치</b> · 글 하단 전환 카드</div>
+            <div class="lrow" onclick="window.open('https://sinor.co.kr/information','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=100&q=80" alt="맨발걷기"></div><div class="li"><h4>맨발걷기, 정말 효과 있을까</h4><p>건강 · 하단 카드 → 취미 모임 앱 설치</p></div><span class="chev">›</span></div>
+            <div class="lrow" onclick="window.open('https://sinor.co.kr/information','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=100&q=80" alt="재혼"></div><div class="li"><h4>60대 재혼 준비 체크리스트</h4><p>재혼 · 하단 카드 → 시럽인연 상담</p></div><span class="chev">›</span></div>
+            <div class="lrow" onclick="window.open('https://sinor.co.kr/information','_blank')"><div class="av img-slot"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="또래 여행"></div><div class="li"><h4>또래와 떠나는 국내 여행 코스 5선</h4><p>여행 · 하단 카드 → 시놀트립 멤버십</p></div><span class="chev">›</span></div>
+
+            <!-- 부모님께 공유 — 리드/바이럴 (설치 버튼 아님, 공유) -->
+            <div class="sharebar">
+              <h3>부모님께 시놀을 알려드리세요</h3>
+              <p>읽는 사람은 4050 자녀, 쓸 사람은 60대 부모님입니다. 설치가 아니라 <b>공유</b>로 시작합니다.</p>
+              <div class="sharebtns"><a class="kko" href="#" onclick="return false">카카오로 공유</a><a class="sms" href="#" onclick="return false">문자로 공유</a></div>
+            </div>
+
+            <div class="wsec"><span class="eb">AEO · FAQ 스키마</span><h2>자주 묻는 질문</h2></div>
+            <div class="schema-tag">FAQPage JSON-LD 부착 — AI 답변 인용 대상</div>
+            <div class="faq">
+              <div class="fq">5060 단체미팅은 어떤 사람이 신청하나요?<small>50~60대 싱글, 새로운 인연을 원하는 분, 앱 프로필 공개는 부담스러운 분입니다.</small></div>
+              <div class="fq">성혼비가 따로 있나요?<small>시럽인연은 성혼비 없이 총액이 끝납니다. 시장 관행(가입비 외 성혼비 100~500만원)과 다릅니다.</small></div>
+              <div class="fq">회원 검증은 어떻게 하나요?<small>신분증·직업 등 단계별 인증을 거쳐 검증된 회원만 매칭됩니다. 중소벤처기업부 장관 표창(2025.11).</small></div>
+            </div>
+
+            <!-- 앱 다운로드 — 단 하나의 통합 지점 -->
+            <div class="wsec"><span class="eb">앱 다운로드 · sinor.co.kr/download</span><h2>더 자주 만나려면, 앱으로</h2></div>
+            <div class="dlwrap">
+              <div class="dlapp">
+                <div class="dlicon"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg></div>
+                <div class="dlname"><b>시놀</b><span>50+ 친구만들기 &amp; 모임 · 취미 동호회</span></div>
+              </div>
+              <div class="dlbtns">
+                <a href="https://play.google.com/store/apps/details?id=com.sinor.gathering" target="_blank" rel="noopener"><svg><use href="#i-gplay"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+                <a href="https://apps.apple.com/kr/app/id6503413274" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Download on the</small>App Store</span></a>
+              </div>
+              <div class="dlnote">웹에서 보던 모임 · 단체미팅을 앱에서 이어서 봅니다. <b>채팅과 알림은 앱에서만</b> 동작합니다.</div>
+            </div>
+            <div class="srcnote">실측 근거 — 경로 <b>/download</b> 「시놀 앱 다운로드」 · Play 제목 「시놀 - 50+ 친구만들기&amp;모임 취미 동호회」(확정) · iOS 앱 ID는 <b>귀속 충돌로 확인 필요</b>(미확인)</div>
+            <div class="note"><b>페이지별 단일 목표(웹 요구서 §5):</b> 같은 앱 버튼을 전 페이지에 달지 않습니다. <b>만남·여행 = 매출</b>(상담·신청·결제, 앱 유도 없음) · <b>모임·칼럼 = 앱 설치</b> · 자녀 타깃 = 공유. 시럽 앱 유도는 <b>/silove 내부에서만</b> + 성인(18+) 병기.</div>
+
+            <div class="wfoot">
+              <div class="fl">
+                <a href="https://sinor.co.kr/" target="_blank" rel="noopener">홈</a>
+                <a href="https://sinor.co.kr/jeju" target="_blank" rel="noopener">여행</a>
+                <a href="https://sinor.co.kr/meeting" target="_blank" rel="noopener">만남</a>
+                <a href="https://sinor.co.kr/moim" target="_blank" rel="noopener">모임</a>
+                <a href="https://sinor.co.kr/information" target="_blank" rel="noopener">칼럼</a>
+                <a href="https://sinor.co.kr/meeting" target="_blank" rel="noopener">단체미팅</a>
+                <a href="https://sinor.co.kr/silove" target="_blank" rel="noopener">시럽</a>
+                <a href="https://sinor.co.kr/adv" target="_blank" rel="noopener">광고상품</a>
+                <a href="https://sinor.co.kr/company" target="_blank" rel="noopener">회사소개</a>
+                <a href="https://sinor.co.kr/download" target="_blank" rel="noopener">앱 다운로드</a>
+              </div>
+              <div class="cp">© SINOR · sinor.co.kr</div>
+            </div>
+            <div style="height:20px"></div>
+          </div>
+          <div class="dlbar" id="webdlbar">
+            <div class="dtx"><b>시놀 앱 설치</b><span>모임·채팅·알림은 앱에서</span></div>
+            <a class="dgo" href="https://sinor.co.kr/download" target="_blank" rel="noopener">다운로드</a>
+            <button class="dx" onclick="dismissDlbar(event)" aria-label="닫기">×</button>
+          </div>
+        </div>
+
+        <!-- ===== v4: 우측 기획 주석 패턴 ===== -->
+        <div class="annos">
+          <div class="anno-guide">
+            <span class="eb">Read this · 화면 보는 법</span>
+            <h4>왼쪽은 실제 화면, 아래는 기획 의도</h4>
+            <p>상단 <b>앱/웹 토글</b>로 두 화면을 바꾸고, 하단 4대 메뉴와 카드를 눌러 이동해 보세요. 문구·가격·후기는 실제 시놀·시럽·시럽인연에서 가져왔습니다.</p>
+          </div>
+
+          <div class="issuebox">
+            <div class="ttl">⚠ 확인 필요 이슈 · 컨펌 대상</div>
+            <ul>
+              <li><span class="ck">확인</span><span>실제 <b>시놀 앱 AS-IS는 5탭</b>(홈·내 모임·스토리·대화방·내정보)입니다. V3.2는 <b>목적형 4탭</b>(홈·모임·여가·만남)으로 재편 — 스토리(글)는 모임으로, 대화는 <b>모임 탭의 모임/1:1 분리</b>·홈·마이 3중 진입, 내정보는 우측 상단(대화 뱃지)으로 흡수, <b>여행은 「여가」로 확장</b>(클래스·운세·여행 통합). 개편 이력은 <span style="font-family:var(--mono)">docs/11_IA_메뉴개편</span>.</span></li>
+            <li><span class="ck">확인</span><span>실제 <b>sinor.co.kr 웹 네비는 서비스형</b>(시놀 모임앱·시럽 만남앱·단체미팅·시럽인연·여행·칼럼)입니다. 앱 V3 4탭과 구조가 달라, 웹/앱 정합 범위 결정 필요.</span></li>
+              <li><span class="ck">확인</span><span>단체미팅 <b>/meeting·/download 등 페이지는 이미 존재</b>. 신설이 아니라 연결·측정 작업 — 개발 범위 재확인.</span></li>
+              <li><span class="ck">확인</span><span>가격·잔여석·후기는 <b>목업용 예시값</b>. 실서비스 값 연동은 개발 Phase 0 이후.</span></li>
+            </ul>
+          </div>
+
+          <div class="annostep"><div class="num">1</div><div class="as-t"><h5>홈 — 오늘의 발견</h5><p>나에게 온 대화방 + 이벤트 배너 2종 + 검색바 + 오늘의 추천 + 단체미팅·시럽인연·사주 연애운.</p><span class="tag2">대화 재진입 · search_term</span></div></div>
+          <div class="annostep b"><div class="num">2</div><div class="as-t"><h5>모임 — 커뮤니티 자산</h5><p>1,750개+ 모임·카테고리 + 대화방(모임/1:1 탭) + 스토리(후기·칼럼). 채팅은 여기서 진입.</p><span class="tag2 b">리텐션 · 대화 진입</span></div></div>
+          <div class="annostep"><div class="num">3</div><div class="as-t"><h5>여가 — 클래스·운세·여행 (3 in 1)</h5><p>시놀클래스 71개 프로그램 · 사주인연(운세) · 시놀트립 멤버십(연 49,900). 여행 탭이 여가로 확장.</p><span class="tag2">구독 · 재방문</span></div></div>
+          <div class="annostep b"><div class="num">4</div><div class="as-t"><h5>만남 — 목적 분기</h5><p>가볍게=시럽(老맨스·18+), 진지하게=시럽인연(프리미엄 전용 사이트), 함께=단체미팅.</p><span class="tag2 b">매출 66% · 전화 상담</span></div></div>
+          <div class="annostep"><div class="num">＋</div><div class="as-t"><h5>마이 — 우측 상단 (대화 뱃지)</h5><p>모든 화면 헤더 우측. 나에게 온 대화방 + 프로필·포인트·결제. 새 대화 오면 빨간 점.</p><span class="tag2">대화 뱃지 · 개인설정</span></div></div>
+          <div class="annostep"><div class="num">5</div><div class="as-t"><h5>대화방 = 리텐션 엔진 (여행·미팅 확장)</h5><p>여행 단체·단체미팅도 모임 대화방에 통합. 하위 필터(전체·취미·여행·미팅)로 구분하되 <b>알림은 한 곳에 집중</b> — 안 읽은 게 하나만 떠도 들어옵니다. 운영자는 출발 안내·집결·후기를 한 채널에서 공지.</p><span class="tag2">DAU · 노쇼↓ · 재신청↑</span></div></div>
+
+          <div class="expect">✓ <b>기대 결과:</b> 발견(홈) → 목적 완수 → <b>대화방 리텐션</b>으로 30일 활성 기준선 대비 상승 [확인 필요]. 여행·미팅이 일회성에서 지속 관계로 전환</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 매핑 -->
+  <section class="sect" id="mapping">
+    <div class="sect-hd reveal">
+      <span class="eb">No Waste · 개발 관점</span>
+      <h2>9개 섹션 → 4대 메뉴, 아무것도 안 버립니다</h2>
+      <p>기존 홈의 9개 섹션·수익 카드·이벤트·컴포넌트가 4대 메뉴 어디로 가는지 1:1로 옮깁니다. <b>빠지는 섹션 0개</b> — 새 IA를 위해 기존 개발 자산을 다시 만드는 일은 없습니다.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="map">
+        <thead><tr><th>기존 홈 섹션 (v2.0)</th><th>새 위치 (V3)</th><th>상속 규격</th></tr></thead>
+        <tbody>
+          <tr><td>검색바</td><td><span class="tag2">홈 상단</span></td><td>search_term 수집</td></tr>
+          <tr><td>기획전 배너</td><td><span class="tag2">홈</span></td><td>radius 16px · 세션당 첫 노출</td></tr>
+          <tr><td>카테고리 격자</td><td><span class="tag2 b">모임 상단</span></td><td>아이콘 + 한글 라벨</td></tr>
+          <tr><td>수익카드 · 단체미팅</td><td><span class="tag2">홈</span> + <span class="tag2 b">만남</span></td><td>잔여 3석 강조</td></tr>
+          <tr><td>새로 열린 모임</td><td><span class="tag2">홈</span> + <span class="tag2 b">모임</span></td><td>20% 노출 · 정원 표시</td></tr>
+          <tr><td>사주 연애운(구 인연 진단)</td><td><span class="tag2">홈</span> + <span class="tag2 b">여가·운세</span></td><td>무료 운세 · 재방문 훅</td></tr>
+          <tr><td>내 지역 모임</td><td><span class="tag2">홈</span> + <span class="tag2 b">모임</span></td><td>미설정 시 설정 유도</td></tr>
+          <tr><td>수익카드 · 이번 주 여행</td><td><span class="tag2">홈</span> + <span class="tag2 b">여가·여행</span></td><td>정가 vs 멤버십가</td></tr>
+          <tr><td>광고 슬롯</td><td><span class="tag2">홈 (4주 후)</span></td><td>개편과 동시 도입 금지</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- v5: 검색·발견 채널 전략 (그로스 · SEO/ASO/AEO/GEO) -->
+  <section class="sect" id="channels">
+    <div class="sect-hd reveal">
+      <span class="eb">Growth · 검색이 데려온다</span>
+      <h2>고객은 검색으로 옵니다 — 4개 채널을 각각 잡습니다</h2>
+      <p>유입의 <b>57%가 검색</b>입니다(GA4). 화면만 바꾸면 절반이 샙니다. 검색·앱스토어·AI답변·AI크롤러 네 곳에서 시놀이 <b>발견되고, 인용되고, 설치되게</b> 만드는 것이 그로스의 첫 레버입니다. 실행은 실서비스(sinor.co.kr·스토어)에 적용하며, 이 브리프 문서 자체는 <span class="schema-tag" style="margin:0">noindex</span> 처리했습니다.</p>
+    </div>
+    <div class="chgrid reveal">
+      <div class="chc warn">
+        <div class="hd"><h4>SEO — 검색 유입</h4><span class="st">주의</span></div>
+        <div class="diag">시럽인연 메인(조회 <b>6,585 · 전체 45%</b>)의 제목이 브랜드만("시놀 시럽인연") — 검색어가 없습니다. 반면 단체미팅은 제목에 "5060·지역·월"이 있어 이탈 12%로 최고. <b>이 차이가 답입니다.</b></div>
+        <div class="act"><b>실행:</b> 페이지별 title에 검색어 삽입("5060 단체미팅"·"시니어 재혼"), 칼럼 191편 내부링크로 서비스 연결, sitemap·canonical 정비.</div>
+        <div class="own">담당 개발·기획 · 실행 위치 sinor.co.kr</div>
+      </div>
+      <div class="chc risk">
+        <div class="hd"><h4>ASO — 앱스토어</h4><span class="st">위험</span></div>
+        <div class="diag">App Store 시놀이 <b>영어로만 등록</b> — 한국어 키워드 미인덱싱. 시럽은 18+ 등급으로 설치 마찰.</div>
+        <div class="act"><b>실행:</b> App Store 한국어 로컬라이제이션(이름·부제·키워드 100자), Play 데이터 안전 재제출, 첫 스크린샷에 "5060 단체미팅" 배치.</div>
+        <div class="own">담당 그로스·개발 · 실행 위치 스토어 콘솔</div>
+      </div>
+      <div class="chc ok">
+        <div class="hd"><h4>AEO — AI 답변 인용</h4><span class="st">양호</span></div>
+        <div class="diag">시럽인연 페이지에 <b>이미 FAQ가 있고</b> 구글이 본문을 읽고 있습니다("40세 이상"·"성혼비 없음"). 새로 쓸 필요 없이 <b>구조화 표시(스키마)만</b> 얹으면 스니펫 후보가 됩니다.</div>
+        <div class="act"><b>실행:</b> 시럽인연·단체미팅에 FAQPage JSON-LD 부착(아래 웹 프로토 예시). "결혼정보회사 가격은?"·"60대 재혼 절차는?" 질문형 제목 글 10편, 첫 문단에 두 문장으로 답부터.</div>
+        <div class="own">담당 개발 · 실행 위치 sinor.co.kr</div>
+      </div>
+      <div class="chc warn">
+        <div class="hd"><h4>GEO — AI 크롤러 접근</h4><span class="st">주의</span></div>
+        <div class="diag">28일간 AI 유입 <b>61명</b>(챗GPT 47·제미나이 6·클로드 5·퍼플렉시티 3) 실측. 그런데 sinor.co.kr이 봇 접근을 차단합니다 — 읽히지 않으면 인용되지 않습니다.</div>
+        <div class="act"><b>실행:</b> robots.txt에서 GPTBot·PerplexityBot·ClaudeBot·Google-Extended 허용. 회사소개에 팩트 문장 집결(누적 가입 11만+·모임 1,750개+·재결제율 47.0%·성혼비 없음)과 언론 보도(플래텀·아크로팬 등)를 인용 근거로.</div>
+        <div class="own">담당 개발 · 실행 위치 서버 설정</div>
+      </div>
+    </div>
+    <div class="note" style="max-width:1080px;margin:16px auto 0">
+      <b>측정과 연결:</b> 네 채널 모두 GA4·서치콘솔·네이버 서치어드바이저로 유입을 계측하고, 도착 페이지의 <b>search_term·설치 전환</b> 이벤트로 판정합니다. 채널→화면→전환이 한 줄로 이어져야 그로스 실험이 성립합니다.
+    </div>
+  </section>
+
+
+  <!-- 7. 비즈니스 임팩트 -->
+  <section class="sect" id="impact">
+    <div class="sect-hd reveal">
+      <span class="eb">Business Impact · COO · CEO</span>
+      <h2>돈이 어디서 나고, 무엇으로 판정하나</h2>
+      <p>매출의 66%는 매칭(만남)에서 납니다. 개편은 그 유입을 늘리고, 습관(리텐션)을 모임으로 만들고, 구독(여행)으로 예측 가능한 매출을 더합니다.</p>
+    </div>
+    <div class="bizg">
+      <div class="biz reveal"><div class="h"><span class="dotc"></span><h4>만남 — 매칭</h4></div><div class="n">매출 66%</div><ul><li>시럽인연 객단가 <b>300~400만원</b></li><li>핵심 고객 <b>재결제율 47%</b> · 성혼비 없음</li><li>흑자 전환 조건 = 시럽인연 <b>월 +2건</b></li></ul></div>
+      <div class="biz b reveal"><div class="h"><span class="dotc"></span><h4>여가 · 여행 — 구독</h4></div><div class="n">49,900원 / 년</div><ul><li>월 4,158원 · 유일한 자사 유료 여행 상품</li><li>하나투어 등 제휴는 <b>광고 지면</b>(판매 아님)</li><li>예측 가능한 반복 매출 · 멤버십 락인</li></ul></div>
+      <div class="biz reveal"><div class="h"><span class="dotc"></span><h4>단체미팅 — 이벤트</h4></div><div class="n">99,000원 ~</div><ul><li>참가비 99,000~300,000원(<b>3배 편차</b>)</li><li>사이트 최고 구매 의도(이탈 12.0%)</li><li><b>가격 등급 분리가 구독 설계보다 선행</b></li></ul></div>
+    </div>
+
+    <div class="metricrow">
+      <div class="mbox reveal"><h4>성공 지표 <span class="pip">배포 후 8주</span></h4><ul>
+        <li><b>앱 설치 도달률</b><span class="v">1.4% → 5%+</span></li>
+        <li><b>30일 활성</b><span class="v">기준선 대비 상승 [확인 필요]</span></li>
+        <li><b>앱 내 검색 이용률</b><span class="v">진입점 없음 → 15%+</span></li>
+        <li><b>결제 이벤트 기록률</b><span class="v">20건/7개월 → 실제 대비 90%+</span></li>
+      </ul></div>
+      <div class="mbox warn reveal"><h4>가드레일 · 악화되면 실패 <span class="pip">상시</span></h4><ul>
+        <li><b>시럽인연 상담 신청 수</b><span class="v">감소 = 실패</span></li>
+        <li><b>단체미팅 신청 완료율</b><span class="v">감소 = 실패</span></li>
+        <li><b>모임 참여 후 이탈률</b><span class="v">악화 = 빈 모임 신호</span></li>
+        <li><b>첫 액션까지 시간 · 로딩</b><span class="v">증가 = 화면 복잡</span></li>
+      </ul></div>
+    </div>
+
+    <div class="events reveal">
+      <div class="evt"><b>primary_nav_tap</b>(menu)<small>4대 메뉴별 4주 기여도 측정</small></div>
+      <div class="evt"><b>mypage_open</b><small>우상단 마이페이지 진입</small></div>
+      <div class="evt"><b>chat_entry</b>(source, room_type)<small>맥락 진입 채팅의 출처 추적</small></div>
+      <div class="evt"><b>chat_filter_tap</b>(filter)<small>대화방 필터(전체·취미·여행·미팅) 이용 측정</small></div>
+    </div>
+    <div class="note" style="margin:16px 0 0;max-width:none">기존 16종 이벤트에 위 4종을 추가합니다. <b>측정 이벤트는 이 개편과 같은 작업에 포함</b>합니다 — 나중에 붙이면 대부분 안 붙습니다.</div>
+  </section>
+
+  <!-- 8. 직군별 -->
+  <section class="sect" id="roles">
+    <div class="sect-hd reveal">
+      <span class="eb">Read This · 직군별 확인 포인트</span>
+      <h2>당신 자리에서 볼 곳</h2>
+      <p>이 문서는 PO·기획·디자인·UX·개발·경영진이 <b>한 번에</b> 컨펌하도록 만들었습니다. 각자 아래를 보세요.</p>
+    </div>
+    <div class="roleg">
+      <div class="role reveal"><div class="who">PO · 기획</div><h4>왜 · 무엇을</h4><p>문제→진단→레버→해법의 논리와, 9→4 매핑(안 버림)을 확인하세요.</p><div class="look">→ §문제 · §레버 · §매핑</div></div>
+      <div class="role reveal"><div class="who">디자인</div><h4>브랜드 · 컴포넌트</h4><p>실제 로고·핑크/블루, 카드/버튼/칩 규격, 접근성(17px·48px·대비 4.5:1)을 확인하세요.</p><div class="look">→ §프로토타입</div></div>
+      <div class="role reveal"><div class="who">UX</div><h4>흐름 · 진입</h4><p>4대 메뉴 이동, 채팅 맥락 진입, 마이페이지 우상단 이동을 직접 눌러보세요.</p><div class="look">→ §프로토타입(앱/웹 토글)</div></div>
+      <div class="role reveal"><div class="who">개발 · CC/Codex</div><h4>재사용 · 측정</h4><p>매핑=재사용 근거, 신규 이벤트 3종, 측정 선행 조건, 실재하는 URL을 확인하세요.</p><div class="look">→ §매핑 · §임팩트</div></div>
+      <div class="role reveal"><div class="who">COO · CEO</div><h4>매출 · 리스크</h4><p>수익 라인, 흑자 조건(시럽인연 월+2), 8주 목표, 미결(측정공백·2026E 16억)을 확인하세요.</p><div class="look">→ §임팩트 · §다음 단계</div></div>
+    </div>
+  </section>
+
+  <!-- 9. 다음 단계 -->
+  <!-- 확정 사항 -->
+  <section class="sect" id="decided">
+    <div class="sect-hd reveal">
+      <span class="eb">Decided · 신진영 COO · 김민지 대표 확인</span>
+      <h2>확정 사항 10가지</h2>
+      <p>아래는 전부 확정입니다. 문서와 화면이 다르면 <b>화면이 기준</b>입니다. 네 문서(앱 기획·웹 요구서·개발자 프롬프트·목업)는 이것과 일치해야 합니다.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="map">
+        <thead><tr><th>#</th><th>확정 내용</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b></td><td><b>성공지표 1순위 = 매출 전환</b> (결제·상담·신청 완료). 앱 설치 유도 도달률(1.4%→5%)은 2순위</td><td>착수 1순위는 여전히 <b>측정 부착</b> — 결제 20건/7개월 상태에서는 판정 불가</td></tr>
+          <tr><td><b>2</b></td><td><b>웹 홈 히어로 = 매출 CTA</b> (무료 인연 상담 · 단체미팅 신청). 히어로에 앱 설치 버튼 없음</td><td>매출 1순위의 화면 구현</td></tr>
+          <tr><td><b>3</b></td><td><b>페이지별 단일 목표를 목표 배지로 표시</b> — 만남·여행=매출(앱 유도 없음) / 모임·칼럼=앱 설치 / 자녀=공유</td><td>전 페이지에 같은 앱 버튼을 다는 것은 금지</td></tr>
+          <tr><td><b>4</b></td><td><b>만남 = 1:1(시럽) · 단체미팅 · 시럽인연</b> 3분기 + <b>공감 배지</b>(재혼 이해·자녀 이해·사별 공감)</td><td>일본 마리슈 「리본 마크」 벤치마크. <b>본인이 스스로 다는 신호</b>이며 시스템 낙인이 아님</td></tr>
+          <tr><td><b>5</b></td><td><b>칼럼 명칭 유지.</b> 후기(우리들의 이야기)는 별도 메뉴 없이 <b>만남 블록 직후 사회적 증거</b>로 배치</td><td>후기가 상담 전환에 기여하는 자리</td></tr>
+          <tr><td><b>6</b></td><td><b>앱 다운로드 = 2순위 CTA</b> — 헤더 「앱 설치」 칩(상시) + 스크롤 시 하단 고정 바(닫기 가능)</td><td>상담·결제 흐름은 침범하지 않음</td></tr>
+          <tr><td><b>7</b></td><td><b>웹은 두 맥락으로 존재</b> — 앱이 <b>web.sinor.co.kr</b>를 웹뷰로 임베드. 인앱에서는 설치 유도 전면 숨김</td><td>APK 역컴파일로 확정 · 아래 섹션 참조</td></tr>
+          <tr><td><b>8</b></td><td><b>앱 하단탭 = 4개</b>(홈·모임·여가·만남) + <b>우측 상단 마이(대화 뱃지)</b>. <b>칼럼 탭 신설 안 함</b> — 주제별 맥락 메뉴에 배치</td><td>건강→모임 / 재혼→만남 / 여행·배움·운세→여가</td></tr>
+          <tr><td><b>9</b></td><td><b>이벤트 2종 상시 노출</b> — 친구초대 5,000원 · 모임개설 11만 포인트</td><td>기간 한정 아님 · 예산·어뷰징 정책은 운영 결정 대기</td></tr>
+          <tr><td><b>10</b></td><td><b>실측 개발 스택 확정</b> — Flutter+Kotlin · Easemob · TossPayments · Agora · ML Kit Face</td><td>아래 섹션 참조</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 실측 스택 -->
+  <section class="sect" id="stack">
+    <div class="sect-hd reveal">
+      <span class="eb">Stack · 자사 APK 역컴파일 (2026-08-08)</span>
+      <h2>실제로 무엇으로 만들어져 있나</h2>
+      <p>스토어 배포본을 역컴파일해 확인한 <b>확정</b> 정보입니다. 추정이 아닙니다. 개발 Phase 0에서 이 항목은 <b>다시 조사하지 않습니다</b>.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="map">
+        <thead><tr><th>항목</th><th>시놀 · com.sinor.gathering 1.8.37</th><th>시럽 · com.sinor_app_front 150.3.8</th></tr></thead>
+        <tbody>
+          <tr><td>프레임워크</td><td><b>Flutter(Dart AOT) + Kotlin</b> · minSdk 24 / target 36</td><td>동일</td></tr>
+          <tr><td>채팅</td><td><b>Easemob/Hyphenate</b> — 자체 구현 아님</td><td>동일</td></tr>
+          <tr><td>실시간</td><td>—</td><td><b>Agora RTC</b> (화상·음성 · AI 노이즈/에코 제거)</td></tr>
+          <tr><td>안면인증</td><td>—</td><td><b>ML Kit Face</b> + 네이티브 얼굴검출</td></tr>
+          <tr><td>결제</td><td><b>TossPayments</b> (웹결제)</td><td><b>TossPayments + Play Billing v8</b></td></tr>
+          <tr><td>인증</td><td>Firebase Auth + <b>Facebook 로그인</b></td><td>Firebase Auth</td></tr>
+          <tr><td>광고</td><td>AppLovin · <b>ByteDance Pangle 7.8</b> · Adrop · AdMob</td><td>Adrop</td></tr>
+          <tr><td>인프라</td><td colspan="2">Firebase(FCM·Crashlytics·RemoteConfig, <b>sinor-8b864</b>) · S3 <b>sinor-production</b>(서울) + CloudFront</td></tr>
+          <tr><td>런처</td><td colspan="2"><b>Adrop 광고 스플래시</b>로 앱이 시작 — 첫 액션 지연(가드레일)에 직접 영향</td></tr>
+          <tr><td>민감 권한</td><td>위치(대략)·카메라·저장소</td><td><b>정밀위치·연락처·마이크·전화상태·블루투스</b> — 스토어 「데이터 안전」 재제출과 직결</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal" style="margin:18px 0 0;max-width:none"><b>한계 —</b> 비즈니스 로직은 <b>Dart AOT로 컴파일</b>돼 소스 복원이 불가능합니다. 스택·SDK·권한·엔드포인트만 확정 범위입니다. Agora App ID·Easemob AppKey 같은 키 값은 <b>자사 콘솔에서 확인</b>하는 것이 원칙이며, 산출물에 서버 secret key는 기재하지 않습니다.</div>
+    <div style="height:14px"></div>
+    <div class="lvr reveal"><div class="big">확인</div><div class="t"><h4>D8 회신 — web.sinor.co.kr의 정체가 밝혀졌습니다</h4><p>개발요구서에서 「용도 미확인」이던 서브도메인은 <b>앱 내 웹뷰 콘텐츠 호스트</b>였습니다(<span class="schema-tag" style="margin:0">/GatheringContentsDetailPage</span> · <span class="schema-tag" style="margin:0">/MbtiResultScreen</span>). 앱 개편 시 웹뷰 대상 페이지도 함께 점검해야 하고, 중복 색인 여부 확인이 필요합니다.</p></div></div>
+  </section>
+
+  <!-- 웹뷰 두 맥락 -->
+  <section class="sect" id="webview">
+    <div class="sect-hd reveal">
+      <span class="eb">Context · 같은 웹, 두 개의 얼굴</span>
+      <h2>웹 단독 vs 앱 내 웹뷰</h2>
+      <p>앱이 웹을 품고 있으므로, <b>이미 앱 안에 있는 사용자에게 설치를 권하면 모순</b>입니다. 그래서 같은 페이지가 맥락에 따라 다르게 동작합니다. 위 프로토타입의 <b>웹 화면 → [웹 단독] / [앱 내 웹뷰]</b> 토글로 직접 확인할 수 있습니다.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="map">
+        <thead><tr><th>구분</th><th>웹 단독 (브라우저)</th><th>앱 내 웹뷰 (web.sinor.co.kr)</th></tr></thead>
+        <tbody>
+          <tr><td>상단</td><td>브라우저 주소창</td><td><b>앱 헤더</b> (뒤로 · 닫기)</td></tr>
+          <tr><td>헤더 「앱 설치」 칩</td><td>노출</td><td><b>숨김</b></td></tr>
+          <tr><td>하단 고정 다운로드 바</td><td>노출</td><td><b>숨김</b></td></tr>
+          <tr><td>다운로드 블록 · 부모님 공유</td><td>노출</td><td><b>숨김</b></td></tr>
+          <tr><td>매출 CTA · 목표 배지</td><td>유지</td><td><b>유지</b> — 인앱의 목표는 상담·신청·결제 완결</td></tr>
+          <tr><td>이벤트 문구</td><td>앱 받고 초대하기 / 앱에서 개설하기</td><td>친구 초대하기 / 모임 개설하기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal" style="margin:18px 0 0;max-width:none"><b>구현 —</b> 앱이 웹뷰 로드 시 인앱 표식(User-Agent 토큰 또는 <span class="schema-tag" style="margin:0">?ctx=inapp</span>)을 주입하고, 웹은 그 표식으로 설치 유도를 숨깁니다.</div>
+  </section>
+
+  <!-- 이벤트 2종 -->
+  <section class="sect" id="events">
+    <div class="sect-hd reveal">
+      <span class="eb">Events · 매출 + 앱설치 동시 레버</span>
+      <h2>상시 이벤트 2종</h2>
+      <p>히어로 매출 CTA <b>바로 아래</b>에 2분할로 배치했습니다. 위가 아니라 아래에 둔 이유는 <b>1순위 매출 CTA를 밀어내지 않기 위해서</b>입니다.</p>
+    </div>
+    <div class="lvr reveal"><div class="big">5,000원</div><div class="t"><h4>친구초대 — 친구도 나도 5,000원</h4><p>링크의 utm 파라미터를 <b>원형 그대로 보존</b>합니다 (<span class="schema-tag" style="margin:0">utm_source=app</span> · <span class="schema-tag" style="margin:0">utm_medium=invite</span> · <span class="schema-tag" style="margin:0">utm_campaign=inviteFriendsByLink</span>). 이 3개는 순수 캠페인 태그로 <b>개인정보가 없습니다.</b> 다만 실제 발급 링크에 초대 코드가 붙는 경우, 그 값이 GA4·로그에 원문 적재되지 않도록 마스킹·해시 처리합니다.</p></div></div>
+    <div style="height:12px"></div>
+    <div class="lvr blue reveal"><div class="big">11만P</div><div class="t"><h4>모임개설 — 모임 열면 11만 포인트</h4><p>히어로 아래 + <b>모임 섹션에도 강조 배너로 이중 배치</b>합니다. 모임 구역은 이미 목표가 「앱 설치」라 맥락 전환율이 가장 높은 자리입니다.</p></div></div>
+    <div class="note reveal" style="margin:18px 0 0;max-width:none"><b>운영 결정 대기 —</b> 화면 노출은 상시로 확정됐습니다. <b>예산 한도 · 어뷰징 방지 정책</b>(초대 1인당 지급 상한 · 중복 계정 차단 · 모임개설 포인트 지급 조건)은 경영 결정 대상입니다.</div>
+  </section>
+
+  <!-- 문서 현황 -->
+  <section class="sect" id="docs">
+    <div class="sect-hd reveal">
+      <span class="eb">Docs · v3.0 산출물</span>
+      <h2>문서 4종과 남은 차이</h2>
+      <p>확정 사항은 네 문서에 모두 반영됐습니다(웹 요구서 11항목 · 앱 기획서 9항목 · 개발자 프롬프트 7항목 전수 확인). 다만 <b>문서와 화면이 어긋난 2건</b>이 남아 있습니다.</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="map">
+        <thead><tr><th>문서</th><th>형식</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>앱 화면 기획서 v3.0</td><td>Word</td><td>4대 메뉴 · 9섹션 재배치 · 만남 3분기+공감 배지 · 마이페이지 · 대화 2탭</td></tr>
+          <tr><td>웹 개발 요구서 v3.0</td><td>Word</td><td>매출 우선 IA 9구역 · 웹뷰 맥락 규칙 · 앱 설치 동선 · 검색 채널 4종</td></tr>
+          <tr><td>개발자 작업 프롬프트 v3.0</td><td>Word <b>(정본)</b></td><td>CC 지시 2종 · Codex 티켓 5종 · 이벤트 명세 · 채널 최적화 6개 — md 재생성본은 저장소 <span class="schema-tag" style="margin:0">docs/prompts/</span></td></tr>
+          <tr><td>화면 목업 v3.0</td><td>PowerPoint</td><td>11장 · 전 장 슬라이드 노트</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="height:16px"></div>
+    <div class="lvr reveal"><div class="big">차이 ①</div><div class="t"><h4>「부모님께 공유」가 문서 순서에서 누락</h4><p>문서는 <b>칼럼 → FAQ → 앱 다운로드</b>인데, 화면은 <b>칼럼 → 부모님께 공유 → FAQ → 앱 다운로드</b>입니다. 목표 배지 규칙에는 「자녀 타깃 = 공유」가 살아 있어 <b>규칙과 순서가 어긋난 상태</b>입니다.</p></div></div>
+    <div style="height:12px"></div>
+    <div class="lvr blue reveal"><div class="big">차이 ②</div><div class="t"><h4>앱 홈 이벤트 2종 — 문서에는 있고 화면에는 없음</h4><p>이벤트 2종은 <b>현재 웹 화면에만</b> 있습니다. 앱 홈에도 넣을지 결정이 필요합니다. <b>화면을 임의로 바꾸지 않았습니다.</b></p></div></div>
+  </section>
+
+  <section class="sect" id="next">
+    <div class="sect-hd reveal">
+      <span class="eb">Next · 착수 순서</span>
+      <h2>다음 단계와 미결정</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h4>① 경영 판단 — 4대 메뉴 IA 최종 승인</h4><p>개발 Phase 0 착수의 전제. 메뉴 라벨(홈·모임·여가·만남)과 우측 상단 마이(대화 뱃지)·여가 통합 포함.</p></div>
+      <div class="step blue"><h4>② 측정 설정 (배포보다 먼저)</h4><p>GA4·GTM·서치콘솔·전환추적. 유일한 차단 조건 — 안 하면 개선 판정이 불가능.</p><span class="cond">BLOCKER</span></div>
+      <div class="step"><h4>③ CC — Phase 0 코드베이스 조사 → IMPLEMENTATION_PLAN</h4><p>실서비스 저장소를 세션에 붙여(add_repo) 현재 구조 파악. 코드 수정 없음.</p></div>
+      <div class="step blue"><h4>④ Phase 1~4 — 4탭 네비 · 홈 재배치 · 만남/여행 연결 · 웹</h4><p>매핑대로 이동. 컴포넌트 재사용, 신규 이벤트 3종 동시 부착.</p></div>
+      <div class="step gray"><h4>⑤ Phase 5 — 검증 (A/B 또는 대체 판정)</h4><p>성공지표·가드레일로 8주 판정. A/B 불가 구간은 대체 판정 방법 명시.</p></div>
+    </div>
+    <div class="callout reveal">
+      <span class="eb">경영진 결정 대기 · 수치 미결</span>
+      <h3>화면보다 먼저 정해야 하는 두 가지</h3>
+      <p><b>① 단체미팅 가격 등급</b> — 참가비 99,000~300,000원(3배 편차). 등급 분리가 구독 설계보다 선행합니다. <b>② 2026E 16억</b> — 7개월 실적 2.03억(연환산 3.5억)과 병치 시 방어가 어렵습니다. 실적선·계획선 분리 표기 / 하향 재확정 / 시점 이동 중 <b>경영 전략 판단</b>이 필요합니다.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="pg">
+  <div class="wrap">
+    <div class="r">
+      <span class="logo lg on-dark"><span class="lg-fb"><svg class="hearts" viewBox="0 0 128 104"><use href="#sinor-hearts"/></svg><b>시놀</b></span></span>
+      <div class="conf">
+        <span class="c-ok">확정 — 회원·모임·DAU·매출·재결제율</span>
+        <span class="c-likely">유력 — 단체미팅 가격대·아임웹 플랫폼</span>
+        <span class="c-est">추정 — 무통장 미기록 원인</span>
+      </div>
+      <small>모든 수치는 <b>정합기준 정본(2026-08)</b>에서 인용했습니다. 색·아이콘·최종 카피는 디자인 단계 확정 초안이며, 구조·콘텐츠 배치 합의가 이 문서의 목적입니다. 실사 사진은 예시(저작권 확인 후 자사 촬영본 교체). 로고는 제공된 실물 이미지를 인라인 SVG로 재현했습니다(정식 .svg 확보 시 교체).</small>
+    </div>
+    <div class="r">
+      <small><b>작성</b> 시놀 김연재 (Claude Code 세션)<br><b>기준일</b> 2026-08-08 · 대외비<br><b>출처</b> 종합전략 v3 · Dataroom 2026.07 · GA4 실측 · 외부 실사 2026.08.08</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+function go(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('v-'+name).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('t-'+name).classList.add('on');
+  document.getElementById('appscreen').scrollTop=0; closeMy();
+}
+function openMy(){document.getElementById('mypage').classList.add('on');}
+function closeMy(){document.getElementById('mypage').classList.remove('on');}
+function setMode(m){
+  const app=document.getElementById('appwrap'),web=document.getElementById('webwrap');
+  document.getElementById('tg-app').classList.toggle('on',m==='app');
+  document.getElementById('tg-web').classList.toggle('on',m==='web');
+  if(m==='app'){app.classList.remove('off');app.style.display='flex';web.classList.remove('on');}
+  else{app.classList.add('off');app.style.display='none';web.classList.add('on');updateDlbar();}
+  var wc=document.getElementById('webctx'); if(wc) wc.style.display = (m==='web') ? 'inline-flex' : 'none';
+}
+/* 웹 컨텍스트 — 웹 단독 vs 앱 내 웹뷰(web.sinor.co.kr).
+   역컴파일 확인: 앱이 web.sinor.co.kr를 웹뷰로 임베드하므로, 그 상태에서는
+   이미 앱 안에 있는 사용자에게 설치를 권하지 않는다(설치 유도 전부 숨김). */
+function setWebCtx(c){
+  var web=document.getElementById('webwrap');
+  var inapp = (c==='inapp');
+  web.classList.toggle('inapp',inapp);
+  document.getElementById('wc-web').classList.toggle('on',!inapp);
+  document.getElementById('wc-app').classList.toggle('on',inapp);
+  if(inapp) dismissDlbar(); else { dlbarDismissed=false; updateDlbar(); }
+}
+/* 앱 이벤트 2종 — 앱은 네이티브 동작이라 외부 링크가 아니라 앱 내 화면 이동.
+   이벤트: invite_tap / group_create_tap (entry_point).
+   초대 링크에 초대 코드가 붙는 경우, 분석·로그에 원문 적재하지 않고 마스킹/해시 처리한다. */
+function appEvent(kind){
+  var entry = document.getElementById('v-groups').classList.contains('on') ? 'groups' : 'home';
+  /* 실제 앱: invite_tap / group_create_tap 발생 후 초대·개설 화면으로 이동 */
+  if(kind==='group_create'){ go('groups'); }
+  return false;
+}
+/* 웹 하단 고정 다운로드 바 — 스크롤 시 노출, 닫으면 세션 내 유지 */
+var dlbarDismissed=false;
+function dismissDlbar(e){if(e){e.preventDefault();e.stopPropagation();}dlbarDismissed=true;var b=document.getElementById('webdlbar');if(b)b.classList.remove('show');}
+function updateDlbar(){
+  var scr=document.querySelector('#webwrap .screen'),bar=document.getElementById('webdlbar');
+  if(!scr||!bar)return;
+  var show=!dlbarDismissed && scr.scrollTop>300 && (scr.scrollHeight-scr.scrollTop-scr.clientHeight)>160;
+  bar.classList.toggle('show',show);
+}
+(function(){var scr=document.querySelector('#webwrap .screen');if(scr)scr.addEventListener('scroll',updateDlbar,{passive:true});})();
+/* scroll reveal */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"5060 단체미팅은 어떤 사람이 신청하나요?","acceptedAnswer":{"@type":"Answer","text":"50~60대 싱글, 새로운 인연을 원하는 분, 앱 프로필 공개는 부담스러운 분이 신청합니다."}},
+    {"@type":"Question","name":"시럽인연에 성혼비가 따로 있나요?","acceptedAnswer":{"@type":"Answer","text":"시럽인연은 성혼비 없이 총액이 끝납니다. 가입비 외 성혼비가 별도로 붙지 않습니다."}},
+    {"@type":"Question","name":"회원 검증은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"신분증·직업 등 단계별 인증을 거쳐 검증된 회원만 매칭됩니다."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"시놀","url":"https://sinor.co.kr","description":"5060 시니어를 위한 모임·만남·여행 플랫폼","award":"중소벤처기업부 장관 표창 (2025.11)"}
+</script>
+
+<script>
+(function(){var tks=document.querySelectorAll('.ticker .tk');if(tks.length<2)return;var i=0;
+setInterval(function(){tks[i].classList.remove('on');i=(i+1)%tks.length;tks[i].classList.add('on');},3200);})();
+</script>
+
+<script>
+/* 탭 전환 — 같은 .chattabs 안의 버튼이 가리키는 패널들만 대상으로 한다.
+   (대화 모임/1:1, 커뮤니티 후기/칼럼 등 여러 탭 그룹에서 공용) */
+function chatTab(btn,id){
+  var group=btn.parentNode;
+  var tabs=group.querySelectorAll('.cht');
+  var ids=[];
+  tabs.forEach(function(t){
+    t.classList.remove('on');
+    var m=(t.getAttribute('onclick')||'').match(/'([^']+)'\s*\)\s*$/);
+    if(m) ids.push(m[1]);
+  });
+  btn.classList.add('on');
+  ids.forEach(function(x){var e=document.getElementById(x); if(e) e.classList.toggle('on', x===id);});
+}
+</script>
+
+<script>
+function chatFilter(btn,k){
+  var row=btn.parentNode;
+  row.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+  btn.classList.add('on');
+  var pane=document.getElementById('cm');
+  pane.querySelectorAll('.lrow').forEach(function(r){
+    r.style.display = (k==='all' || r.getAttribute('data-k')===k) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

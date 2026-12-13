@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시놀 백오피스 설계 목업 v1.0</title>
+<meta name="description" content="콘텐츠·이벤트·상품을 개발 배포 없이 운영하는 관리 도구 화면 설계">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/5226d49b27b9f228.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/63d3c3f1db40d4dc.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/34f636b185d4d039.woff2) format('woff2')}
+:root{
+  --pink:#FF2D78; --pink-d:#E01560; --pink-50:#FFEAF1; --pink-100:#FFD6E4;
+  --blue:#3D6AF2; --blue-d:#2B52CC; --blue-50:#EAF0FF;
+  --navy:#0A2540; --bg:#F4F5F8; --card:#FFFFFF; --surface:#F3F4F6; --surface-2:#ECEEF1;
+  --ink:#1A1A1A; --ink-2:#565961; --ink-3:#9297A0;
+  --line:#EDEEF1; --line-2:#E1E3E8;
+  --ok:#16A06A; --warn:#C77700; --danger:#E5484D;
+  --r-sm:10px; --r-md:14px; --r-lg:18px;
+  --sh-sm:0 1px 2px rgba(20,22,30,.04),0 2px 6px rgba(20,22,30,.05);
+  --sh-md:0 2px 4px rgba(20,22,30,.05),0 10px 24px rgba(20,22,30,.08);
+  --sans:"Paperlogy","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 60px}
+.eb{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--ink-2);font-size:14px;margin-top:8px;max-width:74ch}
+.hd{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--sh-sm)}
+.note{background:var(--blue-50);border-radius:var(--r-md);padding:13px 15px;font-size:13.5px;color:var(--blue-d);line-height:1.55;margin-top:14px}
+.warn{background:#FFF6E8;color:#8A5A00}
+.sect{margin-top:26px}
+.sect>.shd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sect>.shd .n{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+/* 앱 셸 */
+.shell{display:grid;grid-template-columns:210px 1fr;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-md)}
+.side{background:var(--navy);padding:18px 0;min-height:520px}
+.side .brand{color:#fff;font-weight:800;font-size:16px;padding:0 18px 16px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.side .brand i{font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--pink);display:inline-block}
+.side a{display:flex;align-items:center;gap:9px;color:#B9C4D4;text-decoration:none;font-size:14px;font-weight:600;padding:11px 18px}
+.side a.on{color:#fff;background:rgba(255,255,255,.10);border-left:3px solid var(--pink);padding-left:15px}
+.side .grp{color:#5E7align;font-size:10.5px;font-family:var(--mono);color:#6B7C93;padding:14px 18px 6px;letter-spacing:.06em}
+.main{padding:20px 22px 26px;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bar .t{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.btn{border:0;font-family:inherit;background:var(--pink);color:#fff;border-radius:10px;padding:10px 15px;font-size:13.5px;font-weight:800;cursor:pointer}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line-2)}
+.btn.b{background:var(--blue)}
+/* 카드·격자 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 15px;box-shadow:var(--sh-sm)}
+.kpi .l{font-size:12px;color:var(--ink-3);font-weight:600}
+.kpi .v{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:5px}
+.kpi .d{font-size:11.5px;margin-top:4px;font-weight:700}
+.kpi .up{color:var(--ok)} .kpi .dn{color:var(--danger)} .kpi .na{color:var(--warn)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-sm);margin-top:13px;overflow:hidden}
+.panel .ph{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)}
+.panel .pb{padding:14px 15px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:var(--surface);font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+.tag.on{background:#E7F7F0;color:var(--ok)} .tag.off{background:var(--surface-2);color:var(--ink-3)}
+.tag.wait{background:#FFF3E0;color:var(--warn)} .tag.rev{background:var(--pink-50);color:var(--pink-d)}
+.tag.app{background:var(--blue-50);color:var(--blue-d)}
+.drag{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+.drag .h{color:var(--ink-3);cursor:grab;font-size:15px}
+.drag .nm{flex:1;font-weight:700;font-size:14px}
+.sw{width:40px;height:23px;border-radius:999px;background:var(--ok);position:relative;flex:0 0 auto}
+.sw.off{background:var(--line-2)}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#fff}
+.sw.off::after{right:auto;left:3px}
+.two{display:grid;grid-template-columns:1fr 340px;gap:13px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.inp{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:inherit;background:#fff}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.prev{background:var(--surface);border:1px dashed var(--line-2);border-radius:var(--r-md);padding:14px}
+.prev .cap{font-size:11px;font-family:var(--mono);color:var(--ink-3);margin-bottom:9px}
+.evb{display:flex;align-items:center;gap:12px;border-radius:14px;padding:0 16px;min-height:96px;aspect-ratio:320/100;background:linear-gradient(115deg,#FFE9F1,#FFD6E4)}
+.evb.op{background:linear-gradient(115deg,#E9F0FF,#D9E4FF)}
+.evb .tx{flex:1;min-width:0}
+.evb .tg{display:inline-block;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--pink-d)}
+.evb.op .tg{color:var(--blue-d)}
+.evb b{display:block;margin-top:5px;font-size:17px;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+.evb b i{font-style:normal;font-size:21px;color:var(--pink-d)}
+.evb.op b i{color:var(--blue-d)}
+.evb .go{flex:0 0 auto;background:rgba(255,255,255,.75);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:800;color:var(--pink-d)}
+.evb.op .go{color:var(--blue-d)}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:var(--r-md);padding:14px 16px;margin-bottom:9px;box-shadow:var(--sh-sm)}
+.rule.b{border-left-color:var(--blue)}
+.rule .ic{font-size:17px;flex:0 0 auto}
+.rule h4{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.rule p{font-size:13px;color:var(--ink-2);margin-top:3px}
+.lv{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px}
+.lv.l1{background:#E7F7F0;color:var(--ok)} .lv.l2{background:var(--blue-50);color:var(--blue-d)} .lv.l3{background:#FFF3E0;color:var(--warn)}
+.q{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh-sm)}
+.q .av{width:38px;height:38px;border-radius:11px;background:var(--surface-2);flex:0 0 auto;display:grid;place-items:center;font-size:16px}
+.q .qt{flex:1;min-width:0}
+.q .qt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.q .qt span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.q .act{display:flex;gap:6px;flex:0 0 auto}
+.mask{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:var(--surface);border-radius:6px;padding:2px 7px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tabs button{appearance:none;border:0;background:none;cursor:pointer;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-3);padding:10px 15px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--pink)}
+.tabs button .cnt{font-family:var(--mono);font-size:11px;font-weight:800;background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:2px 6px;margin-left:6px}
+.tp{display:none}.tp.on{display:block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 15px;margin-bottom:11px}
+.flow span{font-size:12.5px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.flow span.hi{background:var(--pink);color:#fff;border-color:var(--pink)}
+.flow span.ag{background:var(--blue-50);color:var(--blue-d);border-color:var(--blue-50)}
+.flow i{font-style:normal;color:var(--ink-3);font-size:12px}
+.free{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;border-radius:6px;padding:3px 7px;background:#E7F7F0;color:var(--ok)}
+.free.pay{background:#FFF3E0;color:var(--warn)}
+.free.no{background:var(--surface-2);color:var(--ink-3)}
+.inh{display:inline-block;font-size:11px;font-weight:800;background:var(--surface-2);color:var(--ink-2);border-radius:6px;padding:3px 8px;margin-left:9px;vertical-align:middle}
+
+/* 상단 고정 메뉴 — 12화면 이동 */
+.topnav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.tninner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 22px}
+.tnbrand{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:800;letter-spacing:-.02em;padding:13px 0}
+.tnbrand i{width:9px;height:9px;border-radius:3px;background:var(--pink);display:block}
+.tnbrand em{font-style:normal;font-size:10.5px;font-weight:800;background:var(--surface-2);color:var(--ink-3);border-radius:5px;padding:2px 6px}
+.tnscroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tnscroll a{flex:0 0 auto;text-decoration:none;color:var(--ink-3);font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;padding:14px 11px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
+.tnscroll a:hover{color:var(--ink-2);background:var(--surface)}
+.tnscroll a.on{color:var(--ink);border-bottom-color:var(--pink)}
+.sect{scroll-margin-top:66px}
+@media (max-width:860px){
+  .tninner{flex-direction:column;align-items:stretch;gap:0;padding:0 14px}
+  .tnbrand{padding:11px 0}
+  .tnscroll a{padding:11px 10px}
+}
+@media print{.topnav{position:static}}
+
+/* 역할별 안내 */
+.guide{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-sm)}
+.guide h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.guide .gsub{margin:6px 0 14px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.gtb{width:100%;border-collapse:collapse}
+.gtb th{text-align:left;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;padding:8px 10px;border-bottom:1px solid var(--line)}
+.gtb td{font-size:13px;line-height:1.65;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gtb tr:last-child td{border-bottom:0}
+.gtb td:first-child{white-space:nowrap}
+.gtb a{color:var(--blue-d);text-decoration:none;font-weight:700;border-bottom:1px solid rgba(0,0,0,.12)}
+.gtb a:hover{background:var(--blue-50)}
+@media (max-width:720px){.gtb td:first-child{white-space:normal}}
+.foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-3);line-height:1.7}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{min-height:0;display:flex;overflow-x:auto;padding:10px}.side .brand,.side .grp{display:none}.side a{white-space:nowrap}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.gl{grid-template-columns:1fr}}
+</style>
+</head>
+<body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i" href="/brief/">제품 브리프</a><a class="i on" href="/admin/" aria-current=page>백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
+
+<nav class="topnav" id="topnav">
+  <div class="tninner">
+    <a class="tnbrand" href="#top"><i></i>시놀 백오피스<em>초안</em></a>
+    <div class="tnscroll">
+      <a href="#s1" class="on">01 대시보드</a>
+      <a href="#s2">02 콘텐츠</a>
+      <a href="#s3">03 이벤트</a>
+      <a href="#s4">04 상품·구매</a>
+      <a href="#s5">05 커뮤니티·매칭</a>
+      <a href="#s6">06 회원</a>
+      <a href="#s7">07 알림</a>
+      <a href="#s8">08 자동화</a>
+      <a href="#s9">09 QA·개선</a>
+      <a href="#s10">10 그로스·A/B</a>
+      <a href="#s11">11 측정</a>
+      <a href="#s12">12 가드레일</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <div class="hd">
+    <span class="eb">Back Office · 초안(draft) v1.0</span>
+    <h1>시놀 운영 백오피스 <span class="inh">초안 — 구조 합의용</span></h1>
+    <p class="sub">콘텐츠·이벤트·상품을 <b>개발 배포 없이</b> 운영자가 직접 바꾸는 도구입니다. 개발 요구서 §4 「어드민 관리 대상 8종」을 운영 화면으로 옮긴 설계본이며, 실제 데이터가 아닌 <b>구조 합의용 와이어프레임</b>입니다. <b>구축 방식(아임웹 확장 vs 신규 구축)이 정해지기 전까지 개발 착수 문서가 아닙니다.</b></p>
+    <div class="note"><b>2026-08-09 경영 확정 3건 반영 —</b> ① <b>GitHub + Linear 병행</b>(상태의 원본은 GitHub 이슈, Linear로 단방향 반영) · ② <b>분석 도구 초과분 예산 집행 허용</b>(조건: 최소 비용 · 월 상한은 미정이라 종량 기능 기본 OFF) · ③ <b>QA 창구 통합</b>(접수는 백오피스 단일, 슬랙은 통지처). 원본 <span style="font-family:var(--mono)">docs/10_경영결정_기록_2026-08.md</span></div>
+    <div class="note warn"><b>기존 관리자 화면 추적 결과 — 2026-08-09 정정.</b> <b>어드민은 이미 존재합니다.</b> 시놀 어드민·시럽인연 어드민 2종이 운영·개발 중입니다 — 대시보드(월별 매출·매칭 현황·매니저별 현황·인구통계) · 매니저 관리 · 준회원 관리. APK에 <b>앱 내</b> 관리자 화면이 없었던 것은 사실이나(어드민은 별도 웹), 이를 근거로 「어드민 부재 → 신설」로 본 초판 판단은 오류였습니다. 이 목업은 <b>신설이 아니라 「기존 어드민 2종 + 운영 레이어 확장」</b>입니다. 웹(아임웹)의 동적 제어 불가는 여전히 유효하며, <b>아임웹 종료가 임박</b>했다는 보고가 있습니다(2026-08-10 추정 · 확인 필요).</div>
+    <div class="note"><b>선행 과제 —</b> 기존 어드민의 <b>실제 화면 목록</b>을 받아 대조하기 전에는 아래 12메뉴 중 무엇이 신규인지 셀 수 없습니다. 콘텐츠·이벤트·수익 카드·홈 섹션 제어처럼 <b>지금 어디에도 없는 것</b>이 신규 범위이고, 대시보드·회원·매칭처럼 <b>이미 있는 것</b>은 중복 개발 대상이 아닙니다.</div>
+
+    <div class="guide">
+      <h3>누가 어디를 보면 되는가</h3>
+      <p class="gsub">전부 읽지 않아도 됩니다. 역할별로 <b>먼저 볼 곳</b>과 <b>여기서 답해야 할 것</b>만 적었습니다. 상단 메뉴로 바로 이동합니다.</p>
+      <table class="gtb">
+        <thead><tr><th>역할</th><th>먼저 볼 곳</th><th>여기서 답해야 할 것</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>대표 · COO</b></td>
+            <td><a href="#s1">01 대시보드</a> · <a href="#s3">03 이벤트</a> · <a href="#s10">10 그로스·A/B</a> · <a href="#s12">12 가드레일</a></td>
+            <td>구축 방식(아임웹 확장 vs 신규) · 이벤트 예산 한도와 어뷰징 정책 · 분석 도구 월 예산 상한 · 단체미팅 가격 등급</td>
+          </tr>
+          <tr>
+            <td><b>PO · 기획</b></td>
+            <td><a href="#s2">02 콘텐츠</a> · <a href="#s4">04 상품·구매</a> · <a href="#s9">09 QA·개선</a> · <a href="#s11">11 측정</a></td>
+            <td>배포 없이 바꿀 범위가 충분한가 · 빠진 운영 조작이 있는가 · 측정 이벤트가 항목마다 붙는가</td>
+          </tr>
+          <tr>
+            <td><b>개발</b></td>
+            <td><a href="#s8">08 자동화</a> · <a href="#s9">09 QA·개선</a> · <a href="#s11">11 측정</a> · <a href="#s12">12 가드레일</a></td>
+            <td><b>기존 어드민 실제 화면 목록</b>(선행 과제) · 자동화 레벨이 구현 가능한 선인가 · MCP 연동 범위</td>
+          </tr>
+          <tr>
+            <td><b>디자이너</b></td>
+            <td><a href="#s2">02 콘텐츠</a> · <a href="#s6">06 회원</a> · <a href="#s7">07 알림</a> · <a href="#s9">09 QA·개선</a></td>
+            <td>목록·큐·폼 3가지 패턴으로 12화면이 덮이는가 · 승인 대기 상태를 어떻게 보여줄 것인가</td>
+          </tr>
+          <tr>
+            <td><b>운영 · CS</b></td>
+            <td><a href="#s5">05 커뮤니티·매칭</a> · <a href="#s6">06 회원</a> · <a href="#s7">07 알림</a> · <a href="#s9">09 QA·개선</a></td>
+            <td>지금 손으로 하는 일 중 여기 없는 것 · 「신고」 버튼 하나로 접수가 실제로 되는가</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hint">이 화면은 <b>와이어프레임</b>입니다. 색·간격·아이콘은 확정 디자인이 아니고, 표의 숫자는 구조를 보여주기 위한 예시값이며 실제 데이터가 아닙니다.</div>
+    </div>
+  </div>
+
+  <!-- ① 대시보드 -->
+  <div class="sect" id="s1">
+    <div class="shd"><span class="n">01</span><h2>대시보드 — 오늘 무엇을 봐야 하는가</h2></div>
+    <div class="shell">
+      <nav class="side">
+        <div class="brand"><i></i>시놀 운영</div>
+        <div class="grp">운영</div>
+        <a class="on" href="#">대시보드</a>
+        <a href="#">콘텐츠 관리</a>
+        <a href="#">이벤트 관리</a>
+        <a href="#">상품·가격</a>
+        <a href="#">커뮤니티</a>
+        <a href="#">회원 관리</a>
+        <a href="#">알림 관리</a>
+        <a href="#">자동화</a>
+        <div class="grp">개발 협업</div>
+        <a href="#">QA · 개선 요청</a>
+        <div class="grp">분석·설정</div>
+        <a href="#">그로스 · A/B</a>
+        <a href="#">측정 연결</a>
+        <a href="#">설정·권한</a>
+      </nav>
+      <div class="main">
+        <div class="bar"><span class="t">오늘 (2026-08-09)</span><span><button class="btn g">기간 변경</button></span></div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">결제 완료</div><div class="v">— 건</div><div class="d na">측정 미부착 · 선행 과제</div></div>
+          <div class="kpi"><div class="l">상담 신청</div><div class="v">— 건</div><div class="d na">전환추적 연결 필요</div></div>
+          <div class="kpi"><div class="l">앱 설치 도달률</div><div class="v">1.4%</div><div class="d dn">목표 5% · 2순위 지표</div></div>
+          <div class="kpi"><div class="l">30일 활성 기준선</div><div class="v">[확인 필요]</div><div class="d na">12/15 주간회의 뒤 확정</div></div>
+        </div>
+        <div class="note"><b>측정이 배포보다 먼저입니다.</b> 결제 완료가 7개월 20건만 기록되는 상태에서는 매출 증감을 판정할 수 없습니다. GA4·GTM·서치콘솔·네이버 전환추적 연결이 모든 실험의 선행 조건입니다.</div>
+        <div class="panel">
+          <div class="ph"><h3>처리 대기</h3><span class="tag wait">4건</span></div>
+          <table>
+            <thead><tr><th>항목</th><th>내용</th><th>담당</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>이벤트 예산</td><td>친구초대·모임개설 한도와 어뷰징 정책</td><td>경영</td><td><span class="tag wait">결정 대기</span></td></tr>
+              <tr><td>단체미팅 가격 등급</td><td>99,000~300,000원 (3배 편차) 등급 확정</td><td>경영</td><td><span class="tag wait">결정 대기</span></td></tr>
+              <tr><td>전환추적</td><td>네이버 검색광고 3지점(상담·신청·결제)</td><td>개발</td><td><span class="tag off">미설치</span></td></tr>
+              <tr><td>데이터 안전</td><td>Play 스토어 항목 재제출</td><td>개발</td><td><span class="tag off">미처리</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 콘텐츠 -->
+  <div class="sect" id="s2">
+    <div class="shd"><span class="n">02</span><h2>콘텐츠 관리 — 배포 없이 바꾸는 범위</h2></div>
+    <div class="two">
+      <div>
+        <div class="panel">
+          <div class="ph"><h3>홈 섹션 순서 (드래그)</h3><button class="btn">저장</button></div>
+          <div class="pb">
+            <div class="drag"><span class="h">⠿</span><span class="nm">이벤트 배너 2종</span><span class="tag rev">앱설치</span><span class="sw"></span></div>
+            <div class="drag"><span class="h">⠿</span><span class="nm">오늘 시놀에서 해볼 것</span><span class="tag off">발견</span><span class="sw"></span></div>
+            <div class="drag"><span class="h">⠿</span><span class="nm">이번 주 단체미팅</span><span class="tag rev">매출</span><span class="sw"></span></div>
+            <div class="drag"><span class="h">⠿</span><span class="nm">시럽인연</span><span class="tag rev">매출</span><span class="sw"></span></div>
+            <div class="drag"><span class="h">⠿</span><span class="nm">내 지역 모임</span><span class="tag off">리텐션</span><span class="sw"></span></div>
+            <div class="drag"><span class="h">⠿</span><span class="nm">생활 편의</span><span class="tag off">리텐션</span><span class="sw off"></span></div>
+            <div class="hint">섹션을 끌어 순서를 바꾸고, 스위치로 노출을 켜고 끕니다. 저장 즉시 반영되며 배포가 필요 없습니다.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>수익 카드 3종</h3><span class="tag on">규칙 검증 통과</span></div>
+          <table>
+            <thead><tr><th>카드</th><th>문구</th><th>목적지</th><th>빈도 상한</th><th>노출</th></tr></thead>
+            <tbody>
+              <tr><td>단체미팅</td><td>이번 주 단체미팅</td><td>/meeting</td><td>세션 1회</td><td><span class="tag on">ON</span></td></tr>
+              <tr><td>인연 진단</td><td>나의 인연 유형은?</td><td>진단 3문항</td><td>세션 1회</td><td><span class="tag on">ON</span></td></tr>
+              <tr><td>이번 주 여행</td><td>정가 vs 멤버십가</td><td>시놀트립</td><td>세션 1회</td><td><span class="tag on">ON</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pb"><div class="note"><b>자동 검증 —</b> 3종을 연속 배치하면 저장이 차단됩니다. 콘텐츠 카드와 동일 컴포넌트를 쓰며 테두리색·배경색·「광고」 표기는 넣을 수 없습니다.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="ph"><h3>기획전 배너</h3></div>
+          <div class="pb">
+            <div class="field"><label>이미지</label><div class="inp" style="color:var(--ink-3)">banner_0817.png 업로드됨</div><div class="hint">권장 1200×600 · 2MB 이하 · 미등록 시 카테고리 기본 이미지 자동 적용</div></div>
+            <div class="field"><label>연결 링크</label><input class="inp" value="/meeting"></div>
+            <div class="field"><label>노출 기간</label><input class="inp" value="2026-08-09 ~ 2026-08-31"></div>
+            <div class="prev">
+              <div class="cap">저장 전 미리보기 (실제 화면과 동일)</div>
+              <div class="evb"><div class="tx"><span class="tg">친구초대 이벤트</span><b>친구도 나도 <i>5,000원</i> 받기</b></div><span class="go">친구 초대하기</span></div>
+            </div>
+            <div class="hint" style="margin-top:9px">미리보기 없이는 발행할 수 없습니다. 시니어 화면에서 잘린 문구·빈 이미지는 오류로 읽힙니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 이벤트 -->
+  <div class="sect" id="s3">
+    <div class="shd"><span class="n">03</span><h2>이벤트 관리 — 예산·어뷰징·성과</h2></div>
+    <div class="panel">
+      <div class="ph"><h3>운영 중 이벤트</h3><button class="btn b">새 이벤트</button></div>
+      <table>
+        <thead><tr><th>이벤트</th><th>보상</th><th>기간</th><th>예산 한도</th><th>어뷰징 방지</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td><b>친구초대</b></td><td>서로 5,000원</td><td>상시</td><td><span class="tag wait">미설정</span></td><td>1인 지급 상한 · 중복 계정 차단</td><td><span class="tag on">노출 중</span></td></tr>
+          <tr><td><b>모임개설</b></td><td>11만 포인트</td><td>상시</td><td><span class="tag wait">미설정</span></td><td>개설 후 최소 활동 · 다중 개설 상한</td><td><span class="tag on">노출 중</span></td></tr>
+        </tbody>
+      </table>
+      <div class="pb">
+        <div class="gl">
+          <div class="prev"><div class="cap">앱 내 문구</div><div class="evb"><div class="tx"><span class="tg">친구초대 이벤트</span><b>친구도 나도 <i>5,000원</i> 받기</b></div><span class="go">친구 초대하기</span></div></div>
+          <div class="prev"><div class="cap">웹 단독 문구</div><div class="evb op"><div class="tx"><span class="tg">모임개설 이벤트</span><b>모임 열면 <i>11만 포인트</i></b></div><span class="go">앱에서 개설</span></div></div>
+          <div class="prev"><div class="cap">규격</div><div style="font-size:13px;color:var(--ink-2);line-height:1.7">배너 <b>320×100</b> (구글 라지 모바일 배너)<br>제목 19px · 금액 24px · CTA 17px<br>터치 영역 48px 이상<br><br>맥락별 문구 자동 전환<br>웹 단독 ↔ 앱 내 웹뷰</div></div>
+        </div>
+        <div class="note warn"><b>예산 한도·어뷰징 정책은 경영 결정 대상입니다.</b> 백오피스는 그 값을 입력·집행·모니터링하는 자리이며, 한도가 비어 있으면 무제한 지급 위험이 있어 발행 전 경고를 띄웁니다.</div>
+        <div class="note"><b>개인정보 —</b> 초대 링크에 초대 코드가 붙는 경우, 분석 도구·로그에 원문으로 적재하지 않고 마스킹 또는 해시 처리합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 상품·가격 -->
+  <div class="sect" id="s4">
+    <div class="shd"><span class="n">04</span><h2>상품·구매 관리 — 하드코딩 금지, DB 연동<span class="inh">기존 확정분 승계</span></h2></div>
+    <div class="note">이 화면은 <b>새로 설계한 것이 아니라</b> 개발 요구서 §4·기획 확정본의 상품 구조를 운영 조작 화면으로 옮긴 것입니다. 가격 정책·등급·성혼비는 여기서 다시 정하지 않습니다.</div>
+    <div class="panel">
+      <div class="ph"><h3>단체미팅 일정</h3><button class="btn">일정 추가</button></div>
+      <table>
+        <thead><tr><th>일정</th><th>지역</th><th>정원</th><th>잔여</th><th>가격</th><th>본인인증</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>8/17 (토) 17시</td><td>서울·강남</td><td>12 (6:6)</td><td><b>3석</b></td><td>99,000원</td><td><span class="tag on">필수</span></td><td><span class="tag on">모집 중</span></td></tr>
+          <tr><td>8/24 (토) 17시</td><td>대구·수성</td><td>12 (6:6)</td><td>7석</td><td>99,000원</td><td><span class="tag on">필수</span></td><td><span class="tag on">모집 중</span></td></tr>
+        </tbody>
+      </table>
+      <div class="pb"><div class="note"><b>연동 규칙 —</b> 잔여 3석 이하일 때만 강조 표시됩니다. 가격은 상품 DB와 연동되며 화면 하드코딩이 금지됩니다(불일치 민원의 직접 원인). 신청·결제 완료 회원은 <b>해당 일정 대화방에 자동 초대</b>됩니다.</div></div>
+    </div>
+    <div class="two" style="margin-top:13px">
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>시럽인연 패키지</h3></div>
+        <table>
+          <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>가입비</td><td>300~400만원</td><td>등급별</td></tr>
+            <tr><td><b>성혼비</b></td><td><b>0원 (고정)</b></td><td><span class="tag rev">변경 불가</span></td></tr>
+            <tr><td>상담 슬롯</td><td>주 20건</td><td>매니저 배정</td></tr>
+          </tbody>
+        </table>
+        <div class="pb"><div class="hint">성혼비 0은 시스템 고정값입니다. 시장 관행(별도 100~500만원) 대비 총액 구조가 유일한 차별점이므로 운영자가 임의로 바꿀 수 없습니다.</div></div>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>시놀트립</h3></div>
+        <table>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>멤버십</td><td>연 49,900원</td></tr>
+            <tr><td>제주 한림 2박3일</td><td>320,000 → <b>240,000</b></td></tr>
+            <tr><td>동행 매칭</td><td><span class="tag on">ON</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 커뮤니티 -->
+  <div class="sect" id="s5">
+    <div class="shd"><span class="n">05</span><h2>커뮤니티 · 매칭 · 대화 운영<span class="inh">기존 확정분 승계</span></h2></div>
+    <div class="note">매칭 규칙(단체미팅 참가 배정 · 시럽인연 매니저 배정 · 시놀트립 동행)은 <b>기존 확정 내용을 그대로 사용</b>합니다. 백오피스는 배정 결과를 확인하고 대화방·공지를 운영하는 자리입니다.</div>
+    <div class="panel">
+      <div class="ph"><h3>운영 공지 발송</h3><button class="btn b">공지 보내기</button></div>
+      <div class="pb">
+        <div class="field"><label>대상 방</label><input class="inp" value="8/17 강남 단체미팅 · 참가자 12명"></div>
+        <div class="field"><label>내용</label><input class="inp" value="집결 장소는 강남역 3번 출구입니다. 16시 50분까지 와주세요."></div>
+        <div class="rule"><span class="ic">📌</span><div><h4>상단 고정(pin)</h4><p>운영 공지는 방 상단에 고정되고 최신 메시지에 [운영 공지]로 표시됩니다.</p></div></div>
+        <div class="rule b"><span class="ic">🔔</span><div><h4>안 읽음 규칙</h4><p>탭에는 점(dot), 목록에는 숫자. 점 해제는 <b>대화방 실제 열람 시점</b>입니다.</p></div></div>
+        <div class="rule"><span class="ic">🎫</span><div><h4>자동 초대</h4><p>여행·단체미팅 <b>결제 완료 회원</b>이 해당 일정 방에 자동 초대됩니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ 회원 관리 -->
+  <div class="sect" id="s6">
+    <div class="shd"><span class="n">06</span><h2>회원 관리 — 개인정보 최소 접근</h2></div>
+    <div class="note warn"><b>이 도구는 회원 정보를 들여다보는 창구가 아닙니다.</b> 이름·연락처는 기본 마스킹이고, 해제하려면 <b>사유 입력과 로그 기록</b>이 필요합니다. 목록에는 개인 식별 열이 없고 <b>CSV·엑셀 내보내기 기능은 만들지 않습니다.</b></div>
+    <div class="two" style="margin-top:13px">
+      <div>
+        <div class="panel" style="margin-top:0">
+          <div class="ph"><h3>본인인증 심사 대기</h3><span class="tag wait">12건</span></div>
+          <div class="pb">
+            <div class="q"><span class="av">🪪</span><span class="qt"><b><span class="mask">김○○ · 010-****-1234</span></b><span>신분증 제출 · AI 1차 판정 <b>통과</b> (얼굴 대조 0.94)</span></span><span class="act"><button class="btn g">반려</button><button class="btn">승인</button></span></div>
+            <div class="q"><span class="av">🪪</span><span class="qt"><b><span class="mask">박○○ · 010-****-8802</span></b><span>AI 1차 판정 <b style="color:var(--warn)">보류</b> — 사진 흐림, 사람 확인 필요</span></span><span class="act"><button class="btn g">반려</button><button class="btn">승인</button></span></div>
+            <div class="hint">AI가 1차 판정하고 <b>최종 승인은 사람</b>이 합니다 <span class="lv l2">L2</span> · 앱에 ML Kit Face가 이미 탑재돼 있어 얼굴 대조를 재사용합니다.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>신고 처리</h3><span class="tag wait">5건</span></div>
+          <div class="pb">
+            <div class="q"><span class="av">🚨</span><span class="qt"><b>금전 요구 의심 <span class="tag rev">로맨스스캠</span></b><span>대화 3건에서 송금 유도 패턴 · 증거 요약 자동 생성됨</span></span><span class="act"><button class="btn g">보류</button><button class="btn">검토</button></span></div>
+            <div class="q"><span class="av">🚫</span><span class="qt"><b>부적절 사진</b><span>모임 게시물 · 신고 2회 누적</span></span><span class="act"><button class="btn g">보류</button><button class="btn">검토</button></span></div>
+            <div class="note"><b>에이전트는 분류·요약까지만 합니다</b> <span class="lv l2">L2</span>. 경고·정지·탈퇴 같은 <b>제재는 반드시 사람이 결정</b>합니다. 로맨스스캠·피싱은 시니어 서비스의 최대 리스크라 자동 제재를 두지 않습니다.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel" style="margin-top:0">
+          <div class="ph"><h3>회원 상태 (집계)</h3></div>
+          <table>
+            <tbody>
+              <tr><td>누적 가입 (IR)</td><td style="text-align:right"><b>11만+</b></td></tr>
+              <tr><td>활성 (30일)</td><td style="text-align:right">[확인 필요]</td></tr>
+              <tr><td>휴면 예정</td><td style="text-align:right"><span class="tag wait">2,140</span></td></tr>
+              <tr><td>인증 완료</td><td style="text-align:right">—</td></tr>
+              <tr><td>제재 중</td><td style="text-align:right">—</td></tr>
+            </tbody>
+          </table>
+          <div class="pb"><div class="hint">개인 식별 정보 없이 <b>상태·활동 지표만</b> 표시합니다. 수치 출처는 정합기준 정본.</div></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>열람 로그</h3></div>
+          <div class="pb"><div class="hint">누가 · 언제 · 어떤 회원을 · <b>왜</b> 열었는지 전부 기록되며 관리자만 볼 수 있습니다. 마스킹 해제는 사유 입력이 필수입니다.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑦ 알림 관리 -->
+  <div class="sect" id="s7">
+    <div class="shd"><span class="n">07</span><h2>알림 관리 — 리텐션의 실행 도구</h2></div>
+    <div class="panel">
+      <div class="ph"><h3>발송 시나리오</h3><button class="btn b">새 알림</button></div>
+      <table>
+        <thead><tr><th>시나리오</th><th>채널</th><th>트리거</th><th>자동화</th><th>효과</th></tr></thead>
+        <tbody>
+          <tr><td><b>단체미팅 잔여 3석</b></td><td>푸시</td><td>잔여석 임계</td><td><span class="lv l1">L1</span></td><td>매출 — 마감 임박 전환</td></tr>
+          <tr><td><b>무통장 미입금</b></td><td>알림톡</td><td>신청 D+1 / D+3</td><td><span class="lv l1">L1</span></td><td>매출 — 결제 완료율</td></tr>
+          <tr><td>집결·출발 안내</td><td>대화방 공지</td><td>출발 D-1</td><td><span class="lv l1">L1</span></td><td>CS 감소·노쇼 방지</td></tr>
+          <tr><td>후기 요청</td><td>푸시</td><td>일정 종료 D+1</td><td><span class="lv l1">L1</span></td><td>스토리 콘텐츠 확보</td></tr>
+          <tr><td>모임 방치</td><td>푸시</td><td>활동 30일 없음</td><td><span class="lv l2">L2</span></td><td>리텐션</td></tr>
+          <tr><td>휴면 예정 부활</td><td>알림톡</td><td>미접속 60일</td><td><span class="lv l2">L2</span></td><td>MAU</td></tr>
+        </tbody>
+      </table>
+      <div class="pb">
+        <div class="gl">
+          <div class="rule"><span class="ic">🔕</span><div><h4>빈도 상한</h4><p>1인 1일 N건. 초과분은 자동 보류됩니다.</p></div></div>
+          <div class="rule b"><span class="ic">🌙</span><div><h4>야간 차단</h4><p>21시~익일 9시 발송은 막고 예약으로 전환합니다.</p></div></div>
+          <div class="rule"><span class="ic">✋</span><div><h4>수신거부 존중</h4><p>마케팅성은 동의자에게만. 결제·집결 같은 거래성 알림은 별도입니다.</p></div></div>
+        </div>
+        <div class="note">세그먼트는 지역·관심사·참여 이력·휴면 여부 <b>조건으로만</b> 만듭니다. 개인을 지목해 발송하지 않습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑧ 자동화 -->
+  <div class="sect" id="s8">
+    <div class="shd"><span class="n">08</span><h2>에이전트 자동화 — 무엇을 맡기고 무엇을 사람이 하는가</h2></div>
+    <div class="gl" style="margin-bottom:13px">
+      <div class="rule"><span class="ic">⚡</span><div><h4><span class="lv l1">L1</span> 자동 실행</h4><p>되돌릴 수 있고, 규칙이 명확하고, 개인에게 불이익이 없는 일. 에이전트가 바로 수행합니다.</p></div></div>
+      <div class="rule b"><span class="ic">📝</span><div><h4><span class="lv l2">L2</span> 초안 → 승인</h4><p>문구·제재·예산이 걸린 일. 에이전트가 만들고 <b>사람이 발행</b>합니다.</p></div></div>
+      <div class="rule"><span class="ic">🔔</span><div><h4><span class="lv l3">L3</span> 탐지 → 알림</h4><p>판단이 어렵거나 위험이 큰 일. 에이전트는 <b>알리기만</b> 합니다.</p></div></div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div class="ph"><h3>자동화 작업 목록</h3><span class="tag on">14건 설계</span></div>
+      <table>
+        <thead><tr><th>#</th><th>업무</th><th>레벨</th><th>효과</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>단체미팅 잔여석 임박 알림</td><td><span class="lv l1">L1</span></td><td>매출</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>2</td><td>무통장 미입금 리마인드</td><td><span class="lv l1">L1</span></td><td>매출 — 최대 누수 지점</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>3</td><td>집결·출발 공지 발송</td><td><span class="lv l1">L1</span></td><td>CS 감소</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>4</td><td>후기 요청 → 스토리 큐 적재</td><td><span class="lv l1">L1</span></td><td>콘텐츠·사회적 증거</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>5</td><td>칼럼 191편 주제 분류 → 하단 카드 6종 매핑</td><td><span class="lv l2">L2</span></td><td>전환</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>6</td><td>검색어 0건 → 콘텐츠 갭 리포트</td><td><span class="lv l1">L1</span></td><td>공짜 키워드 리서치</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>7</td><td>본인인증 서류 1차 판정</td><td><span class="lv l2">L2</span></td><td>심사 시간 단축</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>8</td><td>신고 유형 분류·증거 요약</td><td><span class="lv l2">L2</span></td><td>처리 속도</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>9</td><td>로맨스스캠·피싱 패턴 탐지</td><td><span class="lv l3">L3</span></td><td>신뢰 — 최대 리스크</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>10</td><td>이벤트 어뷰징 탐지</td><td><span class="lv l3">L3</span></td><td>예산 보호</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>11</td><td>모임 방치 감지 → 방장 알림 초안</td><td><span class="lv l2">L2</span></td><td>리텐션</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>12</td><td>가드레일 위반 감지</td><td><span class="lv l1">L1</span></td><td>품질</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>13</td><td>주간 운영 리포트 생성</td><td><span class="lv l1">L1</span></td><td>판정 근거</td><td><span class="tag wait">설계</span></td></tr>
+          <tr><td>14</td><td>휴면 예정 부활 캠페인 초안</td><td><span class="lv l2">L2</span></td><td>MAU</td><td><span class="tag wait">설계</span></td></tr>
+        </tbody>
+      </table>
+      <div class="pb">
+        <div class="note warn"><b>절대 자동화하지 않는 것</b> — 제재(정지·탈퇴) · 환불·결제 취소 · 개인정보 열람 · 예산 집행 · 가격 변경. 전부 사람 승인이 필요합니다.</div>
+        <div class="note"><b>실행 로그와 되돌리기 —</b> 모든 L1 실행은 무엇을·언제·몇 건·왜 했는지 기록하고, 운영자가 <b>되돌릴 수</b> 있어야 합니다. 자동화가 성과를 냈는지 판정하려면 <b>이벤트가 먼저 붙어 있어야</b> 합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑨ QA · 개선 요청 -->
+  <div class="sect" id="s9">
+    <div class="shd"><span class="n">09</span><h2>QA · 개선 요청 — 운영자↔개발자 창구를 하나로</h2></div>
+    <div class="note"><b>말할 곳이 정해져 있지 않으면 재현 정보가 사라집니다.</b> 카톡·구두로 흩어진 요청을 한 메뉴 두 탭으로 모읍니다. 운영자는 화면에서 「신고」만 누르고, <b>재현 절차를 글로 쓰지 않습니다</b> — 화면 경로·앱 버전·기기·콘솔 오류·스크린샷은 시스템이 붙입니다.</div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="on" onclick="qaTab(this,'qa1')">QA (버그)<span class="cnt">5</span></button>
+        <button onclick="qaTab(this,'qa2')">개선 요청<span class="cnt">3</span></button>
+      </div>
+
+      <div id="qa1" class="tp on">
+        <div class="pb" style="padding-top:0">
+          <table>
+            <thead><tr><th>접수</th><th>내용</th><th>수집 정보</th><th>에이전트 1차 응답</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>08-09 10:12</td><td>여행 상세와 결제 화면 가격이 다름</td><td><span class="mask">앱 1.8.37 · Android 14</span></td><td><span class="lv l2">L2</span> 상품 DB 불일치 — 값 수정 초안 준비</td><td><span class="tag wait">승인 대기</span></td></tr>
+              <tr><td>08-09 09:40</td><td>대화 탭 점(dot)이 안 사라짐</td><td><span class="mask">Sentry 오류 12건 · 영향 8명</span></td><td><span class="lv l2">L2</span> 재현 확인됨 — 이슈 초안 작성</td><td><span class="tag wait">승인 대기</span></td></tr>
+              <tr><td>08-08 17:05</td><td>단체미팅 결제했는데 대화방 초대 안 됨</td><td><span class="mask">웹 결제 · Toss</span></td><td><span class="lv l3">L3</span> 결제·환불 연관 — 담당자 이관</td><td><span class="tag off">담당자 확인</span></td></tr>
+              <tr><td>08-08 14:20</td><td>배너 이미지를 어디서 바꾸는지 모르겠음</td><td><span class="mask">화면 경로 자동 수집</span></td><td><span class="lv l1">L1</span> 콘텐츠 &gt; 기획전 배너 — 딥링크 안내</td><td><span class="tag on">종결</span></td></tr>
+              <tr><td>08-07 11:33</td><td>목록에 안 읽음이 숫자로 나옴</td><td><span class="mask">규격 문서 대조</span></td><td><span class="lv l1">L1</span> 의도된 동작 — 탭=점, 목록=숫자</td><td><span class="tag on">종결</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="qa2" class="tp">
+        <div class="pb" style="padding-top:0">
+          <table>
+            <thead><tr><th>접수</th><th>요청</th><th>에이전트 판정</th><th>처리</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>08-09 09:02</td><td>홈 첫 화면에 이벤트를 하나 더 보여주고 싶다</td><td><span class="lv l2">L2 · 설정으로 가능</span></td><td>콘텐츠 &gt; 홈 섹션 변경 초안 (전/후 비교)</td><td><span class="tag wait">승인 대기</span></td></tr>
+              <tr><td>08-08 16:41</td><td>배너 문구를 요일별로 바꾸고 싶다</td><td><span class="lv l2">L2 · 개발 필요</span></td><td>이슈 초안 — 스케줄 필드 추가</td><td><span class="tag wait">승인 대기</span></td></tr>
+              <tr><td>08-07 15:10</td><td>후기를 스토리 맨 위에 고정하고 싶다</td><td><span class="lv l1">L1 · 이미 가능</span></td><td>커뮤니티 &gt; 스토리 &gt; 상단 고정</td><td><span class="tag on">종결</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:13px">
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>에이전트가 먼저 답합니다 — 개발자는 마지막에</h3></div>
+        <div class="pb">
+          <table>
+            <thead><tr><th>분류</th><th>레벨</th><th>에이전트 행동</th></tr></thead>
+            <tbody>
+              <tr><td><b>A</b> 이미 되는 것</td><td><span class="lv l1">L1</span></td><td>즉시 답변 + 딥링크 + 3줄 사용법 · 종결</td></tr>
+              <tr><td><b>B</b> 설정으로 되는 것</td><td><span class="lv l2">L2</span></td><td>바꿀 값 초안(전/후) → 승인 후 적용·로그</td></tr>
+              <tr><td><b>C</b> 문서에 답이 있는 것</td><td><span class="lv l1">L1</span></td><td>근거 구절 인용 · 이견이면 개선 요청 탭으로</td></tr>
+              <tr><td><b>D</b> 개발이 필요한 것</td><td><span class="lv l2">L2</span></td><td>재현 확인 → 이슈 초안 → 승인 후 생성</td></tr>
+              <tr><td><b>E</b> 판단이 필요한 것</td><td><span class="lv l3">L3</span></td><td>답하지 않고 담당자 이관</td></tr>
+            </tbody>
+          </table>
+          <div class="hint">에이전트가 답하지 않는 것 — 환불·제재·가격 변경·개인정보 문의. 자동화 섹션의 「절대 자동화하지 않는 것」과 같은 선입니다.</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>MCP 연동 — 이슈부터 릴리즈까지</h3><span class="tag on">연결됨</span></div>
+        <div class="pb">
+          <table>
+            <thead><tr><th>MCP</th><th>에이전트가 하는 일</th><th>레벨</th></tr></thead>
+            <tbody>
+              <tr><td><b>GitHub</b></td><td>이슈 생성·중복 검색 · PR 연결 · <b>릴리즈 노트 초안 · 릴리즈 발행</b></td><td><span class="lv l2">L2</span></td></tr>
+              <tr><td><b>Linear</b></td><td>티켓 생성·사이클 배치 · <b>GitHub → Linear 단방향 반영</b></td><td><span class="lv l2">L2</span></td></tr>
+              <tr><td><b>Sentry</b></td><td>접수 건을 실제 오류와 자동 연결 (건수·영향 사용자)</td><td><span class="lv l1">L1</span></td></tr>
+              <tr><td><b>Slack</b></td><td>담당자 호출 · 처리 결과 통지</td><td><span class="lv l1">L1</span></td></tr>
+            </tbody>
+          </table>
+          <div class="rule"><span class="ic">🚀</span><div><h4>릴리즈 발행은 L1이 아닙니다</h4><p>되돌리기 비용이 큰 대외 행위입니다. 에이전트는 <b>노트를 쓰고 버튼 앞까지</b>만 갑니다. 발행 승인은 관리자 권한입니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h3>처리 흐름</h3></div>
+      <div class="pb">
+        <div class="flow">
+          <span>접수</span><i>›</i><span class="ag">에이전트 1차 응답</span><i>›</i><span class="ag">분류 A~E</span><i>›</i><span class="ag">이슈 초안</span><i>›</i><span class="hi">승인</span><i>›</i><span>GitHub 이슈</span><i>›</i><span>개발·PR·머지</span><i>›</i><span class="ag">릴리즈 노트 초안</span><i>›</i><span class="hi">발행 승인</span><i>›</i><span>릴리즈</span><i>›</i><span>운영자 확인·종결</span>
+        </div>
+        <table>
+          <thead><tr><th>지표</th><th>정의</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr><td><b>에이전트 1차 해결률</b></td><td>개발 이관 없이 종결된 비율 (A+B+C)</td><td><span class="tag on">성공지표</span></td></tr>
+            <tr><td>1차 응답 시간</td><td>접수 → 첫 답변</td><td><span class="tag on">성공지표</span></td></tr>
+            <tr><td>개발 이관 건수</td><td>D분류 건수</td><td><span class="tag on">성공지표</span></td></tr>
+            <tr><td><b>재오픈율</b></td><td>종결 후 같은 문제 재접수</td><td><span class="tag rev">가드레일</span></td></tr>
+            <tr><td><b>오답률</b></td><td>운영자가 「해결 안 됨」으로 되돌린 비율</td><td><span class="tag rev">가드레일</span></td></tr>
+            <tr><td><b>백오피스 접수 비율</b></td><td>전체 요청 중 이 메뉴로 들어온 비율 (나머지는 카톡·구두)</td><td><span class="tag wait">창구 통합 판정</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pb"><div class="note warn">가드레일이 없으면 <b>빨리 닫기만 하는</b> 에이전트가 성공으로 읽힙니다. 창구 통합도 <b>접수 비율이 오르지 않으면 실패</b>입니다 — 통합했다고 선언하는 것과 실제로 여기로 오는 것은 다릅니다. 접수가 번거로우면 사람들은 다시 카톡으로 갑니다.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑩ 그로스 · A/B -->
+  <div class="sect" id="s10">
+    <div class="shd"><span class="n">10</span><h2>그로스 · A/B 테스트 · CRO — 있는 도구로, 싸게</h2></div>
+    <div class="note"><b>새로 사지 않는 것이 원칙입니다.</b> 실험 배분은 <b>Firebase Remote Config</b>로 처리합니다 — 역컴파일에서 <b>이미 앱에 탑재된 것이 확인</b>됐습니다. SDK를 새로 넣지 않습니다.</div>
+
+    <div class="panel">
+      <div class="ph"><h3>도구 스택</h3></div>
+      <table>
+        <thead><tr><th>목적</th><th>도구</th><th>비용</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>실험 배분·플래그</td><td><b>Firebase Remote Config + A/B Testing</b></td><td><span class="free">무료</span></td><td>앱 탑재 확정 (APK) · 추가 개발 최소</td></tr>
+          <tr><td>이벤트·퍼널</td><td>GA4</td><td><span class="free">무료</span></td><td>이미 연결</td></tr>
+          <tr><td>태그·웹 실험 주입</td><td>GTM</td><td><span class="free">무료</span></td><td>head 삽입만 · 권한 대기</td></tr>
+          <tr><td>대시보드</td><td>Looker Studio</td><td><span class="free">무료</span></td><td>GA4 직결 · 별도 계약 불필요</td></tr>
+          <tr><td>제품 분석·세션 리플레이</td><td>PostHog Cloud</td><td><span class="free pay">무료 구간</span></td><td>초과 시 종량 — <b>계약 시점 재확인</b></td></tr>
+          <tr><td>오류 추적</td><td>Sentry</td><td><span class="free pay">무료 구간</span></td><td>QA 메뉴와 공용</td></tr>
+          <tr><td>Google Optimize</td><td>—</td><td><span class="free no">사용 안 함</span></td><td>2023년 서비스 종료</td></tr>
+          <tr><td>세션 리플레이 등 종량 기능</td><td>—</td><td><span class="free no">기본 OFF</span></td><td><b>월 예산 상한 확정 전까지</b> 켜지 않음</td></tr>
+          <tr><td>유료 CRO SaaS (Optimizely 등)</td><td>—</td><td><span class="free no">사용 안 함</span></td><td>현 트래픽에서 비용 대비 얻는 것 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two" style="margin-top:13px">
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>먼저 인정할 것 — A/B가 성립하지 않는 구간</h3></div>
+        <div class="pb">
+          <div class="note warn">웹 7일 <b>427클릭 · 전환 0</b> 수준에서는 결제 같은 저빈도 전환의 A/B가 <b>통계적으로 판정되지 않습니다.</b> 억지로 돌리면 「차이 없음」만 반복됩니다.</div>
+          <table>
+            <thead><tr><th>지표 성격</th><th>판정 방법</th></tr></thead>
+            <tbody>
+              <tr><td>고빈도 (노출·탭·스크롤·섹션 도달)</td><td><span class="tag on">A/B 가능</span> Remote Config 배분</td></tr>
+              <tr><td>저빈도 (결제·상담 신청)</td><td><span class="tag rev">A/B 불가</span> 전후 비교 + 미노출 세그먼트 대조 + 정성 관찰 5명</td></tr>
+            </tbody>
+          </table>
+          <div class="hint">대체 판정을 쓸 때는 <b>왜 A/B가 불가능한지와 대체 방법</b>을 실험 등록 화면에 반드시 적습니다. 빈칸이면 등록되지 않습니다.</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <div class="ph"><h3>CRO 자동화 루프</h3></div>
+        <div class="pb">
+          <table>
+            <thead><tr><th>단계</th><th>하는 일</th><th>레벨</th></tr></thead>
+            <tbody>
+              <tr><td>① 탐지</td><td>퍼널 이탈률 악화 감지 → 알림. <b>자동으로 실험을 시작하지 않음</b></td><td><span class="lv l3">L3</span></td></tr>
+              <tr><td>② 가설·변형 초안</td><td>변형 3안 + 성공지표 + 가드레일 + 표본·기간·롤백 조건</td><td><span class="lv l2">L2</span></td></tr>
+              <tr><td>③ 배분·모니터링</td><td>Remote Config 등록 · 50/50 배분 · 매일 상태 갱신</td><td><span class="lv l1">L1</span></td></tr>
+              <tr><td>④ 판정</td><td>표본·기간 도달 후 결과 요약 + 권고 · <b>적용은 사람</b></td><td><span class="lv l2">L2</span></td></tr>
+              <tr><td>⑤ 롤백</td><td>가드레일 악화 시 즉시 원복 후 통지</td><td><span class="lv l1">L1</span></td></tr>
+            </tbody>
+          </table>
+          <div class="rule"><span class="ic">⏸</span><div><h4>중간 피킹 금지</h4><p>최소 표본·기간 전에는 승패를 표시하지 않고 <b>「판정 가능까지 n건 / n일」</b>만 보여줍니다. 막지 않으면 유리한 시점에 멈추게 됩니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h3>실험 등록 — 하나라도 비면 반려</h3><button class="btn b">실험 만들기</button></div>
+      <div class="pb">
+        <div class="field"><label>가설</label><input class="inp" value="잔여석을 강조하면 단체미팅 신청 시작률이 오른다"></div>
+        <div class="two">
+          <div class="field"><label>성공지표 (1개)</label><input class="inp" value="meeting_apply_start / 상세 도달"></div>
+          <div class="field"><label>가드레일 지표 (최소 1개 · 필수)</label><input class="inp" value="상세 이탈률 · CS 문의 건수"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>최소 표본 / 최소 기간</label><input class="inp" value="변형당 1,200 노출 / 14일"></div>
+          <div class="field"><label>롤백 조건</label><input class="inp" value="이탈률 +3%p 이상 또는 결제 실패 증가"></div>
+        </div>
+        <div class="field"><label>A/B 불가 시 대체 판정 방법</label><input class="inp" value="해당 없음 — 고빈도 지표라 A/B 가능"></div>
+        <div class="note warn"><b>가드레일 지표가 비어 있으면 저장되지 않습니다.</b> 「발견은 늘었는데 경험은 나빠진」 상태를 성공으로 읽는 것을 막는 장치입니다.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h3>첫 분기 실험 후보 — 매출 1순위 기준</h3></div>
+      <table>
+        <thead><tr><th>#</th><th>대상</th><th>가설</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>무통장 미입금 리마인드 문구·시점</td><td>리마인드가 결제 완료율을 올린다</td><td><span class="tag on">A/B</span></td></tr>
+          <tr><td>2</td><td>홈 수익 카드 3종 위치</td><td>위치에 따라 상세 도달률이 다르다</td><td><span class="tag on">A/B</span></td></tr>
+          <tr><td>3</td><td>단체미팅 잔여석 표기</td><td>잔여 강조가 신청 시작률을 올린다</td><td><span class="tag on">A/B</span></td></tr>
+          <tr><td>4</td><td>시럽인연 총액 비교표 위치</td><td>위로 올리면 상담 신청이 는다</td><td><span class="tag wait">전후+세그먼트</span></td></tr>
+          <tr><td>5</td><td>이벤트 배너 상시/기간</td><td>상시 노출의 피로도</td><td><span class="tag on">A/B</span> + 이탈률 가드레일</td></tr>
+        </tbody>
+      </table>
+      <div class="pb"><div class="hint">무통장 미입금이 1번인 이유 — 현재 결제 누수가 가장 큰 지점이고, 되돌리기 비용이 가장 낮습니다.</div></div>
+    </div>
+  </div>
+
+  <!-- ⑪ 측정 -->
+  <div class="sect" id="s11">
+    <div class="shd"><span class="n">11</span><h2>측정 연결</h2></div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>연결</th><th>상태</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>GA4</td><td><span class="tag on">연결</span></td><td>purchase 부착 지점 점검 필요</td></tr>
+          <tr><td>GTM</td><td><span class="tag wait">권한 대기</span></td><td>head 삽입 — 개발 공수 없음</td></tr>
+          <tr><td>구글 서치콘솔</td><td><span class="tag off">미연결</span></td><td>SEO 작업 선행 조건</td></tr>
+          <tr><td>네이버 전환추적</td><td><span class="tag off">미설치</span></td><td>7일 427클릭 · 전환 0</td></tr>
+          <tr><td>purchase (Toss)</td><td><span class="tag wait">확인 필요</span></td><td>웹결제 경로</td></tr>
+          <tr><td>purchase (Play Billing)</td><td><span class="tag wait">확인 필요</span></td><td>시럽 인앱결제 v8</td></tr>
+        </tbody>
+      </table>
+      <div class="pb"><div class="note"><b>항목을 만들면 이벤트가 자동 부착됩니다.</b> 노출·탭·전환을 나중에 붙이는 방식은 대부분 붙지 않습니다. 결제는 <b>TossPayments·Play Billing 두 경로 모두</b> 집계해야 합니다.</div></div>
+    </div>
+  </div>
+
+  <!-- 가드레일 -->
+  <div class="sect" id="s12">
+    <div class="shd"><span class="n">12</span><h2>운영 가드레일 — 저장 단계에서 막습니다</h2></div>
+    <div class="gl">
+      <div class="rule"><span class="ic">🚫</span><div><h4>앱 유도 금지 구역</h4><p>시럽인연 상담·여행 결제 페이지에는 앱 유도를 넣을 수 없습니다. 이탈 7.0%의 상담 흐름을 보호합니다.</p></div></div>
+      <div class="rule b"><span class="ic">📱</span><div><h4>웹뷰 맥락 자동 분기</h4><p>앱 내 웹뷰(web.sinor.co.kr)에서는 설치 유도 요소가 자동으로 숨겨집니다.</p></div></div>
+      <div class="rule"><span class="ic">💰</span><div><h4>가격 불일치 차단</h4><p>상품 DB와 다른 가격은 저장되지 않습니다.</p></div></div>
+      <div class="rule b"><span class="ic">👀</span><div><h4>미리보기 필수</h4><p>실제 화면과 동일한 미리보기를 거치지 않으면 발행할 수 없습니다.</p></div></div>
+      <div class="rule"><span class="ic">🔤</span><div><h4>접근성 검증</h4><p>본문 17px·터치 48px·대비 4.5:1을 만족하지 않으면 경고합니다.</p></div></div>
+      <div class="rule b"><span class="ic">🧾</span><div><h4>변경 이력</h4><p>누가·언제·무엇을 바꿨는지 모두 기록됩니다.</p></div></div>
+      <div class="rule"><span class="ic">🧪</span><div><h4>실험 가드레일</h4><p>가드레일 지표가 비면 실험 등록 불가. 최소 표본·기간 전 승패 표시 금지(피킹 차단).</p></div></div>
+      <div class="rule b"><span class="ic">🚀</span><div><h4>릴리즈 발행</h4><p>에이전트는 노트 초안까지. 발행은 관리자 승인 후에만 가능합니다.</p></div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>시놀 백오피스 설계 목업 v1.0</b> · 작성 Claude Code · 2026-08-09 · 대외비<br>
+    설계서 원본 <span style="font-family:var(--mono)">docs/09_백오피스_설계서_v1.0.md</span> · 근거 <span style="font-family:var(--mono)">docs/05 §4</span> 어드민 관리 대상 8종 · 수치 출처 <span style="font-family:var(--mono)">docs/03 정합기준 정본</span><br>
+    확인란 — 신진영 COO · 김민지 대표 · 이 화면은 구조 합의용 와이어프레임이며 실제 데이터가 아닙니다.
+  </div>
+
+</div>
+<script>
+/* 상단 메뉴 — 현재 보고 있는 화면 표시 + 메뉴가 화면 밖으로 나가지 않게 따라가기 */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.tnscroll a'));
+  var box=document.querySelector('.tnscroll');
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function activate(i){
+    if(i<0||links[i].classList.contains('on')) return;
+    links.forEach(function(a){a.classList.remove('on');});
+    var a=links[i]; a.classList.add('on');
+    var l=a.offsetLeft, r=l+a.offsetWidth;
+    if(l<box.scrollLeft) box.scrollLeft=l-12;
+    else if(r>box.scrollLeft+box.clientWidth) box.scrollLeft=r-box.clientWidth+12;
+  }
+  function spy(){
+    var y=window.scrollY+90, cur=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i]&&secs[i].offsetTop<=y) cur=i; }
+    activate(cur);
+  }
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){spy();tick=false;});
+  },{passive:true});
+  spy();
+})();
+
+function qaTab(btn,id){
+  var group=btn.parentNode, ids=[];
+  group.querySelectorAll('button').forEach(function(b){
+    b.classList.remove('on');
+    var m=(b.getAttribute('onclick')||'').match(/'([^']+)'\s*\)\s*$/);
+    if(m) ids.push(m[1]);
+  });
+  btn.classList.add('on');
+  ids.forEach(function(x){var e=document.getElementById(x); if(e) e.classList.toggle('on', x===id);});
+}
+</script>
+</body>
+</html>

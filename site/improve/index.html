@@ -1,0 +1,600 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>시놀 개선 보고서 · 시놀 직원 페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#14213D;--sub:#4A5568;--line:#D9DEE7;--bg:#F5F7FA;--blue:#1F4E9C}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.01em}
+h1+p{color:var(--sub);font-size:15px;margin:0 0 24px}
+h2{font-size:22px;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+p,li{margin:8px 0}
+a{color:var(--blue)}
+.tw{overflow-x:auto;margin:12px 0 18px;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#EEF1F6;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{font-size:14px;background:#EEF1F6;padding:1px 5px;border-radius:4px}
+blockquote{margin:12px 0;padding:12px 16px;background:#fff;border-left:4px solid var(--ink);border-radius:6px}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--sub)}
+</style></head><body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i on" href="/improve/" aria-current=page>개선 보고서</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav><main><h1 id="시놀-개선-보고서-최신판">시놀 개선 보고서 (최신판)</h1>
+<p>2026-12-13 기준 · 사내 전용</p>
+<p>시놀 작업의 가장 큰 손실은 같은 숫자를 문서·대시보드·강의 자료에서
+반복해 고치는 데서 나옵니다. 정본 수치 자동 검사, 대시보드 자동 수집,
+모임 지속 지표, 검색 측정 정비가 핵심 개선 과제입니다.</p>
+<h2 id="현재-문제-3개">현재 문제 3개</h2>
+<p>문제 1. 정본 수치가 여러 파일 사이에서 다시 틀어집니다. 산출물마다
+사람이 대조하고 있어 회의 직전 오류 위험이 큽니다.</p>
+<p>문제 2. 대시보드 운영 원칙 ①(자동 수집)이 아직 수동입니다. 원칙
+②~④(원인·개선점, 회의록 R&amp;R, 실시간 병목)도 수동 입력에 묶여
+있습니다.</p>
+<p>문제 3. 제품 지표가 회원·매출 중심이라 '모임이 이어지는지'를 보지
+못합니다. 2026년 7월 출시한 모임형 여행의 후속 모임 연결률 같은 지속
+지표가 대시보드에 없습니다.</p>
+<h2 id="시장기술-트렌드">시장·기술 트렌드</h2>
+<p>5060의 관계 수요는 '사람 먼저'에서 '하고 싶은 활동 먼저'로 옮겨 갔고,
+대형 플랫폼이 이 연령대를 빠르게 흡수하고 있다.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>근거</th>
+<th>내용</th>
+<th>시놀에 주는 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://view.asiae.co.kr/article/2026070814263934004">당근모임</a></td>
+<td>2026 상반기 MAU 1,000만, 모임 수 +74%, 가입자 +128%, 참여 후기
++191%. 50대 23%, 60대 이상 8%</td>
+<td>50대 이상 이용자가 31%다. 동네·운동 모임은 당근이 강하므로 시놀은
+여행·취향·관계 지속으로 구분해야 한다</td>
+</tr>
+<tr class="even">
+<td><a href="https://bravo.etoday.co.kr/view/atc_view/19841" target="_blank" rel="noopener noreferrer">이투데이
+브라보 마이 라이프</a> 2026-08-14</td>
+<td>중장년이 취향 모임으로 이동. 시놀 모임형 여행(2026-07, 혼자 신청해도
+팀 구성, 여행 후 후속 모임) 소개. 한국리서치 60대 목표: 새로운 경험 41%,
+취미·여가 40%, 인간관계 30%</td>
+<td>후속 모임 연결이 시놀 고유 강점. 기사 조언도 '안전·금전 점검'과
+'활동이 재미있었는지'를 강조</td>
+</tr>
+<tr class="odd">
+<td><a href="https://eopla.net/magazines/44605" target="_blank" rel="noopener noreferrer">롱라이프랩 칼럼</a>
+2026-07-10</td>
+<td>시니어 비즈니스 논의 급증, 은퇴를 새로운 시작으로 보는 관점</td>
+<td>메시지는 '새 경험'과 '관계 지속'에 둔다</td>
+</tr>
+</tbody>
+</table></div>
+<p>기술 트렌드는 자동 수집과 AI 회의록이다. 회의록에서 할 일·담당·기한을
+자동 추출해 대시보드 스케줄로 넘기는 구조가 원칙 ③④와 정확히 맞는다.</p>
+<h2 id="경쟁사-4곳-비교">경쟁사 4곳 비교</h2>
+<p>지정 경쟁사 4곳 중 시놀과 가장 직접 겹치는 곳은 오이다. 오뉴는
+오프라인 공간의 클래스형, 노는법은 4050 여성 여행형, 어울림은 큐리어스
+안의 모임 기능이다. 조사 시점은 2026-12-13이며, 일부 수치는 2024년 기사
+기준이라 최신이 아닐 수 있다.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>운영사</th>
+<th>대상</th>
+<th>핵심 기능</th>
+<th>수익 모델</th>
+<th>최근 동향·수치</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://apps.apple.com/kr/app/%EC%98%A4%EC%9D%B4-%EC%B7%A8%EB%AF%B8-%EB%AA%A8%EC%9E%84-%EB%8F%99%ED%98%B8%ED%9A%8C/id6480576858">오이</a></td>
+<td>(주)비바라비다</td>
+<td>4060 동네 취미 모임</td>
+<td>관심사를 고르면 가까운 모임 추천, 일정·채팅·공지·피드. 「오이
+다이닝」은 매주 수요일 19:00 처음 만나는 4~6명이 함께 식사. 본인인증 +
+AI 음성 인터뷰로 인증 배지</td>
+<td>프리미엄 모임 구독 1만 8,900원(프로모션 9,400원), 모임 추가 활동권
+3,900원, 이모티콘·닉네임 변경 유료</td>
+<td>앱 2.13.0에서 쇼핑 탭, 사주·운세, QR 출석, 모임 리그 추가. 평점
+4.6(61건). MAU 1.3만(<a
+href="https://uibowl.io/name/%EC%98%A4%EC%9D%B4">uibowl</a>,
+2025-04)</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://www.unicornfactory.co.kr/article/2024070907475444713">오뉴</a></td>
+<td>로쉬코리아</td>
+<td>5060 액티브 시니어</td>
+<td>1인 1취미. 삼청동·은평 오프라인 공간에서 월 100개 이상 프로그램,
+기업 협업 클래스, 시니어 IT 교육</td>
+<td>프로그램 판매(가격 미공개), <a
+href="https://apps.apple.com/app/id1642447037">앱</a> 설치 시 1만
+포인트</td>
+<td>월 약 1,000명 구매, 월 약 700명 신규 유입(2024-07 기사). 프리A 투자
+2023-06·2024-05(금액 비공개). 앱 v21.0(2025-12-11, 로그인 문제
+수정)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.venturesquare.net/923649/" target="_blank" rel="noopener noreferrer">노는법</a></td>
+<td>바바그라운드</td>
+<td>4050 여성</td>
+<td>인증 기반 소모임, 지역 치유농업 웰니스 여행, 여행 메이트 공동구매로
+비용 절감</td>
+<td>여행 상품 판매(가격 미공개)</td>
+<td>시드 투자 나눔엔젤스(2024-05, 금액 비공개). 커뮤니티·커머스 고도화,
+일본 웰니스 여행 확대 계획</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://bravo.etoday.co.kr/view/atc_view/15381">어울림</a></td>
+<td>큐리어스</td>
+<td>큐리어스 이용자(중장년)</td>
+<td>큐리어스 안의 온·오프라인 모임 기능. 중장년 크리에이터가 모임
+개설·모집</td>
+<td>크리에이터 수익 창출 언급, 구조 미공개</td>
+<td>독립 앱·최신 수치 확인 안 됨. 같은 이름의 다른 서비스를 뜻하셨다면
+다시 조사 필요</td>
+</tr>
+</tbody>
+</table></div>
+<p>위협은 두 곳에서 온다. 오이는 연령대를 4060으로 넓히고, 소규모 첫
+만남(오이 다이닝)과 인증 배지로 시놀의 '안전한 첫 만남' 자리를 노린다.
+노는법은 여행 + 공동구매로 시놀 모임형 여행과 겹친다. 오뉴는 오프라인
+클래스가 중심이라 직접 경쟁보다 프로그램 공급처에 가깝다.</p>
+<p>시놀이 지켜야 할 차이는 네 가지다. 50세 미만은 가입할 수 없고,
+단짝찾기(1:1)를 한다. 편지를 수락해야 채팅이 시작되고, 얼굴 인증·키워드
+필터·24시간 모니터링 등 여성안심 5중 장치가 있다(<a
+href="https://view.asiae.co.kr/article/2023070216183295603">아시아경제
+2023-07</a>). 모임형 여행 뒤에는 후속 모임으로 이어진다.</p>
+<h2 id="uiux-벤치마킹">UI/UX 벤치마킹</h2>
+<p>잘 되는 모임 가입 화면은 신청 뒤 기다리는 시간과 안전 장치를 화면에
+적어 둔다.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>레퍼런스</th>
+<th>화면 구성</th>
+<th>적용할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://uibowl.io/name/%EC%98%A4%EC%9D%B4?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0">오이</a>
+— 가입 신청</td>
+<td>"가입 신청을 위해 답변을 작성해 주세요" + "48시간 이내에 모임장이
+답변을 줄거예요", 질문 1개, 완료 버튼</td>
+<td>모임·여행 신청 화면에 응답 기한을 명시한다</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://uibowl.io/name/%EC%9C%84%EB%B2%84%EC%8A%A4?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0&amp;patternName=%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EA%B0%80%EC%9E%85">위버스</a>
+— 커뮤니티 가입</td>
+<td>칩·바텀시트로 단계를 쪼갠 7화면 가입</td>
+<td>관심 활동을 칩으로 고르게 해 첫 추천 모임을 정한다</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://uibowl.io/name/%EC%95%84%ED%95%98?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0&amp;patternName=%EC%8B%A0%EA%B3%A0%ED%95%98%EA%B8%B0">아하</a>
+— 신고</td>
+<td>사유 9개 체크리스트 + 취소·신고 버튼</td>
+<td>금전 요구·개인정보 노출 같은 시니어 위험 사유를 신고 항목에
+둔다</td>
+</tr>
+</tbody>
+</table></div>
+<p>시놀 앱 화면은 이번에 직접 보지 못했다. 위 비교는 현재 시놀 화면
+캡처와 나란히 놓고 다시 확인한다.</p>
+<h2 id="개선안-3개">개선안 3개</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>순위</th>
+<th>추천안</th>
+<th>이유</th>
+<th>위험요소와 대응</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>정본 수치 자동 검사: 정본 값과 금지 표기 목록을 파일 하나로 두고,
+모든 산출물(HTML·PPTX·DOCX·PDF 텍스트)을 매일 스캔해 결과 기록</td>
+<td>같은 숫자 오류가 여러 산출물에서 반복된다. 사람 대조를 기계 대조로
+바꾼다</td>
+<td>오탐: 숫자 주변 문맥 규칙과 예외 목록 운영. 원본 파일은 읽기만,
+수정은 새 버전으로</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>대시보드 자동 수집 1단계: 시트 사본을 읽어 v21 KPI 값 자동 갱신</td>
+<td>운영 원칙 ① 자동 수집이 나머지 원칙의 전제다</td>
+<td>기존 구글시트는 보기만. 사본에서만 읽고 쓰기 없음. 수집이 멈추면
+마지막 갱신 시각 표시</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>대시보드에 「모임 지속」 카드 추가: 첫 모임 후 7일 내 재참여율,
+모임형 여행 후 후속 모임 연결률, 안전 신고 처리 시간, 첫 모임 신청 대비
+실제 참석률, 본인인증 완료율</td>
+<td>당근모임과 구분되는 시놀 강점이 '관계 지속'이다</td>
+<td>데이터 출처 미확인 → 처음엔 [확인 필요] 표시로 자리만 만들고
+회의에서 담당 확정</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="검색분석-실측">검색·분석 실측</h2>
+<p>지난 28일 sinor.co.kr 세션은 6,057회이고 자연검색이 49.8%입니다.
+GA4에 주요 이벤트가 하나도 정의돼 있지 않아 웹에서 앱으로 넘어간 사람을
+셀 수 없습니다.</p>
+<h3 id="실측표-11151212-ga4-화면-확인">실측표 (11/15~12/12, GA4 화면
+확인)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>수치</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>세션 / 참여율</td>
+<td>6,057회 / 50.3%</td>
+<td>GA4 트래픽 획득</td>
+</tr>
+<tr class="even">
+<td>자연검색</td>
+<td>3,015회(49.8%), 참여율 70.3%</td>
+<td>GA4 채널</td>
+</tr>
+<tr class="odd">
+<td>네이버</td>
+<td>1,534회(25.3%)</td>
+<td>m.search.naver.com 999 + naver 535</td>
+</tr>
+<tr class="even">
+<td>구글</td>
+<td>1,170회(19.3%)</td>
+<td>GA4 소스</td>
+</tr>
+<tr class="odd">
+<td>다음</td>
+<td>251회(4.1%)</td>
+<td>daum 140 + m.search.daum.net 111</td>
+</tr>
+<tr class="even">
+<td>직접</td>
+<td>2,380회(39.3%), 참여율 21.4%, 평균 10초</td>
+<td>GA4</td>
+</tr>
+<tr class="odd">
+<td>AI 유입</td>
+<td>380회(6.3%), 그중 chatgpt.com 371</td>
+<td>GA4</td>
+</tr>
+<tr class="even">
+<td>주요 이벤트</td>
+<td>0건 (정의 없음)</td>
+<td>GA4</td>
+</tr>
+<tr class="odd">
+<td>주요 행동 이벤트</td>
+<td>view_search_results 1,388 · click 458 · video_start 77</td>
+<td>GA4 이벤트</td>
+</tr>
+<tr class="even">
+<td>상위 페이지 조회</td>
+<td>/ 4,290 · /information/ 2,254 · /silovematch 552 · /meeting 398 ·
+/information 351 · /silove 274</td>
+<td>GA4 페이지</td>
+</tr>
+<tr class="odd">
+<td>시럽인연 랜딩 체류</td>
+<td>/silovematch 평균 1초 · /silove 10초</td>
+<td>GA4 페이지</td>
+</tr>
+<tr class="even">
+<td>/download 조회</td>
+<td>53</td>
+<td>GA4 페이지</td>
+</tr>
+<tr class="odd">
+<td>홈 메타</td>
+<td>title 「시놀 - 액티브시니어 놀이터」, description에 「11만 명」
+표기, h1 없음</td>
+<td>홈 화면 직접 확인</td>
+</tr>
+</tbody>
+</table></div>
+<p>구글 서치 콘솔은 sinor.co.kr 속성 권한이 없어 읽지 못했습니다.</p>
+<h3 id="문제-3개">문제 3개</h3>
+<ol type="1">
+<li><strong>전환 측정 공백:</strong> 주요 이벤트 0건이라 웹 6,057세션이
+앱 설치·가입으로 얼마나 이어졌는지 알 수 없습니다.</li>
+<li><strong>시럽인연 랜딩 이탈:</strong> /silovematch 평균 체류 1초는
+즉시 이동이나 빈 화면 가능성이 있습니다(확인 필요).</li>
+<li><strong>페이지·표기 정리 필요:</strong> /information/과
+/information이 둘로 나뉘어 집계되고, 홈 description의 「11만 명」은 내부
+금지 표현과 충돌합니다.</li>
+</ol>
+<h3 id="키워드-기회-10개">키워드 기회 10개</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>키워드</th>
+<th>월 검색량(구글) / 경쟁</th>
+<th>메모</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>돌싱 모임</td>
+<td>100~1천 / 중간, 3개월 +900%</td>
+<td>시럽인연 연결</td>
+</tr>
+<tr class="even">
+<td>5060 모임</td>
+<td>10~100 / 낮음</td>
+<td>홈 description에 있음</td>
+</tr>
+<tr class="odd">
+<td>50대 모임</td>
+<td>10~100 / 낮음</td>
+<td>모임 페이지</td>
+</tr>
+<tr class="even">
+<td>시니어 모임</td>
+<td>10~100 / 낮음</td>
+<td>모임 페이지</td>
+</tr>
+<tr class="odd">
+<td>중년 동호회</td>
+<td>10~100 / 낮음</td>
+<td>지역 동호회</td>
+</tr>
+<tr class="even">
+<td>중년 친구 만들기</td>
+<td>10~100 / 높음</td>
+<td>경쟁 높음 → 네이버 우선</td>
+</tr>
+<tr class="odd">
+<td>50대 재혼</td>
+<td>10~100 / 중간</td>
+<td>시럽인연</td>
+</tr>
+<tr class="even">
+<td>시니어 여행</td>
+<td>10~100 / 낮음</td>
+<td>시놀트립</td>
+</tr>
+<tr class="odd">
+<td>시니어 앱</td>
+<td>10~100 / 낮음, 전년 대비 +900%</td>
+<td>/download</td>
+</tr>
+<tr class="even">
+<td>지역+모임 (예: 강원)</td>
+<td>측정 중</td>
+<td>/gangwon 조회 55</td>
+</tr>
+</tbody>
+</table></div>
+<p>구글 검색량은 작아 네이버 비중이 결정적입니다. 네이버 수치는 아래
+키워드 도구 표로 보강했습니다.</p>
+<h3 id="개선-방안">개선 방안</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>순번</th>
+<th>추천안</th>
+<th>이유</th>
+<th>위험요소</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>앱스토어·플레이 이동 클릭과 카카오 로그인 시작을 이벤트로 만들고
+주요 이벤트로 지정</td>
+<td>웹→앱 전환 측정</td>
+<td>시놀 사이트·GA4 변경은 시놀 측 승인 필요</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>/silovematch 1초 원인 점검(리디렉션·렌더)</td>
+<td>시럽인연 매출 랜딩</td>
+<td>앱 딥링크 동작일 수 있음 → 원인 확인 후 수정</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>/information 슬래시 통일 301, 홈에 h1 추가</td>
+<td>집계·검색 신호 분산 해소</td>
+<td>기존 링크 깨짐 → 301로 유지</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>홈 description 「11만 명」을 확정 기준 수치로 교체</td>
+<td>대외 수치 일관성</td>
+<td>기준 수치 확정 뒤 반영</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>시놀 측에 GSC 속성 사용자 추가 요청 (읽기 권한)</td>
+<td>검색어·색인 실측 불가</td>
+<td>시놀 담당자 결정</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽지 못한 도구: 구글 서치 콘솔(권한 없음), 네이버
+서치어드바이저·네이버 애널리틱스(미등록).</p>
+<h3 id="네이버-실측-2026-12-13-조회">네이버 실측 (2026-12-13 조회)</h3>
+<p>sinor.co.kr은 네이버 서치어드바이저와 네이버 애널리틱스 어디에도
+등록돼 있지 않습니다. 네이버가 사이트 유입의 25.3%(1,534세션)를
+차지하는데 검색어·색인·수집 오류를 볼 수 없는 상태입니다.</p>
+<h3 id="네이버-등록-실행안">네이버 등록 실행안</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>순번</th>
+<th>할 일</th>
+<th>담당</th>
+<th>완료 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>네이버 서치어드바이저에 sinor.co.kr 사이트 추가, 소유 확인용 HTML
+메타태그 발급</td>
+<td>김연재 부사장 (등록 계정 결정 포함)</td>
+<td>메타태그 값 확보</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>시놀 웹 head에 메타태그 반영·배포</td>
+<td>우종선 (서버 반영)</td>
+<td>페이지 소스에서 태그 확인</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>서치어드바이저에서 소유 확인 → sitemap.xml·RSS 제출, robots.txt 수집
+허용 확인</td>
+<td>김연재 부사장</td>
+<td>제출 상태 「정상」</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>네이버 애널리틱스 사이트 등록, 추적 스크립트 삽입</td>
+<td>김연재 부사장 발급 · 우종선 삽입</td>
+<td>실시간 방문 1건 이상 집계</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>구글 서치 콘솔도 같은 방식(메타태그)으로 시놀 계정에 권한 추가</td>
+<td>시놀 담당자 결정</td>
+<td>검색어 화면 열람</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>등록 1주 뒤 수집·색인 수와 상위 검색어 확인</td>
+<td>마케팅 담당</td>
+<td>색인 수 기록</td>
+</tr>
+</tbody>
+</table></div>
+<p>위험요소: 등록 계정을 개인 계정으로 하면 이후 시놀 직원이 볼 수
+없습니다. 시놀 공용 계정으로 등록하고 담당자 계정을 관리자로 추가하는
+쪽을 권합니다. 사이트 설정 변경은 시놀 측 승인 뒤 진행합니다.</p>
+<h3 id="네이버-키워드-도구-1213-pc모바일">네이버 키워드 도구 (12/13,
+PC+모바일)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>키워드</th>
+<th>월 검색량</th>
+<th>경쟁</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>돌싱</td>
+<td>6,350</td>
+<td>연관 키워드</td>
+</tr>
+<tr class="even">
+<td>재혼</td>
+<td>4,000</td>
+<td>연관 키워드</td>
+</tr>
+<tr class="odd">
+<td>돌싱 모임</td>
+<td>500</td>
+<td>높음</td>
+</tr>
+<tr class="even">
+<td>돌싱소개팅</td>
+<td>470</td>
+<td>연관 키워드</td>
+</tr>
+<tr class="odd">
+<td>50대 재혼</td>
+<td>90</td>
+<td>높음</td>
+</tr>
+<tr class="even">
+<td>시니어 여행</td>
+<td>90</td>
+<td>중간</td>
+</tr>
+<tr class="odd">
+<td>시니어 모임</td>
+<td>70</td>
+<td>중간</td>
+</tr>
+<tr class="even">
+<td>50대 모임</td>
+<td>50</td>
+<td>높음</td>
+</tr>
+<tr class="odd">
+<td>5060 모임</td>
+<td>40 내외</td>
+<td>중간</td>
+</tr>
+</tbody>
+</table></div>
+<p>모임 계열은 월 100회 미만이라 검색보다 앱 내 추천·지역 페이지가
+효율적이고, 검색으로 키울 축은 시럽인연과 연결되는 돌싱·재혼 계열(합 1만
+회 이상)입니다.</p>
+<h2 id="확인-필요">확인 필요</h2>
+<ul>
+<li>AI 전화 차트 55.4%(41/74)의 원본 12/1 리포트를 찾지 못했습니다. 회의
+자료에는 [확인 필요]로 둡니다.</li>
+<li>「모임 지속」 지표의 데이터가 시놀 DB에 있는지 아직 모릅니다.
+회의에서 담당을 정합니다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a
+href="https://view.asiae.co.kr/article/2026070814263934004">당근모임 MAU
+1,000만 돌파, 아시아경제 2026-07-08</a></li>
+<li><a href="https://bravo.etoday.co.kr/view/atc_view/19841" target="_blank" rel="noopener noreferrer">'동창회
+말고' 새 관계 찾는 중장년의 취향모임, 브라보 마이 라이프
+2026-08-14</a></li>
+<li><a href="https://eopla.net/magazines/44605" target="_blank" rel="noopener noreferrer">이제 은퇴가 아니라
+새로운 시작입니다, 롱라이프랩 2026-07-10</a></li>
+<li><a
+href="https://uibowl.io/name/%EC%98%A4%EC%9D%B4?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0">오이
+가입 신청 화면, uibowl</a>, <a
+href="https://uibowl.io/name/%EC%9C%84%EB%B2%84%EC%8A%A4?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0&amp;patternName=%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EA%B0%80%EC%9E%85">위버스
+커뮤니티 가입, uibowl</a>, <a
+href="https://uibowl.io/name/%EC%95%84%ED%95%98?patterns=%EC%8B%A0%EC%B2%AD%ED%95%98%EA%B8%B0&amp;patternName=%EC%8B%A0%EA%B3%A0%ED%95%98%EA%B8%B0">아하
+신고 화면, uibowl</a></li>
+<li>시놀 현재 기준 문서(2026-12-13 기준)</li>
+</ul>
+<ul>
+<li><a
+href="https://apps.apple.com/kr/app/%EC%98%A4%EC%9D%B4-%EC%B7%A8%EB%AF%B8-%EB%AA%A8%EC%9E%84-%EB%8F%99%ED%98%B8%ED%9A%8C/id6480576858">오이
+앱스토어 페이지</a>, <a
+href="https://uibowl.io/name/%EC%98%A4%EC%9D%B4">오이 MAU,
+uibowl</a></li>
+<li><a
+href="https://www.unicornfactory.co.kr/article/2024070907475444713">오뉴
+로쉬코리아 창업 기사, 유니콘팩토리 2024-07-18</a>, <a
+href="https://apps.apple.com/app/id1642447037">오뉴 앱스토어
+페이지</a></li>
+<li><a href="https://www.venturesquare.net/923649/" target="_blank" rel="noopener noreferrer">바바그라운드(노는법)
+시드 투자, 벤처스퀘어 2024-05-07</a></li>
+<li><a href="https://bravo.etoday.co.kr/view/atc_view/15381" target="_blank" rel="noopener noreferrer">중장년 취미
+플랫폼5(큐리어스·어울림), 브라보 마이 라이프 2024-05-16</a>, <a
+href="https://bravo.etoday.co.kr/view/atc_view/15805">중장년 커뮤니티
+플랫폼5, 브라보 마이 라이프 2024-10-25</a></li>
+<li><a href="https://view.asiae.co.kr/article/2023070216183295603" target="_blank" rel="noopener noreferrer">시놀
+50세 이상 전용 앱, 아시아경제 2023-07-04</a></li>
+</ul>
+</main></body></html>

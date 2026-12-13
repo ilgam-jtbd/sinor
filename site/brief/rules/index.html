@@ -1,0 +1,306 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>화면 설계 규칙 · 시놀 직원 페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#14213D;--sub:#4A5568;--line:#D9DEE7;--bg:#F5F7FA;--blue:#1F4E9C}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.01em}
+h1+p{color:var(--sub);font-size:15px;margin:0 0 24px}
+h2{font-size:22px;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 10px}
+p,li{margin:8px 0}
+a{color:var(--blue)}
+.tw{overflow-x:auto;margin:12px 0 18px;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#EEF1F6;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{font-size:14px;background:#EEF1F6;padding:1px 5px;border-radius:4px}
+blockquote{margin:12px 0;padding:12px 16px;background:#fff;border-left:4px solid var(--ink);border-radius:6px}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--sub)}
+</style></head><body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i on" href="/brief/" aria-current=page>제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav><main><h1 id="화면-설계-규칙-이전-목업-통합">화면 설계 규칙 (이전 목업
+통합)</h1>
+<p>2026-12-13 정리 · 2026-08 앱·웹 화면 목업 v2.0·v3.0에서 지금도 유효한
+규칙만 제품 브리프로 옮겼습니다. 메뉴 구조는 제품 브리프의 4대
+메뉴(홈·모임·여가·만남)가 기준이고, 옛 목업은 메뉴에서 뺐습니다.</p>
+<h2 id="수익-카드-3종">수익 카드 3종</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>카드</th>
+<th>표시 정보</th>
+<th>액션</th>
+<th>규칙</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>단체미팅</td>
+<td>가장 가까운 일정 1건 · 날짜 · 지역 · 잔여석</td>
+<td>신청하기</td>
+<td>잔여 3석 이하일 때만 강조</td>
+</tr>
+<tr class="even">
+<td>인연 진단</td>
+<td>3~5문항 간단 진단</td>
+<td>내 유형 보기</td>
+<td>결과 화면 버튼은 전화 상담 우선</td>
+</tr>
+<tr class="odd">
+<td>이번 주 여행</td>
+<td>시놀트립 대표 상품 1건 · 정가와 멤버십가 병기</td>
+<td>멤버십가로 보기</td>
+<td>가격은 실제 상품과 연동, 하드코딩 금지</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>수익 카드는 콘텐츠 카드와 같은 컴포넌트를 씁니다. 별도
+테두리색·배경색·「광고」 표기를 넣지 않습니다.</li>
+<li>세 카드를 연속으로 놓지 않습니다. 연속 배치는 광고 구간으로 읽혀
+스크롤 이탈을 만듭니다.</li>
+<li>광고 슬롯은 자리만 두고 개편 안정화 4주 뒤 시작합니다. 개편 효과와
+광고 영향이 섞이면 지표를 해석할 수 없습니다.</li>
+<li>섹션별 이벤트를 분리 수집하고, 배포 4주 뒤 기여도 하위 2개 섹션은
+접습니다.</li>
+</ul>
+<h2 id="홈목록-화면">홈·목록 화면</h2>
+<ul>
+<li>검색바는 최상단 고정(sticky). 탭하면 최근 검색어 5건과 인기 검색어
+8건.</li>
+<li>기획전 배너는 모서리 16px, 자동 롤링 5초 이상, 터치하면 정지.</li>
+<li>카테고리는 아이콘과 한글 라벨을 함께 씁니다. 글자 최소 17px, 터치
+영역 48px 이상, 아이콘 단독 금지.</li>
+<li>가로 스크롤 목록은 다음 카드를 20% 보여 주고, 모임 카드에는 정원
+대비 현재 인원을 반드시 표시합니다.</li>
+<li>지역 정보가 없으면 빈 섹션 대신 「내 지역 설정하기」 카드를 보여
+줍니다.</li>
+<li>개인 설정은 우측 상단 「마이페이지」(텍스트 + 사람 아이콘)로
+분리합니다. 결제·구독·포인트는 마이페이지 한곳에서 관리합니다.</li>
+</ul>
+<h2 id="채팅">채팅</h2>
+<ul>
+<li>탭 이름은 「모임」과 「1:1 대화」. 기본 선택은 모임 탭.</li>
+<li>탭 라벨에는 점(dot), 대화방 목록에만 숫자. 점은 대화방을 실제로
+열었을 때 해제합니다.</li>
+<li>탭 전환 시 각 탭의 스크롤 위치를 따로 기억하고, 선택·미선택 라벨
+크기는 같게 둡니다.</li>
+<li>채팅 진입은 맥락형(모임 상세 → 모임 대화, 상대 프로필 → 1:1 대화)과
+헤더 메시지 아이콘으로 합니다.</li>
+<li>개발 확인 필요: 안 읽음 수를 서버가 주는지, 1:1 대화를 시럽·시럽인연
+대화와 합치는지.</li>
+</ul>
+<h2 id="빈-화면">빈 화면</h2>
+<ul>
+<li>"채팅 내역이 없어요"로 끝내지 않고 다음 행동(모임 둘러보기, 내 지역
+모임 3개)을 보여 줍니다.</li>
+<li>모임 목록·검색 결과 0건·알림 없음 화면에도 같은 패턴을 쓰고, 문구와
+버튼 목적지는 어드민에서 바꿀 수 있게 합니다.</li>
+</ul>
+<h2 id="웹-동선">웹 동선</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>페이지</th>
+<th>단일 목표</th>
+<th>핵심 규칙</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>칼럼 /information</td>
+<td>앱 설치</td>
+<td>글 주제별 하단 카드 6종(건강·운동 → 취미 모임, 재혼 → 시럽인연 상담,
+여행 → 시놀트립, 자녀 → 부모님께 보내기 등). 매핑은 어드민에서 변경</td>
+</tr>
+<tr class="even">
+<td>단체미팅 /meeting</td>
+<td>웹 신청</td>
+<td>제목에 검색어, 신뢰 블록(성혼비 없음·상담 무료·본인인증)을 상단에,
+후기·사진 필수, FAQ 구조화 데이터</td>
+</tr>
+<tr class="odd">
+<td>시럽인연 상담</td>
+<td>전화 상담</td>
+<td>광고에서 상담 폼으로 바로 보내지 않고 소개·신뢰 블록을 거쳐 상담으로
+유도</td>
+</tr>
+<tr class="even">
+<td>시놀트립</td>
+<td>멤버십 결제</td>
+<td>정가와 멤버십가를 나란히, 자사 도메인에서 결제 완결</td>
+</tr>
+<tr class="odd">
+<td>자녀 타깃 /family (신설 제안)</td>
+<td>공유</td>
+<td>앱 설치 버튼 대신 카카오·문자로 부모님께 보내기, 「부모님 정보로
+신청」 항목, 관련 글 최소 4편</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>스마트 앱 배너(iOS meta 태그·Android 배너)와 하단 고정 설치 바는
+동시에 띄우지 않습니다. 4주씩 번갈아 운영해 비교하고, 닫기 기록은 기기
+단위 7일 저장합니다.</li>
+</ul>
+<h2 id="운영자가-배포-없이-바꿀-수-있어야-하는-것-8종">운영자가 배포
+없이 바꿀 수 있어야 하는 것 (8종)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>컴포넌트</th>
+<th>적용 화면</th>
+<th>운영자 조작</th>
+<th>측정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>기획전 배너</td>
+<td>앱 홈 · 웹 홈</td>
+<td>이미지 · 링크 · 노출 기간 · 순서</td>
+<td>노출 · 탭 (세션당 첫 노출만)</td>
+</tr>
+<tr class="even">
+<td>홈 섹션 순서</td>
+<td>앱 홈</td>
+<td>순서 변경 · 켜기/끄기</td>
+<td>섹션별 기여도</td>
+</tr>
+<tr class="odd">
+<td>수익 카드 3종</td>
+<td>앱 홈</td>
+<td>문구 · 목적지 · 노출 여부</td>
+<td>노출 · 탭 · 전환</td>
+</tr>
+<tr class="even">
+<td>카테고리 아이콘</td>
+<td>앱 홈</td>
+<td>라벨 · 순서 · 노출 여부</td>
+<td>탭</td>
+</tr>
+<tr class="odd">
+<td>칼럼 하단 카드</td>
+<td>웹 칼럼</td>
+<td>주제별 매핑 6종</td>
+<td>노출 · 설치 전환</td>
+</tr>
+<tr class="even">
+<td>단체미팅 일정</td>
+<td>웹 /meeting · 앱</td>
+<td>일정 · 지역 · 정원 · 잔여석 · 가격 등급</td>
+<td>조회 · 신청</td>
+</tr>
+<tr class="odd">
+<td>앱 설치 바</td>
+<td>웹 전 페이지</td>
+<td>문구 · 노출 페이지 · 닫기 주기</td>
+<td>노출 · 설치</td>
+</tr>
+<tr class="even">
+<td>빈 상태 문구</td>
+<td>앱 채팅 · 목록 · 검색 0건</td>
+<td>문구 · 버튼 목적지</td>
+<td>노출 · 탭</td>
+</tr>
+</tbody>
+</table></div>
+<p>이미지는 어드민에서 직접 올리고, 권장 해상도와 용량 상한을 업로드
+화면에 적습니다. 이미지가 없으면 카테고리 기본 이미지를 자동으로 씁니다.
+문구 길이 초과는 입력 단계에서 경고하고, 저장 전 실제 화면과 같은
+미리보기를 줍니다.</p>
+<h2 id="이벤트-명세-화면과-같은-릴리스에-부착">이벤트 명세 (화면과 같은
+릴리스에 부착)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>이벤트</th>
+<th>파라미터</th>
+<th>발생 지점</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>primary_nav_tap</td>
+<td>menu</td>
+<td>4대 메뉴 탭</td>
+</tr>
+<tr class="even">
+<td>mypage_open</td>
+<td>entry_point</td>
+<td>마이페이지 열기</td>
+</tr>
+<tr class="odd">
+<td>chat_entry</td>
+<td>source, room_type</td>
+<td>맥락형 채팅 진입</td>
+</tr>
+<tr class="even">
+<td>home_section_impression / tap</td>
+<td>section_id, item_id, position</td>
+<td>홈 섹션 50% 이상 노출(세션당 1회) · 탭</td>
+</tr>
+<tr class="odd">
+<td>view_search_results / search_no_result</td>
+<td>search_term, result_count</td>
+<td>검색 실행 · 결과 0건</td>
+</tr>
+<tr class="even">
+<td>revenue_card_impression / tap</td>
+<td>card_type, position, cta_label</td>
+<td>수익 카드 노출 · 버튼</td>
+</tr>
+<tr class="odd">
+<td>meeting_apply_start / complete</td>
+<td>meeting_id, price, seats_left</td>
+<td>단체미팅 신청</td>
+</tr>
+<tr class="even">
+<td>diagnosis_start / complete</td>
+<td>result_type</td>
+<td>인연 진단</td>
+</tr>
+<tr class="odd">
+<td>consult_call_tap</td>
+<td>entry_point</td>
+<td>전화 상담</td>
+</tr>
+<tr class="even">
+<td>trip_membership_view / purchase</td>
+<td>product_id, list_price, member_price</td>
+<td>멤버십가 노출 · 결제</td>
+</tr>
+<tr class="odd">
+<td>chat_tab_switch · chat_room_open</td>
+<td>tab · room_type, unread_count</td>
+<td>채팅 탭 전환 · 대화방 열람</td>
+</tr>
+<tr class="even">
+<td>empty_state_impression / cta_tap</td>
+<td>screen, cta_target</td>
+<td>빈 상태</td>
+</tr>
+<tr class="odd">
+<td>app_install_banner_impression / tap</td>
+<td>page_group, banner_type</td>
+<td>웹 설치 유도</td>
+</tr>
+<tr class="even">
+<td>purchase</td>
+<td>value, payment_method, product_id</td>
+<td>결제(카드·무통장 모두)</td>
+</tr>
+<tr class="odd">
+<td>first_action_latency</td>
+<td>ms, action</td>
+<td>앱 실행 → 첫 행동</td>
+</tr>
+</tbody>
+</table></div>
+<p>가드레일: 아래가 나빠지면 성공 지표가 좋아져도 실패로 판정합니다.
+시럽인연 상담 신청 수 감소 · 단체미팅 신청 완료율 감소 · 모임 참여 후
+이탈률 악화 · 앱 실행 후 첫 행동까지 시간 증가 · 페이지 로딩 시간 증가 ·
+"화면이 바뀌어 못 찾겠다" 문의 증가. 측정 설정이 배포보다
+먼저입니다.</p>
+</main></body></html>
