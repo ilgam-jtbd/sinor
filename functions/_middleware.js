@@ -1,15 +1,25 @@
 // 시놀 직원용 사이트 로그인. 주소 하나에서 두 가지 로그인을 고릅니다.
 //   ① Google 로그인 (회사 도메인 계정 · 따로 허용한 주소)
 //   ② 공용 아이디·비밀번호 (같은 화면의 입력 폼)
-// 로그인하면 12시간 유지되는 서명 쿠키를 발급합니다. 로그인 전에는 어떤 본문도 내보내지 않습니다.
+// 로그인하면 30일 유지되는 서명 쿠키를 발급하고, 접속할 때마다 30일로 다시 연장합니다(하루 한 번).
+// 서명 키에 공용 비밀번호 해시를 섞으므로 공용 비밀번호를 바꾸면 기존 세션이 모두 끊깁니다(퇴사자 대응).
+// 로그인 전에는 어떤 본문도 내보내지 않습니다.
 // 값은 Cloudflare Pages 프로젝트의 암호화된 환경 변수에만 둡니다(코드·저장소에는 쓰지 않음).
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ALLOWED_DOMAIN, ALLOWED_EMAILS(쉼표 구분, 선택),
 //   SESSION_SECRET(32자 이상), DASHBOARD_USER, DASHBOARD_PASSWORD
 // 필수 값이 비어 있으면 아무도 들어오지 못합니다(503).
 const enc = new TextEncoder();
-const SESSION_HOURS = 12;
+const SESSION_DAYS = 30;
+const SESSION_SECS = SESSION_DAYS * 86400;
+const REFRESH_AFTER = 86400; // 하루 지나면 만료를 다시 30일로
+const HINT = '__Host-sk_hint'; // 다음 Google 로그인 때 계정 선택을 건너뛰기 위한 이메일(로그인 정보 아님)
 const COOKIE = '__Host-sk_session';
 const STATE = '__Host-sk_state';
+async function signKey(env) {
+  const pw = env.DASHBOARD_USER && env.DASHBOARD_PASSWORD ? `${env.DASHBOARD_USER}:${env.DASHBOARD_PASSWORD}` : '';
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(pw)));
+  return `${env.SESSION_SECRET}:${b64url(d).slice(0, 22)}`;
+}
 
 function b64url(bytes) {
   let s = '';
@@ -84,7 +94,7 @@ ${msg ? `<div class="msg" role="alert">${esc(msg)}</div>` : ''}
 <label for="pw">공용 비밀번호</label><input id="pw" name="password" type="password" autocomplete="current-password" required>
 <button class="btn p" type="submit">아이디·비밀번호로 로그인</button>
 </form>
-<p class="foot">로그인은 12시간 유지됩니다. 공용 아이디·비밀번호는 공지로 받은 값을 쓰세요.</p>`, extra);
+<p class="foot">한 번 로그인하면 이 기기에서는 30일 동안 다시 로그인하지 않아도 되고, 접속할 때마다 30일로 연장됩니다. 공용 기기에서는 다 본 뒤 메뉴의 로그아웃을 눌러 주세요.</p>`, extra);
 }
 function allowed(env, claims) {
   const email = String(claims.email || '').toLowerCase();
@@ -94,11 +104,14 @@ function allowed(env, claims) {
   const domain = String(env.ALLOWED_DOMAIN || '').trim().toLowerCase();
   return !!domain && email.endsWith('@' + domain) && String(claims.hd || '').toLowerCase() === domain;
 }
-async function issueSession(env, next, extraCookies = []) {
+async function sessionCookie(env) {
   const now = Math.floor(Date.now() / 1000);
-  const data = b64url(enc.encode(JSON.stringify({ exp: now + SESSION_HOURS * 3600 })));
+  const data = b64url(enc.encode(JSON.stringify({ iat: now, exp: now + SESSION_SECS })));
+  return setCookie(COOKIE, `${data}.${await hmac(await signKey(env), data)}`, SESSION_SECS);
+}
+async function issueSession(env, next, extraCookies = []) {
   const h = new Headers({ Location: safeNext(next), 'Cache-Control': 'no-store' });
-  h.append('Set-Cookie', setCookie(COOKIE, `${data}.${await hmac(env.SESSION_SECRET, data)}`, SESSION_HOURS * 3600));
+  h.append('Set-Cookie', await sessionCookie(env));
   for (const c of extraCookies) h.append('Set-Cookie', c);
   return new Response(null, { status: 303, headers: h });
 }
@@ -108,7 +121,7 @@ async function readSession(env, request) {
   const i = v.lastIndexOf('.');
   if (i < 0) return null;
   const data = v.slice(0, i), sig = v.slice(i + 1);
-  if (!sameStr(sig, await hmac(env.SESSION_SECRET, data))) return null;
+  if (!sameStr(sig, await hmac(await signKey(env), data))) return null;
   try {
     const s = JSON.parse(new TextDecoder().decode(b64urlDecode(data)));
     if (typeof s.exp !== 'number' || s.exp < Date.now() / 1000) return null;
@@ -132,7 +145,10 @@ export async function onRequest(context) {
     return shell(200, '<h1>로그아웃했습니다</h1><p class="sub">다시 보려면 로그인하세요.</p><a class="btn g" href="/auth/login">로그인 화면으로</a>', { 'Set-Cookie': setCookie(COOKIE, '', 0) });
   }
   if (path === '/auth/login') {
-    return loginPage(200, safeNext(url.searchParams.get('next')), '');
+    const nxt = safeNext(url.searchParams.get('next'));
+    // 이미 로그인한 기기는 로그인 화면을 건너뛰고 원래 페이지로 보냅니다.
+    if (await readSession(env, request)) return new Response(null, { status: 302, headers: { Location: nxt, 'Cache-Control': 'no-store' } });
+    return loginPage(200, nxt, '');
   }
   if (path === '/auth/password') {
     if (request.method !== 'POST') return Response.redirect(`${url.origin}/auth/login`, 303);
@@ -151,8 +167,11 @@ export async function onRequest(context) {
     if (!googleOn) return loginPage(503, '/', 'Google 로그인이 아직 설정되지 않았습니다.');
     const nxt = safeNext(url.searchParams.get('next'));
     const state = b64url(crypto.getRandomValues(new Uint8Array(24)));
-    const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/auth/callback`, response_type: 'code', scope: 'openid email', state, prompt: 'select_account' });
+    const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: `${url.origin}/auth/callback`, response_type: 'code', scope: 'openid email', state });
     if (env.ALLOWED_DOMAIN) q.set('hd', String(env.ALLOWED_DOMAIN).trim());
+    // 지난번에 쓴 계정이 있으면 계정 선택 화면 없이 그 계정으로 바로 진행합니다.
+    const hint = cookies(request)[HINT];
+    if (hint) { try { const e = new TextDecoder().decode(b64urlDecode(hint)); if (/^[^@\s]+@[^@\s]+$/.test(e)) q.set('login_hint', e); } catch (e) {} }
     return new Response(null, { status: 302, headers: { Location: 'https://accounts.google.com/o/oauth2/v2/auth?' + q.toString(), 'Set-Cookie': setCookie(STATE, `${state}.${b64url(enc.encode(nxt))}`, 600), 'Cache-Control': 'no-store' } });
   }
   if (path === '/auth/callback') {
@@ -181,17 +200,21 @@ export async function onRequest(context) {
     const issOk = claims.iss === 'https://accounts.google.com' || claims.iss === 'accounts.google.com';
     if (!issOk || claims.aud !== env.GOOGLE_CLIENT_ID || !(claims.exp > now)) return loginPage(401, nxt, 'Google 로그인을 마치지 못했습니다. 다시 시도해 주세요.', { 'Set-Cookie': clearState });
     if (!allowed(env, claims)) return loginPage(403, nxt, '이 Google 계정은 볼 수 없습니다. 회사 계정이나 공용 아이디로 로그인해 주세요.', { 'Set-Cookie': clearState });
-    return issueSession(env, nxt, [clearState]);
+    return issueSession(env, nxt, [clearState, setCookie(HINT, b64url(enc.encode(String(claims.email).toLowerCase())), 400 * 86400)]);
   }
   if (path === '/pw' || path.startsWith('/pw/')) {
     return new Response(null, { status: 302, headers: { Location: '/', 'Cache-Control': 'no-store' } });
   }
-  if (!(await readSession(env, request))) {
+  const sess = await readSession(env, request);
+  if (!sess) {
     const target = path + (url.search || '');
     return new Response(null, { status: 302, headers: { Location: '/auth/login?next=' + encodeURIComponent(target), 'Cache-Control': 'no-store' } });
   }
   const res = await next();
   const out = new Response(res.body, res);
   out.headers.set('Cache-Control', 'no-store');
+  // 슬라이딩 연장: 마지막 발급 뒤 하루가 지났으면 만료를 다시 30일로 늘립니다.
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof sess.iat !== 'number' || now - sess.iat > REFRESH_AFTER) out.headers.append('Set-Cookie', await sessionCookie(env));
   return out;
 }
