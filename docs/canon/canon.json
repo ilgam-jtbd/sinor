@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "name": "시놀 정본 수치 기계 판독본 (canon.json)",
+    "issue": "ILGAM-345 1번",
+    "created": "2026-12-13",
+    "source": "SINOR_CURRENT §2·§3 — 「이전판 #97」(원장 #95까지 반영) 본문 대조. 고정명 최신 파일은 검색 결과에 나오지 않아 직접 대조 못 함",
+    "confidence": "유력",
+    "note": "금지 표기 목록이라 금지어가 이 파일에 들어 있음. 화면·외부 자료에 옮기지 않음. 투자사 이름은 원장 #90 규칙에 따라 여기에 적지 않음(스캔 시 원장 #75·#76·#82의 이름 목록을 별도 입력으로 받는다)."
+  },
+  "values": [
+    {"id": "revenue_2027", "label": "2027 연 매출 목표", "value": 10.60, "unit": "억 원", "must_match": ["10.60억"], "source": "CURRENT §2"},
+    {"id": "lever_syrup_yeonin", "label": "시럽인연", "value": 5.00, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_group_meeting", "label": "단체미팅", "value": 1.50, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_affiliate_cps_cpa", "label": "제휴 CPS/CPA", "value": 1.20, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_syrup_subscription", "label": "시럽 구독", "value": 1.00, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_trip_membership", "label": "시놀트립 멤버십", "value": 0.75, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_banner_ads", "label": "배너 광고", "value": 0.60, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_matchmaker_saas", "label": "결정사 SaaS", "value": 0.40, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "lever_meeting_fee", "label": "모임 수수료", "value": 0.15, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "recurring_revenue", "label": "반복매출", "value": 2.15, "unit": "억 원", "extra": "20.3%, 도전 22.0%", "source": "CURRENT §2"},
+    {"id": "cost_annual", "label": "연 비용", "value": 9.64, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "surplus_planned", "label": "계획상 잔여", "value": 0.96, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "funding_base", "label": "조달 합계 기본안", "value": 11, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "funding_upper", "label": "조달 합계 상단", "value": 13, "unit": "억 원", "source": "CURRENT §2"},
+    {"id": "member_target_2027", "label": "2027 기말 회원 목표", "value": 200000, "unit": "명", "source": "CURRENT §2 회원·CAC 계획값"},
+    {"id": "signup_cac", "label": "가입 CAC", "value": 2836, "unit": "원", "source": "CURRENT §2"},
+    {"id": "arppu_monthly", "label": "월 ARPPU", "value": 9.2, "unit": "만 원", "source": "CURRENT §2"},
+    {"id": "paid_cac", "label": "유료 CAC", "value": 1.67, "unit": "만 원", "source": "CURRENT §2 (가입 CAC와 구분)"},
+    {"id": "repay_rate", "label": "재결제율", "value": 47.0, "unit": "%", "source": "CURRENT §2"},
+    {"id": "meetings_count", "label": "모임 수", "value": 1750, "unit": "개+", "source": "CURRENT §2"},
+    {"id": "members_people_basis", "label": "사람 기준 회원", "value": 71083, "unit": "명", "extra": "2026.08", "source": "CURRENT §2"},
+    {"id": "verified_members", "label": "본인인증", "value": 12567, "unit": "명", "extra": "22.0%", "source": "CURRENT §2"},
+    {"id": "ltv_cac", "label": "ARPPU/CAC", "value": 5.5, "unit": "배", "source": "CURRENT §2"},
+    {"id": "ad_budget_monthly", "label": "월 광고", "value": 505, "unit": "만 원", "source": "CURRENT §2"},
+    {"id": "signup_cpa_avg", "label": "평균 가입 CPA", "value": 693, "unit": "원", "source": "CURRENT §2"}
+  ],
+  "unconfirmed": [
+    {"id": "ai_call_41_74", "label": "AI 전화 41/74 55.4%", "status": "미확인", "how": "ILGAM-345 본문에만 있고 CURRENT §2 이전판 #97에서 찾지 못함. 고정명 최신 CURRENT 또는 원장에서 근거 확인 후 values로 승격"}
+  ],
+  "forbidden": [
+    {"pattern": "SKT", "reason": "전 문서 제외(원장 #2)", "allow_context": ["SKT 에이닷 연계 항목 제외"]},
+    {"pattern": "에이닷", "reason": "전 문서 제외(원장 #2)", "allow_context": ["SKT 에이닷 연계 항목 제외"]},
+    {"pattern": "에이닷올", "reason": "전 문서 제외(원장 #2)"},
+    {"pattern": "4.98억", "reason": "CURRENT §3"},
+    {"pattern": "0.17억", "reason": "CURRENT §3"},
+    {"pattern": "10.605억", "reason": "CURRENT §3"},
+    {"pattern": "기타 매출", "reason": "묶음 레버 표기 금지(CURRENT §3)"},
+    {"pattern": "10.5억", "context": "조달 합계", "reason": "조달 합계 구값(CURRENT §3). 같은 숫자가 다른 항목에 쓰일 수 있어 조달 문맥에서만 위반"},
+    {"pattern": "8.5억", "context": "조달 합계", "reason": "조달 합계 구값(CURRENT §3)"},
+    {"pattern": "11만 인증회원", "reason": "CURRENT §3"},
+    {"pattern": "2만 커플", "reason": "누적 매칭 2만 커플 금지(CURRENT §3)"},
+    {"pattern": "1522", "reason": "대표번호 표기 삭제(CURRENT §2·§3)"},
+    {"pattern": "서울창업허브", "reason": "입주 내용 삭제(원장 #3)"},
+    {"pattern": "n8n", "reason": "도구 선택 원칙: 사용 안 함(원장 #17)"},
+    {"pattern": "큐네스트", "reason": "오표기(원장 #82)"},
+    {"pattern": "MAU 36,485", "reason": "내부 기록 전용, 화면·외부 자료 금지(원장 #94)"},
+    {"pattern": "DAU/MAU 5.8", "reason": "내부 기록 전용, 화면·외부 자료 금지(원장 #94)"},
+    {"pattern": "MAU 4만", "reason": "근거 없음(원장 #81)"},
+    {"pattern": "재방문율 52", "reason": "근거 없음(원장 #81). 재결제율 연말 52% 도전과는 별개"},
+    {"pattern": "TIPS 6억", "reason": "구값(CURRENT §3)"},
+    {"pattern": "2027 귀속 3억", "reason": "구값(CURRENT §3)"},
+    {"pattern": "재원과 시점 미정", "reason": "Q1 충당 구문구(CURRENT §3)"}
+  ],
+  "forbidden_categories": [
+    {"id": "investor_names", "reason": "투자사 이름·기업가치·투자 조건 금지(CURRENT §3, 원장 #90). 이름 목록은 저장소에 두지 않음"}
+  ]
+}
