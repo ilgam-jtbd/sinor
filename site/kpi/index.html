@@ -6,57 +6,75 @@
 <meta name="robots" content="noindex, nofollow">
 <title>시놀 KPI 대시보드 2027 주간회의</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-body{margin:0;background:#EEF0F4}
-a{color:#1F2A44}a:hover{color:#3B4A6B}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
-.t th{background:#F3F4F7;color:#4A5366;font-weight:700;font-size:12px;text-align:left;padding:9px 10px;border-bottom:1px solid #D9DCE3}
-.t td{padding:9px 10px;border-bottom:1px solid #E6E8ED;color:#1C2230;vertical-align:top;line-height:1.5}
+:root{
+  --navy:#0d1b2a;--navy-mid:#1a2f45;--navy-lt:#243b55;
+  --gold:#c9a84c;--teal:#2dd4bf;--green:#4ade80;--rose:#f87171;
+  --gray-dk:#4a5568;--gray-md:#718096;--gray-lt:#e2e8f0;
+  --cream:#f7f5f0;--white:var(--white)fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--gray-dk);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+a{color:var(--navy);text-decoration-color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--navy-lt)}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;letter-spacing:-.01em}
+#dc-root{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+#dc-root h1,#dc-root h2,#dc-root h3{font-family:'DM Serif Display',serif;font-weight:400}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.t th{background:transparent;color:var(--navy);font-weight:700;font-size:12.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--gray-lt)}
+.t thead th{background:var(--navy);color:var(--white);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--navy)}
+.t td{padding:9px 10px;border-bottom:1px solid var(--gray-lt);color:var(--gray-dk);vertical-align:top;line-height:1.55}
+.t tbody tr:nth-child(even) td{background:rgba(13,27,42,.03)}
 .t tbody tr:last-child td{border-bottom:none}
-.t tfoot td{border-top:1px solid #C9CDD6;font-weight:700;background:#F7F8FA}
-input,select,button,textarea{font-family:inherit}
-input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #1F2A44;outline-offset:1px}
+.t tfoot td{border-top:1px solid var(--gray-lt);font-weight:700;background:rgba(13,27,42,.05)}
+input,select,button,textarea{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media print{#snav{display:none}}
 </style>
 </head>
-<body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i on" href="/kpi/" aria-current=page>KPI 대시보드</a><a class="i" href="/marketing/">통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
+<body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:var(--navy);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:var(--white);font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#c6d2e2;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:var(--navy-lt);color:var(--white)}#snav a.i.on{background:var(--white);color:var(--navy);font-weight:700}#snav a.o{margin-left:auto;color:#c6d2e2;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i on" href="/kpi/" aria-current=page>KPI 대시보드</a><a class="i" href="/marketing/">통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
 <div id="dc-root"></div>
 <template id="dc-template">
-<div style="min-height: 100vh; box-sizing: border-box; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1C2230; background: #EEF0F4; font-variant-numeric: tabular-nums">
+<div style="min-height: 100vh; box-sizing: border-box; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--navy); background: var(--cream); font-variant-numeric: tabular-nums">
 <main style="max-width: 1160px; margin: 0 auto; padding: 20px 16px 56px; display: flex; flex-direction: column; gap: 14px">
 
-<header style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #1F2A44">시놀 KPI 대시보드 2027</h1>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">매주 화요일 13:30 주간회의용 · 집계 구간은 전주 월요일 00:00 ~ 일요일 23:59 (KST). 목표·기준선은 사업계획서 v10·마케팅 계획 v10 (20261212) 기준이고, 실적 칸은 확정 전까지 비워 둡니다.</p>
+<header style="background: var(--navy); color: var(--white); border-bottom: 3px solid var(--gold); border-radius: 10px; padding: 24px 26px 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal)">SINOR · 2027 KPI DASHBOARD · WEEKLY MEETING</span>
+<h1 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 2.25rem; line-height: 1.18; color: var(--white)">시놀 KPI 대시보드 2027</h1>
+<p style="margin: 0; max-width: 920px; font-size: 14.5px; line-height: 1.65; color: #c6d2e2">매주 화요일 13:30 주간회의용 · 집계 구간은 전주 월요일 00:00 ~ 일요일 23:59 (KST). 목표·기준선은 사업계획서 v10·마케팅 계획 v10 (20261212) 기준이고, 실적 칸은 확정 전까지 비워 둡니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--navy-lt); border: 1px solid var(--navy-lt); border-radius: 8px; overflow: hidden">
+<div style="background: var(--navy-mid); padding: 10px 13px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #9fb0c6; margin-bottom: 3px">기준일</span><b style="font-family: 'DM Mono', monospace; font-size: .95rem; font-weight: 500; color: var(--white)">2026-12-15 00:10 KST</b></div>
+<div style="background: var(--navy-mid); padding: 10px 13px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #9fb0c6; margin-bottom: 3px">작성</span><b style="font-family: 'Pretendard', sans-serif; font-size: .95rem; font-weight: 600; color: var(--white)">김연재 부사장</b></div>
+<div style="background: var(--navy-mid); padding: 10px 13px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #9fb0c6; margin-bottom: 3px">개발 연계</span><b style="font-family: 'Pretendard', sans-serif; font-size: .95rem; font-weight: 600; color: var(--white)">우종선</b></div>
+<div style="background: var(--navy-mid); padding: 10px 13px"><span style="display: block; font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: #9fb0c6; margin-bottom: 3px">데이터 기준</span><b style="font-family: 'DM Mono', monospace; font-size: .95rem; font-weight: 500; color: var(--gold)">{{ dataAsOf }}</b></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<span style="font-size: 12px; padding: 6px 10px; border: 1px solid #D9DCE3; border-radius: 999px; background: #FFFFFF; color: #4A5366">기준일 <b style="color: #1C2230">2026-12-15 00:10 KST</b></span>
-<span style="font-size: 12px; padding: 6px 10px; border: 1px solid #D9DCE3; border-radius: 999px; background: #FFFFFF; color: #4A5366">작성 <b style="color: #1C2230">김연재 부사장</b></span>
-<span style="font-size: 12px; padding: 6px 10px; border: 1px solid #D9DCE3; border-radius: 999px; background: #FFFFFF; color: #4A5366">개발 연계 <b style="color: #1C2230">우종선</b></span>
-<span style="font-size: 12px; padding: 6px 10px; border: 1px solid #1F2A44; border-radius: 999px; background: #FFFFFF; color: #4A5366">데이터 기준 <b style="color: #1C2230">{{ dataAsOf }}</b></span>
-</div>
-</header><section aria-label="최신 기준" style="margin:16px auto;max-width:1440px;padding:16px 20px;background:#fff;border:1px solid #D9DCE3;border-left:6px solid #14213D;border-radius:12px;color:#1C2230;font-family:inherit"><h2 style="margin:0 0 8px;font-size:18px">최신 기준 · 2026-12-15 00:10 KST</h2><p style="margin:4px 0">2027 매출 10.60억 원 · 비용 9.64억 원 · 계획상 잔여 +0.96억 원 · 월 가입 1만 명 · 진성 회원 6,000명 [정의 확인 필요]</p><p style="margin:4px 0">마케팅 월 <b>500만 원(확정)</b> — 퍼포먼스 274.5만 원 + 오프라인 225.5만 원, 시럽인연은 퍼포먼스의 50% 약 137만 원. 시트 배분 합계 505만 원과 −5만 원 차이가 있으며 조정처는 [확인 필요]</p><p style="margin:4px 0">TIPS — <b>김민지 대표(총괄 오너 · 최종 작업·승인)</b> · <b>김연재 부사장(서포트)</b> · 2026-12-14 22:02 Slack 확정(원장 #158)</p><p style="margin:4px 0">3강 정본 <b>22장</b> · 강의 총 <b>45장</b>(1강 12 + 2강 11 + 3강 22) · 12/14 17:00 대표 PDF 발송 기록 0건 [확인 필요]</p><p style="margin:4px 0">실측(2026-12-14): GA4 세션 6,206 · 참여세션 3,029(48.81%) · 주요 이벤트 0 · 유튜브 구독 38명 · 카카오 친구 5,879명 · 블로그 이웃 347명</p><p style="margin:4px 0">오늘(12/15): 09:00 여의도 로비(최유리 매니저 010-7117-5764) · 10:00 KBS1 · 13:30 주간회의(여의도 20B) · 개인 노트북 지참</p><p style="margin:4px 0">마감: LED 최종 확정 12/15 · 다같이낭독 소재 12/17 · 디딤돌 연차보고서 12/21 · 070 구독 결정 12/23 · 삼삼엠투 결과보고서 12/23 · 정동극장 게첨보고서 12/25</p><p style="margin:4px 0">주간 업무(노션 「주간 업무(기획/진행)」): 12월 3주차 신규 계획 <b>0건</b> · 박희수 이월 2건 · 최지영 보관 1건 · 에러티켓 자동 주 8~12건 — 상태 21→6종 · 주차 고정 표기 정리안을 「주간회의」 탭에 넣었습니다</p><p style="margin:8px 0 0"><a href="/marketing/" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;background:#14213D;color:#fff;font-weight:700;font-size:14px;text-decoration:none">통합 마케팅 대시보드 열기 →</a><span style="margin-left:10px;font-size:13px;color:#4A5366">월 마케팅 믹스(500만/505만)·GA4 실측·SEO/ASO 진단·개발·기획 요청 22건</span></p></section>
+</header><section aria-label="최신 기준" style="margin:16px auto;max-width:1440px;padding:16px 20px;background:var(--white);border:1px solid var(--gray-lt);border-left:3px solid var(--gold);border-radius:10px;color:var(--navy);font-family:inherit"><h2 style="margin:0 0 8px;font-size:18px">최신 기준 · 2026-12-15 00:10 KST</h2><p style="margin:4px 0">2027 매출 10.60억 원 · 비용 9.64억 원 · 계획상 잔여 +0.96억 원 · 월 가입 1만 명 · 진성 회원 6,000명 [정의 확인 필요]</p><p style="margin:4px 0">마케팅 월 <b>5,050,000원(505만 원 확정)</b> — 퍼포먼스 2,795,000원 + 오프라인 2,255,000원(제휴 235,000원 포함), 시럽인연은 퍼포먼스의 50% 약 137만 원</p><p style="margin:4px 0">TIPS — <b>김민지 대표(총괄 오너 · 최종 작업·승인)</b> · <b>김연재 부사장(서포트)</b> · 2026-12-14 22:02 Slack 확정(원장 #158)</p><p style="margin:4px 0">3강 정본 <b>22장</b> · 강의 총 <b>45장</b>(1강 12 + 2강 11 + 3강 22) · 12/14 17:00 대표 PDF 발송 기록 0건 [확인 필요]</p><p style="margin:4px 0">실측(2026-12-14): GA4 세션 6,206 · 참여세션 3,029(48.81%) · 주요 이벤트 0 · 유튜브 구독 38명 · 카카오 친구 5,879명 · 블로그 이웃 347명</p><p style="margin:4px 0">오늘(12/15): 09:00 여의도 로비(최유리 매니저 010-7117-5764) · 10:00 KBS1 · 13:30 주간회의(여의도 20B) · 개인 노트북 지참</p><p style="margin:4px 0">마감: LED 최종 확정 12/15 · 다같이낭독 소재 12/17 · 디딤돌 연차보고서 12/21 · 070 구독 결정 12/23 · 삼삼엠투 결과보고서 12/23 · 정동극장 게첨보고서 12/25</p><p style="margin:4px 0">주간 업무(노션 「주간 업무(기획/진행)」): 12월 3주차 신규 계획 <b>0건</b> · 박희수 이월 2건 · 최지영 보관 1건 · 에러티켓 자동 주 8~12건 — 상태 21→6종 · 주차 고정 표기 정리안을 「주간회의」 탭에 넣었습니다</p><p style="margin:8px 0 0"><a href="/marketing/" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;background:var(--navy);color:var(--white);font-weight:700;font-size:14px;text-decoration:none">통합 마케팅 대시보드 열기 →</a><span style="margin-left:10px;font-size:13px;color:var(--gray-md)">월 마케팅 믹스 505만 원·GA4 실측·SEO/ASO 진단·개발·기획 요청 22건</span></p></section>
 
+<div style="display: flex; flex-direction: column; gap: 7px">
+<span style="font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gray-md)">DASHBOARD TABS · 10</span>
 <nav aria-label="대시보드 탭" style="display: flex; flex-wrap: wrap; gap: 6px">
 <template data-for="tabs" data-as="t">
 <button type="button" data-on-click="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="{{ t.style }}">{{ t.label }}</button>
 </template>
 </nav>
+</div>
 
 <template data-if="isSummary">
 <section style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-top: 3px solid #1F2A44; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">연간 매출 목표</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">10.6억 원</span><span style="font-size: 12px; color: #4A5366; line-height: 1.5">12월 월 1.2억 원 · 2026E 4.4억 원(IR 2026.11)에서 출발</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">반복매출 목표</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">2.15억 원</span><span style="font-size: 12px; color: #4A5366; line-height: 1.5">전체의 20.3% · 도전 22.0% · 구독·멤버십·SaaS</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-top: 3px solid #1F2A44; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">북극성 · 시럽인연 계약</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">월 8 → 18건</span><span style="font-size: 12px; color: #4A5366; line-height: 1.5">Q2 월 12건 · Q4 월 18건 · 객단가 300~400만 원</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">회원 목표</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">20만 명</span><span style="font-size: 12px; color: #4A5366; line-height: 1.5">누적 가입 11만+ · 사람 기준 71,083명 · 인증 12,567명</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">월 광고 예산</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">500만 원 (확정)</span><span style="font-size: 12px; color: #4A5366; line-height: 1.5">퍼포먼스 274.5만 + 오프라인 225.5만 · 시트 배분 합계 505만 원과 −5만 원 차이 조정처 [확인 필요] · 예상 7,283명·CPA 693원은 505만 표 값이라 재계산하지 않음</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-top: 3px solid var(--navy); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">연간 매출 목표</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">10.6억 원</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.5">12월 월 1.2억 원 · 2026E 4.4억 원(IR 2026.11)에서 출발</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">반복매출 목표</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">2.15억 원</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.5">전체의 20.3% · 도전 22.0% · 구독·멤버십·SaaS</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-top: 3px solid var(--navy); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">북극성 · 시럽인연 계약</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">월 8 → 18건</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.5">Q2 월 12건 · Q4 월 18건 · 객단가 300~400만 원</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">회원 목표</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">20만 명</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.5">누적 가입 11만+ · 사람 기준 71,083명 · 인증 12,567명</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">월 광고 예산</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">505만 원 (확정)</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.5">5,050,000원 · 퍼포먼스 2,795,000원 + 오프라인 2,255,000원 · 예상 7,283명·CPA 693원은 시트 표 값 그대로</span></div>
 </div>
 
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">5대 우선순위 · 승인선 (2026-12-15 00:10 기준)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">김민지 대표가 정한 우선순위 5개입니다. TIPS는 <b>김민지 대표(총괄 오너 · 최종 작업·승인)</b>를 최상단에 두고 <b>김연재 부사장(서포트)</b>로 표기합니다(2026-12-14 22:02 Slack 확정 · 원장 #158). 문서에 남아 있는 '기술 파트' 표기는 쓰지 않습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">5대 우선순위 · 승인선 (2026-12-15 00:10 기준)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">김민지 대표가 정한 우선순위 5개입니다. TIPS는 <b>김민지 대표(총괄 오너 · 최종 작업·승인)</b>를 최상단에 두고 <b>김연재 부사장(서포트)</b>로 표기합니다(2026-12-14 22:02 Slack 확정 · 원장 #158). 문서에 남아 있는 '기술 파트' 표기는 쓰지 않습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 8%">순위</th><th scope="col" style="width: 25%">우선순위</th><th scope="col" style="width: 27%">담당 · 승인선</th><th scope="col" style="width: 40%">지금 상태 · 실측 근거</th></tr></thead>
 <tbody>
@@ -67,45 +85,45 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td><b>5</b></td><td><b>TIPS · AI 안부전화</b></td><td>김민지 대표 (최종 작업·승인) · 김연재 부사장 (서포트)</td><td>Slack에 TIPS 준비 서류·일정 없음(TIPS 언급 4건 모두 12/10~14). 5억 원 · 2027 상반기 결정 · 2년 분할(2027년분 2.5억 가정). 12/15 회의에서 범위·일정 합의 필요</td></tr>
 </tbody>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">같은 화면에 다른 숫자가 동시에 뜨지 않도록 정리한 것입니다 — 예산은 500만 원(확정)으로 통일하고 기존 505만 원 표는 재계산하지 않고 [확인 필요]로 남겼습니다. 3강은 22장 정본 · 총 45장, 12/14 17:00 대표 PDF 발송 기록은 0건입니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">같은 화면에 다른 숫자가 동시에 뜨지 않도록 정리한 것입니다 — 예산은 5,050,000원(505만 원)으로 통일했고, 예상 가입·CPA는 시트 표 값을 재계산하지 않았습니다. 3강은 22장 정본 · 총 45장, 12/14 17:00 대표 PDF 발송 기록은 0건입니다.</p>
 </div>
 
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">분기별 경영 로드맵</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">매출 목표와 비용 예산(관리용 가정). 잔여액은 매출에서 비용을 뺀 계획상 수치로, 회계상 영업이익 확정치가 아닙니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">분기별 경영 로드맵</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">매출 목표와 비용 예산(관리용 가정). 잔여액은 매출에서 비용을 뺀 계획상 수치로, 회계상 영업이익 확정치가 아닙니다.</p>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end; height: 230px">
 <template data-for="qcols" data-as="q">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end">
 <div style="display: flex; gap: 6px; align-items: flex-end; height: 160px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="font-size: 11px; font-weight: 700; color: #4A5366">{{ q.revLab }}</span><div style="width: 34px; height: {{ q.revH }}; background: #1F2A44; border-radius: 6px 6px 0 0"></div></div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="font-size: 11px; font-weight: 700; color: #4A5366">{{ q.costLab }}</span><div style="width: 34px; height: {{ q.costH }}; background: #B8BFCC; border-radius: 6px 6px 0 0"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="font-size: 11px; font-weight: 700; color: var(--gray-md)">{{ q.revLab }}</span><div style="width: 34px; height: {{ q.revH }}; background: var(--navy); border-radius: 6px 6px 0 0"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px"><span style="font-size: 11px; font-weight: 700; color: var(--gray-md)">{{ q.costLab }}</span><div style="width: 34px; height: {{ q.costH }}; background: var(--gray-lt); border-radius: 6px 6px 0 0"></div></div>
 </div>
 <span style="font-size: 13px; font-weight: 800">{{ q.name }}</span>
 <span style="{{ q.resStyle }}">{{ q.resLab }}</span>
 </div>
 </template>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #4A5366"><span>진한 막대: 매출 목표</span><span>연한 막대: 비용 예산</span><span>연간 비용 9.64억 원 · 계획상 잔여 연 +0.96억 원</span></div>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6"><b style="color: #1C2230">Q1 잔여 -0.43억 원</b>은 2026년 12월 받은 Pre-A 2.5억 원(IR 라운드 총 3억 원 중 수령분)으로 충당합니다. 수령분만 반영한 계획 현금 잔여는 Q1 말 2.07억 원, 4월 말 최저 2.04억 원, 연말 3.46억 원입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--gray-md)"><span>진한 막대: 매출 목표</span><span>연한 막대: 비용 예산</span><span>연간 비용 9.64억 원 · 계획상 잔여 연 +0.96억 원</span></div>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6"><b style="color: var(--navy)">Q1 잔여 -0.43억 원</b>은 2026년 12월 받은 Pre-A 2.5억 원(IR 라운드 총 3억 원 중 수령분)으로 충당합니다. 수령분만 반영한 계획 현금 잔여는 Q1 말 2.07억 원, 4월 말 최저 2.04억 원, 연말 3.46억 원입니다.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">조달 재원 (매출 제외)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">사업계획서 v10 · IR(2026.11) 기준(2026-12-12)입니다. 현금 계획에는 받은 Pre-A 2.5억 원만 넣고, 결정 전 TIPS와 추가 투자는 따로 둡니다. TIPS 2027년분 2.5억 원을 하반기에 넣으면 연말 잔여는 5.96억 원입니다. 상반기 TIPS 결정 전에는 R&amp;D 고정비를 늘리지 않습니다.</p>
+<div style="flex: 1 1 420px; background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">조달 재원 (매출 제외)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">사업계획서 v10 · IR(2026.11) 기준(2026-12-12)입니다. 현금 계획에는 받은 Pre-A 2.5억 원만 넣고, 결정 전 TIPS와 추가 투자는 따로 둡니다. TIPS 2027년분 2.5억 원을 하반기에 넣으면 연말 잔여는 5.96억 원입니다. 상반기 TIPS 결정 전에는 R&amp;D 고정비를 늘리지 않습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 34%">재원</th><th scope="col" style="width: 22%">금액</th><th scope="col" style="width: 44%">상태</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">Pre-A 투자</th><td>3억 원</td><td>IR 라운드 총액 · 2026년 12월 2.5억 원 수령(운영사 선투자 1억 원 포함) · 잔여 0.5억 원 시기 확인 필요 · Q1 부족분 충당</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">TIPS 연구비 (지방 트랙)</th><td>5억 원</td><td>2027년 상반기 결정 예정 · 2년에 나눠 사용 (2027년분 2.5억 원 하반기 가정)</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">추가 투자</th><td>3억~5억 원</td><td>TIPS 이후 유치 계획 · 기본안 3억 원 · 시기 확인 필요 · 현금 계획 미산입</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">합계</th><td>11억 원</td><td>기본안 (상단 13억 원)</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">Pre-A 투자</th><td>3억 원</td><td>IR 라운드 총액 · 2026년 12월 2.5억 원 수령(운영사 선투자 1억 원 포함) · 잔여 0.5억 원 시기 확인 필요 · Q1 부족분 충당</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">TIPS 연구비 (지방 트랙)</th><td>5억 원</td><td>2027년 상반기 결정 예정 · 2년에 나눠 사용 (2027년분 2.5억 원 하반기 가정)</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">추가 투자</th><td>3억~5억 원</td><td>TIPS 이후 유치 계획 · 기본안 3억 원 · 시기 확인 필요 · 현금 계획 미산입</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">합계</th><td>11억 원</td><td>기본안 (상단 13억 원)</td></tr>
 </tbody>
 </table>
 </div>
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">실측 기준선</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">출처와 기준일을 함께 적습니다. 출처 없는 수치는 쓰지 않습니다.</p>
+<div style="flex: 1 1 420px; background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">실측 기준선</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">출처와 기준일을 함께 적습니다. 출처 없는 수치는 쓰지 않습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 40%">지표</th><th scope="col" style="width: 30%">기준선</th><th scope="col" style="width: 30%">출처</th></tr></thead>
 <tbody>
@@ -128,25 +146,25 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 
 <template data-if="isFinance">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">8대 수익 레버 · 연간 목표 10.6억 원</h2>
-<p style="margin: 0 0 4px; font-size: 13px; color: #4A5366">사업계획서 v10 2_재무계획 월별 계획의 연간 합계입니다. 반복매출 레버는 이름 옆에 표시했습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">8대 수익 레버 · 연간 목표 10.6억 원</h2>
+<p style="margin: 0 0 4px; font-size: 13px; color: var(--gray-md)">사업계획서 v10 2_재무계획 월별 계획의 연간 합계입니다. 반복매출 레버는 이름 옆에 표시했습니다.</p>
 <template data-for="leverBars" data-as="b">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E6E8ED">
-<div style="flex: 0 0 200px; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 700">{{ b.name }}</span><span style="font-size: 11.5px; color: #4A5366">{{ b.sub }}</span></div>
-<div style="flex: 1 1 200px; height: 12px; background: #E6E8ED; border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: {{ b.color }}"></div></div>
-<div style="flex: 0 0 96px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.amt }}</span><span style="font-size: 11.5px; color: #4A5366">{{ b.share }}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--gray-lt)">
+<div style="flex: 0 0 200px; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 700">{{ b.name }}</span><span style="font-size: 11.5px; color: var(--gray-md)">{{ b.sub }}</span></div>
+<div style="flex: 1 1 200px; height: 12px; background: var(--gray-lt); border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: {{ b.color }}"></div></div>
+<div style="flex: 0 0 96px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.amt }}</span><span style="font-size: 11.5px; color: var(--gray-md)">{{ b.share }}</span></div>
 </div>
 </template>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">월별 매출 계획</h2>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">월별 매출 계획</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<span style="font-size: 22px; font-weight: 800; color: #1F2A44; min-width: 56px">{{ monthLab }}</span>
-<label for="monthRange" style="font-size: 12px; color: #4A5366">월 선택</label>
-<input id="monthRange" type="range" min="1" max="12" step="1" value="{{ monthVal }}" data-on-change="{{ onMonth }}" style="flex: 1 1 200px; min-height: 44px; accent-color: #1F2A44">
+<span style="font-size: 22px; font-weight: 800; color: var(--navy); min-width: 56px">{{ monthLab }}</span>
+<label for="monthRange" style="font-size: 12px; color: var(--gray-md)">월 선택</label>
+<input id="monthRange" type="range" min="1" max="12" step="1" value="{{ monthVal }}" data-on-change="{{ onMonth }}" style="flex: 1 1 200px; min-height: 44px; accent-color: var(--navy)">
 </div>
-<div style="display: flex; height: 24px; border-radius: 8px; overflow: hidden; background: #E6E8ED">
+<div style="display: flex; height: 24px; border-radius: 8px; overflow: hidden; background: var(--gray-lt)">
 <template data-for="monthStack" data-as="s"><div style="height: 24px; width: {{ s.w }}; background: {{ s.color }}"></div></template>
 </div>
 <table class="t">
@@ -160,16 +178,16 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td>총매출 목표 · 반복매출 {{ monthRecLab }}</td><td>{{ monthTotal }}</td><td>100.0%</td></tr>
 </tfoot>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366">비용 예산 {{ monthCost }} · 계획상 잔여 {{ monthRes }}</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md)">비용 예산 {{ monthCost }} · 계획상 잔여 {{ monthRes }}</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">연간 비용 예산 9.64억 원</h2>
-<p style="margin: 0 0 4px; font-size: 13px; color: #4A5366; line-height: 1.6">관리용 가정입니다. 퍼포먼스 마케팅·CRM(월 800만~1,100만 원)과 확정 광고 집행 예산 500만 원(퍼포먼스 274.5만 + 오프라인 225.5만)은 별도 항목이며, 두 항목의 범위 구분은 확인 필요입니다. 기존 505만 원 표(퍼포먼스 279.5만 · 오프라인 202만 · 제휴 23.5만)와의 −5만 원 차이 조정처는 [확인 필요]입니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">연간 비용 예산 9.64억 원</h2>
+<p style="margin: 0 0 4px; font-size: 13px; color: var(--gray-md); line-height: 1.6">관리용 가정입니다. 퍼포먼스 마케팅·CRM(월 800만~1,100만 원)과 확정 광고 집행 예산 5,050,000원(퍼포먼스 2,795,000원 + 오프라인 2,255,000원)은 별도 항목이며, 두 항목의 범위 구분은 확인 필요입니다.</p>
 <template data-for="costBars" data-as="b">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E6E8ED">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--gray-lt)">
 <span style="flex: 0 0 200px; font-size: 13.5px; font-weight: 700">{{ b.name }}</span>
-<div style="flex: 1 1 200px; height: 12px; background: #E6E8ED; border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: #6C7894"></div></div>
-<div style="flex: 0 0 96px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.amt }}</span><span style="font-size: 11.5px; color: #4A5366">{{ b.share }}</span></div>
+<div style="flex: 1 1 200px; height: 12px; background: var(--gray-lt); border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: var(--gray-md)"></div></div>
+<div style="flex: 0 0 96px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.amt }}</span><span style="font-size: 11.5px; color: var(--gray-md)">{{ b.share }}</span></div>
 </div>
 </template>
 </div>
@@ -178,26 +196,26 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 
 <template data-if="isWeekly">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-left: 6px solid #1F2A44; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 6px solid var(--navy); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">주간 업무 실측 · 노션 「주간 업무(기획/진행)」</h2>
-<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid #1F2A44; color: #1F2A44; background: #F3F4F7">2026-12-15 00:10 기준 · 읽기 전용 확인</span>
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">주간 업무 실측 · 노션 「주간 업무(기획/진행)」</h2>
+<span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--navy); color: var(--navy); background: rgba(13,27,42,.04)">2026-12-15 00:10 기준 · 읽기 전용 확인</span>
 </div>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">노션은 기록의 정본으로 계속 쓰고, <b style="color: #1C2230">회의록(결정) ↔ 주간 업무(실행) ↔ 이 화면(KPI)</b>만 이어 붙입니다. 지금의 「주간 업무」는 전 직원 기록장이 아니라 <b style="color: #1C2230">최지영·박희수·우종선 3인 실행 티켓판</b>이고, 12월 3주차에 새로 잡힌 계획은 0건입니다.</p>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">노션은 기록의 정본으로 계속 쓰고, <b style="color: var(--navy)">회의록(결정) ↔ 주간 업무(실행) ↔ 이 화면(KPI)</b>만 이어 붙입니다. 지금의 「주간 업무」는 전 직원 기록장이 아니라 <b style="color: var(--navy)">최지영·박희수·우종선 3인 실행 티켓판</b>이고, 12월 3주차에 새로 잡힌 계획은 0건입니다.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
-<div style="background: #FFFFFF; border: 2px solid #1F2A44; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">12월 3주차 신규 계획</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">0건</span><span style="font-size: 12px; color: #4A5366; line-height: 1.45">이월 2건 · 보관 1건만 남음</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">박희수 이월</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">2건</span><span style="font-size: 12px; color: #4A5366; line-height: 1.45">블로그 하단 배너 · 웰컴기프트 원복</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">최지영 보관</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">1건</span><span style="font-size: 12px; color: #4A5366; line-height: 1.45">「담당자별 주간 업무」 별도 정리 중</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">에러티켓 자동 접수</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">주 8~12건</span><span style="font-size: 12px; color: #4A5366; line-height: 1.45">API 생성자 Sinor_Api</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">상태 옵션</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">21 → 6종</span><span style="font-size: 12px; color: #4A5366; line-height: 1.45">중복 3종(12월 2주차 · 진행 중/진행중 · 완료) 정리</span></div>
+<div style="background: var(--white); border: 2px solid var(--navy); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">12월 3주차 신규 계획</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">0건</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">이월 2건 · 보관 1건만 남음</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">박희수 이월</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">2건</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">블로그 하단 배너 · 웰컴기프트 원복</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">최지영 보관</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">1건</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">「담당자별 주간 업무」 별도 정리 중</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">에러티켓 자동 접수</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">주 8~12건</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">API 생성자 Sinor_Api</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">상태 옵션</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">21 → 6종</span><span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">중복 3종(12월 2주차 · 진행 중/진행중 · 완료) 정리</span></div>
 </div>
 <table class="t">
 <thead><tr><th scope="col" style="width: 18%">담당(보기)</th><th scope="col" style="width: 22%">12월 3주차 (이번 주)</th><th scope="col" style="width: 26%">12월 1~2주차 기록</th><th scope="col" style="width: 34%">비고</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">최지영<br><span style="font-size: 11.5px; font-weight: 400; color: #4A5366">프로덕트</span></th><td>보관 1건</td><td>12/1주 2건 · 12/2주 2건 (11/3주 11건 → 급감)</td><td>「담당자별 주간 업무 (최지영 수정중)」을 따로 만들고 있음 · 살릴지 정리할지 회의 안건</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">박희수<br><span style="font-size: 11.5px; font-weight: 400; color: #4A5366">디자인</span></th><td><b>이월 진행중 2건</b></td><td>12/1주 22건 · 12/2주 2건(+불러오기)</td><td>블로그 하단 배너 · 웰컴기프트 원복 · 하위 작업마다 상위 프로젝트(단체미팅·마케팅·Web 개편·버그티켓·시니어칼럼) 링크</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">우종선<br><span style="font-size: 11.5px; font-weight: 400; color: #4A5366">개발</span></th><td>에러티켓 자동 적재 (주 8~12건)</td><td>11/3주 8건 · 11/4주 12건 · 12/1주 2건</td><td>에러티켓 DB 연계 보기 · 접수는 자동으로 쌓이는데 사람이 쓰는 주간 계획만 끊김</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">영업(시럽인연)·마케팅·운영</th><td>기록 없음</td><td>—</td><td>Slack·회의록·개인 업무 페이지로 흩어져 있음</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">최지영<br><span style="font-size: 11.5px; font-weight: 400; color: var(--gray-md)">프로덕트</span></th><td>보관 1건</td><td>12/1주 2건 · 12/2주 2건 (11/3주 11건 → 급감)</td><td>「담당자별 주간 업무 (최지영 수정중)」을 따로 만들고 있음 · 살릴지 정리할지 회의 안건</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">박희수<br><span style="font-size: 11.5px; font-weight: 400; color: var(--gray-md)">디자인</span></th><td><b>이월 진행중 2건</b></td><td>12/1주 22건 · 12/2주 2건(+불러오기)</td><td>블로그 하단 배너 · 웰컴기프트 원복 · 하위 작업마다 상위 프로젝트(단체미팅·마케팅·Web 개편·버그티켓·시니어칼럼) 링크</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">우종선<br><span style="font-size: 11.5px; font-weight: 400; color: var(--gray-md)">개발</span></th><td>에러티켓 자동 적재 (주 8~12건)</td><td>11/3주 8건 · 11/4주 12건 · 12/1주 2건</td><td>에러티켓 DB 연계 보기 · 접수는 자동으로 쌓이는데 사람이 쓰는 주간 계획만 끊김</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">영업(시럽인연)·마케팅·운영</th><td>기록 없음</td><td>—</td><td>Slack·회의록·개인 업무 페이지로 흩어져 있음</td></tr>
 </tbody>
 </table>
 <table class="t">
@@ -211,7 +229,7 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </table>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 15px; color: #1F2A44">주간 사이클 — 사람이 입력하는 곳은 노션 한 곳</h3>
+<h3 style="margin: 0; font-size: 15px; color: var(--navy)">주간 사이클 — 사람이 입력하는 곳은 노션 한 곳</h3>
 <table class="t">
 <thead><tr><th scope="col" style="width: 22%">시점</th><th scope="col" style="width: 24%">누가</th><th scope="col" style="width: 54%">무엇을</th></tr></thead>
 <tbody>
@@ -222,10 +240,10 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td><b>금 17:00</b></td><td>피클</td><td>마감 초과 · 미갱신 행을 Slack #ai-협업-요청에 기록</td></tr>
 </tbody>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">회의 안건지 · KPI 화면 · 주간 요약은 모두 이 기록에서 나옵니다. 도구를 늘리지 않으므로 이중 입력은 0건입니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">회의 안건지 · KPI 화면 · 주간 요약은 모두 이 기록에서 나옵니다. 도구를 늘리지 않으므로 이중 입력은 0건입니다.</p>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 15px; color: #1F2A44">이 화면에 붙일 숫자 5개</h3>
+<h3 style="margin: 0; font-size: 15px; color: var(--navy)">이 화면에 붙일 숫자 5개</h3>
 <table class="t">
 <thead><tr><th scope="col" style="width: 58%">지표</th><th scope="col" style="width: 42%">12월 3주차</th></tr></thead>
 <tbody>
@@ -236,85 +254,85 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td>담당자별 이번 주 부하</td><td>박희수 2 · 최지영 1(보관) · 우종선 자동 8~12</td></tr>
 </tbody>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">숫자는 사람이 옮겨 적지 않고 노션에서 뽑습니다 — 화면에 출처를 박아 둡니다: 「노션 주간업무 12월 3주차 기준, 2026-12-15 00:10 추출」. 자동 추출 전에는 위 두 칸을 [확인 필요]로 둡니다.</p>
-<div style="padding: 10px 12px; border: 2px solid #1F2A44; border-radius: 12px; background: #F3F4F7; font-size: 12.5px; line-height: 1.6; color: #1C2230"><b>자동화 전제</b> — 피클의 노션 연결이 지금은 다른(개인) 워크스페이스만 보고 있어 Sinor's Notion의 이 DB를 읽지 못합니다. 김민지 대표가 「👥 팀 업무」 페이지 우상단 「… → 연결」에 Pickle을 추가해야 안건지·마감 점검이 자동으로 돕니다. ★계정 정보 · ☎️ 비품관리 · 휴가 정책(연차관리)은 연결 대상에서 빼고, 민감정보는 어떤 산출물에도 넣지 않습니다.</div>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">숫자는 사람이 옮겨 적지 않고 노션에서 뽑습니다 — 화면에 출처를 박아 둡니다: 「노션 주간업무 12월 3주차 기준, 2026-12-15 00:10 추출」. 자동 추출 전에는 위 두 칸을 [확인 필요]로 둡니다.</p>
+<div style="padding: 10px 12px; border: 2px solid var(--navy); border-radius: 8px; background: rgba(13,27,42,.04); font-size: 12.5px; line-height: 1.6; color: var(--navy)"><b>자동화 전제</b> — 피클의 노션 연결이 지금은 다른(개인) 워크스페이스만 보고 있어 Sinor's Notion의 이 DB를 읽지 못합니다. 김민지 대표가 「팀 업무」 페이지 우상단 「… → 연결」에 Pickle을 추가해야 안건지·마감 점검이 자동으로 돕니다. 계정 정보 · 비품관리 · 휴가 정책(연차관리)은 연결 대상에서 빼고, 민감정보는 어떤 산출물에도 넣지 않습니다.</div>
 </div>
 </div>
-<div style="padding: 12px 14px; border-radius: 12px; background: #F7F8FA; border: 1px solid #D9DCE3; display: flex; flex-direction: column; gap: 6px">
-<b style="font-size: 13.5px; color: #1F2A44">12/15(화) 13:30 주간회의에서 바로 쓸 것</b>
-<span style="font-size: 12.5px; color: #1C2230; line-height: 1.7">① 사람별 보기 최지영 → 박희수 순으로 열고 12월 2주차 그룹만 3분 점검 ② 이번 주 칸이 비어 있다는 것을 안건으로 올리고, 끝나기 전에 각자 3~5건 입력(담당자·마감일·주차 3칸이면 충분) ③ 상태 6종 합의 — 21개 중 15개를 안 쓰기로 말로 정하고 정리는 최지영에게(옵션 병합은 기존 값이 바뀌므로 대표 승인 후) ④ 중복 옵션 3개를 지목 — 12월 2주차 · 진행 중/진행중 · 완료 ⑤ 결정은 회의록 한 줄 + 업무 행 링크로 ⑥ 에러티켓 보기를 처음으로 함께 보기(주 8~12건이 자동 접수 중) ⑦ 부사장 개인 업무 페이지에 AI 안부전화 기술 검토를 첫 항목으로 등록</span>
+<div style="padding: 12px 14px; border-radius: 8px; background: rgba(13,27,42,.03); border: 1px solid var(--gray-lt); display: flex; flex-direction: column; gap: 6px">
+<b style="font-size: 13.5px; color: var(--navy)">12/15(화) 13:30 주간회의에서 바로 쓸 것</b>
+<span style="font-size: 12.5px; color: var(--navy); line-height: 1.7">① 사람별 보기 최지영 → 박희수 순으로 열고 12월 2주차 그룹만 3분 점검 ② 이번 주 칸이 비어 있다는 것을 안건으로 올리고, 끝나기 전에 각자 3~5건 입력(담당자·마감일·주차 3칸이면 충분) ③ 상태 6종 합의 — 21개 중 15개를 안 쓰기로 말로 정하고 정리는 최지영에게(옵션 병합은 기존 값이 바뀌므로 대표 승인 후) ④ 중복 옵션 3개를 지목 — 12월 2주차 · 진행 중/진행중 · 완료 ⑤ 결정은 회의록 한 줄 + 업무 행 링크로 ⑥ 에러티켓 보기를 처음으로 함께 보기(주 8~12건이 자동 접수 중) ⑦ 부사장 개인 업무 페이지에 AI 안부전화 기술 검토를 첫 항목으로 등록</span>
 </div>
-<p style="margin: 0; font-size: 12px; color: #4A5366; line-height: 1.6">출처: 노션 「주간 업무(기획/진행)」 읽기 전용 확인 2026-12-14 23:53~00:10 · 시놀_노션_주간업무_운영방안_20261214.md · 시놀_노션_워크스페이스_분석_20261214.md. 남은 확인 필요: ① 12월 4주차·1월 주차 옵션 생성 시점 ② 중복 옵션 병합의 데이터 영향 범위 ③ 피클 노션 연결 승인·범위(민감 페이지 제외) ④ 「담당자별 주간 업무」 페이지를 정식 대시보드로 확정할지(12/23).</p>
+<p style="margin: 0; font-size: 12px; color: var(--gray-md); line-height: 1.6">출처: 노션 「주간 업무(기획/진행)」 읽기 전용 확인 2026-12-14 23:53~00:10 · 시놀_노션_주간업무_운영방안_20261214.md · 시놀_노션_워크스페이스_분석_20261214.md. 남은 확인 필요: ① 12월 4주차·1월 주차 옵션 생성 시점 ② 중복 옵션 병합의 데이터 영향 범위 ③ 피클 노션 연결 승인·범위(민감 페이지 제외) ④ 「담당자별 주간 업무」 페이지를 정식 대시보드로 확정할지(12/23).</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">화요일 13:30 주간회의 트래커</h2>
-<span style="font-size: 13px; color: #4A5366">{{ wk.info }}</span>
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">화요일 13:30 주간회의 트래커</h2>
+<span style="font-size: 13px; color: var(--gray-md)">{{ wk.info }}</span>
 </div>
 <div style="display: flex; gap: 6px; align-items: center">
-<button type="button" aria-label="이전 주" data-on-click="{{ prevWeek }}" style="min-width: 44px; height: 44px; border: 1px solid #C9CDD6; background: #FFFFFF; color: #1F2A44; border-radius: 10px; font-size: 16px; cursor: pointer">‹</button>
-<select aria-label="회의 주차 선택" value="{{ weekVal }}" data-on-change="{{ onWeek }}" style="height: 44px; min-width: 250px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: #1C2230; background: #FFFFFF">
+<button type="button" aria-label="이전 주" data-on-click="{{ prevWeek }}" style="min-width: 44px; height: 44px; border: 1px solid var(--gray-lt); background: var(--white); color: var(--navy); border-radius: 10px; font-size: 16px; cursor: pointer">‹</button>
+<select aria-label="회의 주차 선택" value="{{ weekVal }}" data-on-change="{{ onWeek }}" style="height: 44px; min-width: 250px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white)">
 <template data-for="weekOptions" data-as="o"><option value="{{ o.v }}">{{ o.label }}</option></template>
 </select>
-<button type="button" aria-label="다음 주" data-on-click="{{ nextWeek }}" style="min-width: 44px; height: 44px; border: 1px solid #C9CDD6; background: #FFFFFF; color: #1F2A44; border-radius: 10px; font-size: 16px; cursor: pointer">›</button>
+<button type="button" aria-label="다음 주" data-on-click="{{ nextWeek }}" style="min-width: 44px; height: 44px; border: 1px solid var(--gray-lt); background: var(--white); color: var(--navy); border-radius: 10px; font-size: 16px; cursor: pointer">›</button>
 </div>
 </div>
 <template data-if="wk.partial">
-<div style="font-size: 12.5px; font-weight: 700; color: #1F2A44; padding: 8px 12px; border: 1px dashed #1F2A44; border-radius: 10px; background: #F3F4F7">{{ wk.partialMsg }}</div>
+<div style="font-size: 12.5px; font-weight: 700; color: var(--navy); padding: 8px 12px; border: 1px dashed var(--navy); border-radius: 10px; background: rgba(13,27,42,.04)">{{ wk.partialMsg }}</div>
 </template>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">주간 목표는 월간 계획을 일수로 나눠 배분한 값입니다. W00(2027년 3일분)과 W52(2027년 5일분)는 2027년에 속한 날짜만 배분한 부분 목표입니다. 시럽인연 월 목표는 그 주의 2027년 마지막 날짜가 속한 달 기준입니다. 입력값은 이 브라우저에 주차별로 저장되며 다른 사람과 공유되지 않습니다. 실적 원본은 KPI 엑셀 v3에 입력합니다.</p>
-<div style="padding: 12px 14px; border-radius: 12px; border: 2px solid #1F2A44; background: #F3F4F7; font-size: 13px; line-height: 1.7; color: #1C2230"><b>2026년 12월 회의 3주(12/15 · 12/22 · 12/29)는 이 트래커 주차에 없습니다.</b> 이 화면의 주차는 W00(회의 2027-01-05)부터 시작합니다. 12월 3주는 이 탭 위쪽 「주간 업무 실측」과 「스케줄 · R&R」 탭의 실제 일정에 반영했고, 2027년 1월부터 이 화면에 입력합니다. 2026년 12월 주차를 트래커에 추가할지는 [확인 필요]입니다.</div>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">주간 목표는 월간 계획을 일수로 나눠 배분한 값입니다. W00(2027년 3일분)과 W52(2027년 5일분)는 2027년에 속한 날짜만 배분한 부분 목표입니다. 시럽인연 월 목표는 그 주의 2027년 마지막 날짜가 속한 달 기준입니다. 입력값은 이 브라우저에 주차별로 저장되며 다른 사람과 공유되지 않습니다. 실적 원본은 KPI 엑셀 v3에 입력합니다.</p>
+<div style="padding: 12px 14px; border-radius: 8px; border: 2px solid var(--navy); background: rgba(13,27,42,.04); font-size: 13px; line-height: 1.7; color: var(--navy)"><b>2026년 12월 회의 3주(12/15 · 12/22 · 12/29)는 이 트래커 주차에 없습니다.</b> 이 화면의 주차는 W00(회의 2027-01-05)부터 시작합니다. 12월 3주는 이 탭 위쪽 「주간 업무 실측」과 「스케줄 · R&R」 탭의 실제 일정에 반영했고, 2027년 1월부터 이 화면에 입력합니다. 2026년 12월 주차를 트래커에 추가할지는 [확인 필요]입니다.</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
 <template data-for="wFields" data-as="f">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<label for="{{ f.domId }}" style="font-size: 12px; font-weight: 700; color: #4A5366">{{ f.lab }}</label>
-<input id="{{ f.domId }}" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ f.value }}" data-on-change="{{ f.onChange }}" style="min-height: 44px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 12px; font-size: 14px; font-weight: 600; color: #1C2230; background: #FFFFFF">
-<span style="font-size: 11.5px; color: #4A5366">{{ f.tgt }}</span>
+<label for="{{ f.domId }}" style="font-size: 12px; font-weight: 700; color: var(--gray-md)">{{ f.lab }}</label>
+<input id="{{ f.domId }}" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ f.value }}" data-on-change="{{ f.onChange }}" style="min-height: 44px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--navy); background: var(--white)">
+<span style="font-size: 11.5px; color: var(--gray-md)">{{ f.tgt }}</span>
 </div>
 </template>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
 <template data-for="wCards" data-as="c">
 <div style="{{ c.box }}">
-<span style="font-size: 12px; font-weight: 700; color: #4A5366">{{ c.lab }}</span>
-<span style="font-size: 20px; font-weight: 800; color: #1F2A44">{{ c.v }}</span>
-<span style="font-size: 12px; color: #4A5366; line-height: 1.45">{{ c.s }}</span>
+<span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">{{ c.lab }}</span>
+<span style="font-size: 20px; font-weight: 800; color: var(--navy)">{{ c.v }}</span>
+<span style="font-size: 12px; color: var(--gray-md); line-height: 1.45">{{ c.s }}</span>
 </div>
 </template>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<button type="button" data-on-click="{{ doCopy }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F2A44; color: #FFFFFF; font-weight: 800; font-size: 13.5px; cursor: pointer">회의 요약 복사</button>
-<button type="button" data-on-click="{{ doCsv }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">입력값 CSV 내려받기</button>
-<button type="button" data-on-click="{{ askClear }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">이 주차 입력 비우기</button>
-<button type="button" data-on-click="{{ doJsonOut }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">입력값 JSON 백업</button>
-<button type="button" data-on-click="{{ toggleImport }}" aria-expanded="{{ importOpen }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">JSON 가져오기</button>
-<span role="status" style="font-size: 13px; font-weight: 700; color: #1F2A44">{{ toast }}</span>
+<button type="button" data-on-click="{{ doCopy }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 13.5px; cursor: pointer">회의 요약 복사</button>
+<button type="button" data-on-click="{{ doCsv }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">입력값 CSV 내려받기</button>
+<button type="button" data-on-click="{{ askClear }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">이 주차 입력 비우기</button>
+<button type="button" data-on-click="{{ doJsonOut }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">입력값 JSON 백업</button>
+<button type="button" data-on-click="{{ toggleImport }}" aria-expanded="{{ importOpen }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">JSON 가져오기</button>
+<span role="status" style="font-size: 13px; font-weight: 700; color: var(--navy)">{{ toast }}</span>
 </div>
 <template data-if="confirmClear">
-<div role="alertdialog" aria-label="입력 비우기 확인" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border: 2px solid #1F2A44; border-radius: 12px; background: #E6E9F0">
-<span style="font-size: 13.5px; font-weight: 700; color: #1F2A44">{{ clearMsg }}</span>
-<button type="button" data-on-click="{{ cancelClear }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">취소</button>
-<button type="button" data-on-click="{{ doClear }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F2A44; color: #FFFFFF; font-weight: 800; font-size: 13.5px; cursor: pointer">비우기</button>
+<div role="alertdialog" aria-label="입력 비우기 확인" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border: 2px solid var(--navy); border-radius: 8px; background: rgba(13,27,42,.06)">
+<span style="font-size: 13.5px; font-weight: 700; color: var(--navy)">{{ clearMsg }}</span>
+<button type="button" data-on-click="{{ cancelClear }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">취소</button>
+<button type="button" data-on-click="{{ doClear }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 13.5px; cursor: pointer">비우기</button>
 </div>
 </template>
 <template data-if="showImport">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<label for="importText" style="font-size: 12px; font-weight: 700; color: #4A5366">백업한 JSON을 붙여 넣고 적용하세요. 이 브라우저의 기존 입력은 모두 바뀝니다.</label>
-<textarea id="importText" value="{{ importText }}" data-on-change="{{ onImportText }}" rows="6" style="width: 100%; box-sizing: border-box; border: 1px solid #C9CDD6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: #1C2230; background: #FFFFFF; resize: vertical"></textarea>
-<div><button type="button" data-on-click="{{ doImport }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F2A44; color: #FFFFFF; font-weight: 800; font-size: 13.5px; cursor: pointer">가져오기 적용</button></div>
+<label for="importText" style="font-size: 12px; font-weight: 700; color: var(--gray-md)">백업한 JSON을 붙여 넣고 적용하세요. 이 브라우저의 기존 입력은 모두 바뀝니다.</label>
+<textarea id="importText" value="{{ importText }}" data-on-change="{{ onImportText }}" rows="6" style="width: 100%; box-sizing: border-box; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: var(--navy); background: var(--white); resize: vertical"></textarea>
+<div><button type="button" data-on-click="{{ doImport }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 13.5px; cursor: pointer">가져오기 적용</button></div>
 </div>
 </template>
 <template data-if="showOut">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<label for="outText" style="font-size: 12px; font-weight: 700; color: #4A5366">{{ outLabel }}</label>
-<textarea id="outText" readonly="readonly" value="{{ outText }}" rows="9" style="width: 100%; box-sizing: border-box; border: 1px solid #C9CDD6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: #1C2230; background: #F7F8FA; resize: vertical"></textarea>
+<label for="outText" style="font-size: 12px; font-weight: 700; color: var(--gray-md)">{{ outLabel }}</label>
+<textarea id="outText" readonly="readonly" value="{{ outText }}" rows="9" style="width: 100%; box-sizing: border-box; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: var(--navy); background: rgba(13,27,42,.03); resize: vertical"></textarea>
 </div>
 </template>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">경고 기준</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">퍼포먼스 CPA 1,500원은 마케팅 계획 v10 기준입니다. 나머지는 KPI 엑셀 v3에서 제안한 값으로, 회의에서 확정해야 합니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">경고 기준</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">퍼포먼스 CPA 1,500원은 마케팅 계획 v10 기준입니다. 나머지는 KPI 엑셀 v3에서 제안한 값으로, 회의에서 확정해야 합니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 26%">지표</th><th scope="col" style="width: 30%">기준</th><th scope="col" style="width: 44%">조치 · 출처</th></tr></thead>
 <tbody>
@@ -333,49 +351,49 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </template>
 
 <template data-if="isChannel">
-<section style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">채널별 광고비 대비 실전환</h2>
-<span style="font-size: 13px; color: #4A5366">{{ wk.info }}</span>
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">채널별 광고비 대비 실전환</h2>
+<span style="font-size: 13px; color: var(--gray-md)">{{ wk.info }}</span>
 </div>
 <div style="display: flex; gap: 6px; align-items: center">
-<button type="button" aria-label="이전 주" data-on-click="{{ prevWeek }}" style="min-width: 44px; height: 44px; border: 1px solid #C9CDD6; background: #FFFFFF; color: #1F2A44; border-radius: 10px; font-size: 16px; cursor: pointer">‹</button>
-<select aria-label="채널 주차 선택" value="{{ weekVal }}" data-on-change="{{ onWeek }}" style="height: 44px; min-width: 250px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: #1C2230; background: #FFFFFF">
+<button type="button" aria-label="이전 주" data-on-click="{{ prevWeek }}" style="min-width: 44px; height: 44px; border: 1px solid var(--gray-lt); background: var(--white); color: var(--navy); border-radius: 10px; font-size: 16px; cursor: pointer">‹</button>
+<select aria-label="채널 주차 선택" value="{{ weekVal }}" data-on-change="{{ onWeek }}" style="height: 44px; min-width: 250px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white)">
 <template data-for="weekOptions" data-as="o"><option value="{{ o.v }}">{{ o.label }}</option></template>
 </select>
-<button type="button" aria-label="다음 주" data-on-click="{{ nextWeek }}" style="min-width: 44px; height: 44px; border: 1px solid #C9CDD6; background: #FFFFFF; color: #1F2A44; border-radius: 10px; font-size: 16px; cursor: pointer">›</button>
+<button type="button" aria-label="다음 주" data-on-click="{{ nextWeek }}" style="min-width: 44px; height: 44px; border: 1px solid var(--gray-lt); background: var(--white); color: var(--navy); border-radius: 10px; font-size: 16px; cursor: pointer">›</button>
 </div>
 </div>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">가입 CPA보다 첫 결제 CAC로 다음 주 예산 증액·유지·중단을 정합니다. 주간 예산은 기존 표의 월 505만 원 배분(퍼포먼스 279.5만 · 오프라인 202만 · 제휴 23.5만)을 채널 비중(마케팅 계획 v10)과 일수로 나눈 값입니다. 확정 예산은 500만 원(퍼포먼스 274.5만 + 오프라인 225.5만)이며 −5만 원 차이의 조정처는 [확인 필요]라 재계산하지 않았습니다. 입력값은 주간회의 탭과 같은 주차로 이 브라우저에 저장됩니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">가입 CPA보다 첫 결제 CAC로 다음 주 예산 증액·유지·중단을 정합니다. 주간 예산은 확정 예산 월 5,050,000원(505만 원)을 채널 배분(퍼포먼스 2,795,000원 · 오프라인 2,255,000원)과 채널 비중(마케팅 계획 v10)·일수로 나눈 값입니다. 입력값은 주간회의 탭과 같은 주차로 이 브라우저에 저장됩니다.</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <template data-for="chRows" data-as="r">
 <div style="{{ r.box }}">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
-<span style="font-size: 14px; font-weight: 800; color: #1F2A44">{{ r.name }}</span>
-<span style="font-size: 12px; color: #4A5366">주간 예산 {{ r.budget }} · 월 예상 가입 {{ r.planJoin }}</span>
+<span style="font-size: 14px; font-weight: 800; color: var(--navy)">{{ r.name }}</span>
+<span style="font-size: 12px; color: var(--gray-md)">주간 예산 {{ r.budget }} · 월 예상 가입 {{ r.planJoin }}</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px">
 <template data-for="r.fields" data-as="f">
 <div style="display: flex; flex-direction: column; gap: 3px">
-<label for="{{ f.domId }}" style="font-size: 11.5px; font-weight: 700; color: #4A5366">{{ f.lab }}</label>
-<input id="{{ f.domId }}" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ f.value }}" data-on-change="{{ f.onChange }}" style="min-height: 44px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; color: #1C2230; background: #FFFFFF">
+<label for="{{ f.domId }}" style="font-size: 11.5px; font-weight: 700; color: var(--gray-md)">{{ f.lab }}</label>
+<input id="{{ f.domId }}" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ f.value }}" data-on-change="{{ f.onChange }}" style="min-height: 44px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--navy); background: var(--white)">
 </div>
 </template>
 </div>
-<span style="font-size: 12.5px; color: #1C2230">{{ r.result }}</span>
+<span style="font-size: 12.5px; color: var(--navy)">{{ r.result }}</span>
 </div>
 </template>
 </div>
-<div style="padding: 12px 14px; border-radius: 12px; background: #F3F4F7; font-size: 13px; line-height: 1.6; color: #1C2230">{{ chTotal }}</div>
+<div style="padding: 12px 14px; border-radius: 8px; background: rgba(13,27,42,.04); font-size: 13px; line-height: 1.6; color: var(--navy)">{{ chTotal }}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<button type="button" data-on-click="{{ doChCopy }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F2A44; color: #FFFFFF; font-weight: 800; font-size: 13.5px; cursor: pointer">채널 요약 복사</button>
-<span role="status" style="font-size: 13px; font-weight: 700; color: #1F2A44">{{ toast }}</span>
+<button type="button" data-on-click="{{ doChCopy }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 13.5px; cursor: pointer">채널 요약 복사</button>
+<span role="status" style="font-size: 13px; font-weight: 700; color: var(--navy)">{{ toast }}</span>
 </div>
 <template data-if="showOut">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<label for="outText3" style="font-size: 12px; font-weight: 700; color: #4A5366">{{ outLabel }}</label>
-<textarea id="outText3" readonly="readonly" value="{{ outText }}" rows="8" style="width: 100%; box-sizing: border-box; border: 1px solid #C9CDD6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: #1C2230; background: #F7F8FA; resize: vertical"></textarea>
+<label for="outText3" style="font-size: 12px; font-weight: 700; color: var(--gray-md)">{{ outLabel }}</label>
+<textarea id="outText3" readonly="readonly" value="{{ outText }}" rows="8" style="width: 100%; box-sizing: border-box; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: var(--navy); background: rgba(13,27,42,.03); resize: vertical"></textarea>
 </div>
 </template>
 </section>
@@ -384,25 +402,25 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <template data-if="isMarketing">
 <section style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-top: 3px solid #1F2A44; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">월 광고 예산</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">500만 원 (확정)</span><span style="font-size: 12px; color: #4A5366">퍼포먼스 274.5만 + 오프라인 225.5만 · 시럽인연은 퍼포먼스 50% 약 137만 · 기존 505만 원 표와 −5만 원 차이는 [확인 필요]</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">예상 가입</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">7,283명</span><span style="font-size: 12px; color: #4A5366">월 가입 목표 1만 명 대비 부족분 2,717명</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">평균 가입 CPA</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">693원</span><span style="font-size: 12px; color: #4A5366">퍼포먼스 도전 1,000원 · 1,500원 초과 시 중단</span></div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4A5366">휴면 재활성화 풀</span><span style="font-size: 24px; font-weight: 800; color: #1F2A44">17,422명</span><span style="font-size: 12px; color: #4A5366">수신동의 휴면 회원 · 광고 CSV와 481건 차이</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-top: 3px solid var(--navy); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">월 광고 예산</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">505만 원 (확정)</span><span style="font-size: 12px; color: var(--gray-md)">5,050,000원 · 퍼포먼스 2,795,000원 + 오프라인 2,255,000원 · 시럽인연은 퍼포먼스 50% 약 137만</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">예상 가입</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">7,283명</span><span style="font-size: 12px; color: var(--gray-md)">월 가입 목표 1만 명 대비 부족분 2,717명</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">평균 가입 CPA</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">693원</span><span style="font-size: 12px; color: var(--gray-md)">퍼포먼스 도전 1,000원 · 1,500원 초과 시 중단</span></div>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: var(--gray-md)">휴면 재활성화 풀</span><span style="font-size: 24px; font-weight: 800; color: var(--navy)">17,422명</span><span style="font-size: 12px; color: var(--gray-md)">수신동의 휴면 회원 · 광고 CSV와 481건 차이</span></div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">채널 그룹별 예산 · 예상 가입</h2>
-<p style="margin: 0 0 4px; font-size: 13px; color: #4A5366">마케팅 계획 v10 요약 기준. 막대는 예상 가입, 오른쪽은 예산과 CPA입니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">채널 그룹별 예산 · 예상 가입</h2>
+<p style="margin: 0 0 4px; font-size: 13px; color: var(--gray-md)">마케팅 계획 v10 요약 기준. 막대는 예상 가입, 오른쪽은 예산과 CPA입니다.</p>
 <template data-for="mixBars" data-as="b">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #E6E8ED">
-<div style="flex: 0 0 200px; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 700">{{ b.name }}</span><span style="font-size: 11.5px; color: #4A5366">{{ b.sub }}</span></div>
-<div style="flex: 1 1 200px; height: 12px; background: #E6E8ED; border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: #1F2A44"></div></div>
-<div style="flex: 0 0 150px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.join }}</span><span style="font-size: 11.5px; color: #4A5366">{{ b.sub2 }}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--gray-lt)">
+<div style="flex: 0 0 200px; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 700">{{ b.name }}</span><span style="font-size: 11.5px; color: var(--gray-md)">{{ b.sub }}</span></div>
+<div style="flex: 1 1 200px; height: 12px; background: var(--gray-lt); border-radius: 6px; overflow: hidden"><div style="height: 12px; width: {{ b.w }}; background: var(--navy)"></div></div>
+<div style="flex: 0 0 150px; text-align: right; display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 800">{{ b.join }}</span><span style="font-size: 11.5px; color: var(--gray-md)">{{ b.sub2 }}</span></div>
 </div>
 </template>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">아래 예산·가입·CPA는 기존 505만 원 표(퍼포먼스 279.5만 · 오프라인 202만 · 제휴 23.5만 → 7,283명 · CPA 693원) 값이며, 확정 예산 500만 원과 −5만 원 차이가 있어 임의로 재계산하지 않았습니다. 차이의 조정처는 [확인 필요]입니다. 부족분 2,717명은 토스 5060 모임찾기 미니앱으로 보완하는 가정입니다. 오픈 일정과 전환율이 정해지기 전에는 확정 가입으로 세지 않습니다(확인 필요). CRM 알림톡은 기충전 잔액 약 100만 원으로 운영하며, 신규 가입이 아니라 첫 결제 전환이 목적입니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">아래 예산·가입·CPA는 확정 예산 5,050,000원 기준 시트 표(퍼포먼스 2,795,000원 · 오프라인 2,255,000원 → 7,283명 · CPA 693원) 값이며, 임의로 재계산하지 않았습니다. 부족분 2,717명은 토스 5060 모임찾기 미니앱으로 보완하는 가정입니다. 오픈 일정과 전환율이 정해지기 전에는 확정 가입으로 세지 않습니다(확인 필요). CRM 알림톡은 기충전 잔액 약 100만 원으로 운영하며, 신규 가입이 아니라 첫 결제 전환이 목적입니다.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">퍼널에서 먼저 막을 곳</h2>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">퍼널에서 먼저 막을 곳</h2>
 <table class="t">
 <thead><tr><th scope="col" style="width: 28%">구간</th><th scope="col" style="width: 34%">지금 상태</th><th scope="col" style="width: 38%">목표</th></tr></thead>
 <tbody>
@@ -418,27 +436,27 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 
 <template data-if="isAction">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">실행 과제와 Gate</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">원칙은 측정하고, 새는 곳을 막고, 늘리는 순서입니다. 화요일 회의에서 점검합니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">실행 과제와 Gate</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">원칙은 측정하고, 새는 곳을 막고, 늘리는 순서입니다. 화요일 회의에서 점검합니다.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <template data-for="gateFilters" data-as="g"><button type="button" data-on-click="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="{{ g.style }}">{{ g.label }}</button></template>
 </div>
 <template data-for="gates" data-as="g">
-<div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E8ED">
+<div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-lt)">
 <span style="{{ g.prioStyle }}">{{ g.p }}</span>
 <div style="display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 14.5px; font-weight: 700">{{ g.t }} <span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #E6E8ED; color: #1F2A44">{{ g.when }}</span></span>
-<span style="font-size: 13px; color: #4A5366; line-height: 1.6">완료 기준: <b style="color: #1C2230">{{ g.gate }}</b></span>
-<span style="font-size: 13px; color: #4A5366; line-height: 1.6">연결 KPI: {{ g.kpi }} · 담당: {{ g.owner }} · 지연 시: {{ g.delay }}</span>
+<span style="font-size: 14.5px; font-weight: 700">{{ g.t }} <span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--gray-lt); color: var(--navy)">{{ g.when }}</span></span>
+<span style="font-size: 13px; color: var(--gray-md); line-height: 1.6">완료 기준: <b style="color: var(--navy)">{{ g.gate }}</b></span>
+<span style="font-size: 13px; color: var(--gray-md); line-height: 1.6">연결 KPI: {{ g.kpi }} · 담당: {{ g.owner }} · 지연 시: {{ g.delay }}</span>
 </div>
 </div>
 </template>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">GA4 전환 이벤트 6종</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">전부 원장 대사율 98%가 목표입니다. 웹과 앱을 단순 합산하지 않습니다.</p>
+<div style="flex: 1 1 420px; background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">GA4 전환 이벤트 6종</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">전부 원장 대사율 98%가 목표입니다. 웹과 앱을 단순 합산하지 않습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 38%">이벤트</th><th scope="col" style="width: 62%">정의</th></tr></thead>
 <tbody>
@@ -451,9 +469,9 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </tbody>
 </table>
 </div>
-<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">안전 가드레일</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">매출이 늘어도 아래 지표는 악화 0건을 유지합니다.</p>
+<div style="flex: 1 1 420px; background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">안전 가드레일</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">매출이 늘어도 아래 지표는 악화 0건을 유지합니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 32%">항목</th><th scope="col" style="width: 68%">기준</th></tr></thead>
 <tbody>
@@ -463,12 +481,12 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td>외부 보고</td><td>개인정보·급여 상세·미확정 재원은 투자사 보고에서 제외</td></tr>
 </tbody>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366">여보세요 AI 1차 실증은 2026.11.25~12.01, 14명 · 통화 74건 · 111분 2초입니다 [확인 필요].</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md)">여보세요 AI 1차 실증은 2026.11.25~12.01, 14명 · 통화 74건 · 111분 2초입니다 [확인 필요].</p>
 </div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">개발 연계 · 우종선</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">새로 만들지 않고 기존 자산을 먼저 실측해 연결합니다. 시럽인연 어드민, 통합 앱 DB와 결제 원장, GA4, 여보세요 AI 로그가 대상입니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">개발 연계 · 우종선</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">새로 만들지 않고 기존 자산을 먼저 실측해 연결합니다. 시럽인연 어드민, 통합 앱 DB와 결제 원장, GA4, 여보세요 AI 로그가 대상입니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 18%">단계</th><th scope="col" style="width: 34%">과업</th><th scope="col" style="width: 34%">산출물</th><th scope="col" style="width: 14%">일정</th></tr></thead>
 <tbody>
@@ -479,9 +497,9 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </tbody>
 </table>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">Slack 실측 · 운영 위험 (2026-12-14 22:57~23:10)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">시놀 전용 Slack(sinor88, T077FUC02F9)을 읽기 전용으로 확인한 내용입니다. 무료 플랜이라 2026-09-15 이전 대화는 잠겨 있어 그 앞의 이력은 확인하지 못했습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">Slack 실측 · 운영 위험 (2026-12-14 22:57~23:10)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">시놀 전용 Slack(sinor88, T077FUC02F9)을 읽기 전용으로 확인한 내용입니다. 무료 플랜이라 2026-09-15 이전 대화는 잠겨 있어 그 앞의 이력은 확인하지 못했습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 22%">항목</th><th scope="col" style="width: 50%">확인된 내용</th><th scope="col" style="width: 28%">조치 · 담당</th></tr></thead>
 <tbody>
@@ -496,15 +514,15 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </tbody>
 </table>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">확인 필요 목록</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366">정해지기 전에는 외부 문서에 확정 수치로 쓰지 않습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">확인 필요 목록</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md)">정해지기 전에는 외부 문서에 확정 수치로 쓰지 않습니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 30%">항목</th><th scope="col" style="width: 38%">현재 값</th><th scope="col" style="width: 32%">확인할 것</th></tr></thead>
 <tbody>
 <tr><td><b>누적 가입 11만+ 표기</b></td><td>집계값 108,124건과 기준일 차이</td><td>기준일과 표기 통일</td></tr>
-<tr><td><b>2월 이후 월 광고 예산·가입 목표</b></td><td>1월 시작값(500만 원 확정·1만 명) 유지 가정</td><td>월별 예산 확정</td></tr>
-<tr><td><b>퍼포먼스 마케팅·CRM 비용 범위</b></td><td>월 800만~1,100만 원과 확정 광고 집행 500만 원의 차이</td><td>두 항목의 범위 구분</td></tr>
+<tr><td><b>2월 이후 월 광고 예산·가입 목표</b></td><td>1월 시작값(505만 원 확정·1만 명) 유지 가정</td><td>월별 예산 확정</td></tr>
+<tr><td><b>퍼포먼스 마케팅·CRM 비용 범위</b></td><td>월 800만~1,100만 원과 확정 광고 집행 505만 원의 차이</td><td>두 항목의 범위 구분</td></tr>
 <tr><td><b>시럽인연 Q3 월 계약 목표</b></td><td>비어 있음 (Q1 8건 · Q2 12건 · Q4 18건)</td><td>Q3 목표 건수</td></tr>
 <tr><td><b>첫 결제 CAC 2027 목표</b></td><td>기준선 1.67만 원만 있음</td><td>Q1 기준선 확보 후 확정</td></tr>
 <tr><td><b>30일 활성 기준선</b></td><td>2,792명과 3,019명 두 값</td><td>모수 정의 통일</td></tr>
@@ -513,7 +531,7 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td><b>TIPS 연차 배분</b></td><td>5억 원 2년 분할 (2027년분 2.5억 가정)</td><td>협약서상 연차 금액</td></tr>
 <tr><td><b>Pre-A 잔여 0.5억 원</b></td><td>IR 총 3억 원 중 2.5억 원 수령 (선투자 1억 원 포함)</td><td>잔여 납입 시기</td></tr>
 <tr><td><b>경고 기준</b></td><td>달성률 90% · 예산 110% · 평균 CPA 1,000원 · CAC 1.67만 원</td><td>회의에서 확정</td></tr>
-<tr><td><b>월 예산 500 vs 505</b></td><td>확정 500만 원(퍼포먼스 274.5만 + 오프라인 225.5만) · 기존 표 505만 원(퍼포먼스 279.5만·오프라인 202만·제휴 23.5만)</td><td>−5만 원 조정처(후보: S배너 55→50만 원) · 12/15 확정</td></tr>
+<tr><td><b>월 마케팅 예산</b></td><td>5,050,000원 확정 (퍼포먼스 2,795,000원 + 오프라인 2,255,000원)</td><td>확정 완료 · 2026-12-15</td></tr>
 <tr><td><b>강의 총 장수</b></td><td>45장(22장 정본) / 47장(24쪽 기준) / 50장(27장 기준)</td><td>45장으로 표기 통일</td></tr>
 <tr><td><b>3강 대표 PDF</b></td><td>12/14 17:00 예약이 실행되지 않음 · 발송·임시보관 0건. 수정본 PDF 2종은 실제 2쪽 요약문</td><td>발송 여부·시점 결정 (평일 09~18시·사전 확인)</td></tr>
 <tr><td><b>1/8 단체미팅 참가비</b></td><td>노션 145,000원 / Slack 99,000원(연말 299,000원 목표)</td><td>한 값으로 확정 후 모집 페이지 게시</td></tr>
@@ -537,123 +555,123 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 </template>
 
 <template data-if="isInvestor">
-<section style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">투자사 월간보고 양식</h2>
-<span style="font-size: 13px; color: #4A5366">검증된 원장 값만 입력합니다. 조달 재원(투자 금액·납입·투자사 이름)과 개인정보는 넣지 않습니다. 서버판 엑셀 내보내기는 내부 전체본 · 투자사 표준 보고팩 · 투자사 양식 매핑 3종입니다.</span>
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">투자사 월간보고 양식</h2>
+<span style="font-size: 13px; color: var(--gray-md)">검증된 원장 값만 입력합니다. 조달 재원(투자 금액·납입·투자사 이름)과 개인정보는 넣지 않습니다. 서버판 엑셀 내보내기는 내부 전체본 · 투자사 표준 보고팩 · 투자사 양식 매핑 3종입니다.</span>
 </div>
 <div style="display: flex; gap: 6px; align-items: center">
-<label for="invMonth" style="font-size: 12px; color: #4A5366">보고 월</label>
-<select id="invMonth" value="{{ invMonthVal }}" data-on-change="{{ onInvMonth }}" style="height: 44px; min-width: 140px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: #1C2230; background: #FFFFFF">
+<label for="invMonth" style="font-size: 12px; color: var(--gray-md)">보고 월</label>
+<select id="invMonth" value="{{ invMonthVal }}" data-on-change="{{ onInvMonth }}" style="height: 44px; min-width: 140px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 700; color: var(--navy); background: var(--white)">
 <template data-for="invMonths" data-as="o"><option value="{{ o.v }}">{{ o.label }}</option></template>
 </select>
 </div>
 </div>
-<div style="overflow-x: auto; border: 1px solid #D9DCE3; border-radius: 10px">
+<div style="overflow-x: auto; border: 1px solid var(--gray-lt); border-radius: 10px">
 <table class="t">
 <thead><tr><th scope="col" style="width: 18%">보고 항목</th><th scope="col" style="width: 18%">기준선</th><th scope="col" style="width: 14%">전월 실적</th><th scope="col" style="width: 18%">당월 실적 입력</th><th scope="col" style="width: 12%">전월 대비</th><th scope="col" style="width: 20%">주간 입력 합계(참고)</th></tr></thead>
 <tbody>
 <template data-for="invRows" data-as="i">
 <tr>
-<td><b>{{ i.name }}</b><br><span style="font-size: 11.5px; color: #4A5366">{{ i.en }}</span></td>
+<td><b>{{ i.name }}</b><br><span style="font-size: 11.5px; color: var(--gray-md)">{{ i.en }}</span></td>
 <td>{{ i.base }}</td>
 <td>{{ i.prev }}</td>
-<td><template data-if="i.isInput"><input aria-label="{{ i.name }} 당월 실적" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ i.value }}" data-on-change="{{ i.onChange }}" style="width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid #C9CDD6; border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; color: #1C2230; background: #FFFFFF"></template><template data-if="i.isCalc"><span style="font-weight: 700">{{ i.calc }}</span></template></td>
+<td><template data-if="i.isInput"><input aria-label="{{ i.name }} 당월 실적" type="number" min="0" inputmode="numeric" placeholder="입력 대기" value="{{ i.value }}" data-on-change="{{ i.onChange }}" style="width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--navy); background: var(--white)"></template><template data-if="i.isCalc"><span style="font-weight: 700">{{ i.calc }}</span></template></td>
 <td>{{ i.mom }}</td>
-<td style="font-size: 12px; color: #4A5366">{{ i.ref }}</td>
+<td style="font-size: 12px; color: var(--gray-md)">{{ i.ref }}</td>
 </tr>
 </template>
 </tbody>
 </table>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<button type="button" data-on-click="{{ doInvCsv }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F2A44; color: #FFFFFF; font-weight: 800; font-size: 13.5px; cursor: pointer">이 달 보고 CSV 내려받기</button>
-<button type="button" data-on-click="{{ doInvCopy }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #C9CDD6; border-radius: 10px; background: #FFFFFF; color: #1C2230; font-weight: 800; font-size: 13.5px; cursor: pointer">월간보고 요약 복사</button>
-<span role="status" style="font-size: 13px; font-weight: 700; color: #1F2A44">{{ toast }}</span>
+<button type="button" data-on-click="{{ doInvCsv }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 800; font-size: 13.5px; cursor: pointer">이 달 보고 CSV 내려받기</button>
+<button type="button" data-on-click="{{ doInvCopy }}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--gray-lt); border-radius: 10px; background: var(--white); color: var(--navy); font-weight: 800; font-size: 13.5px; cursor: pointer">월간보고 요약 복사</button>
+<span role="status" style="font-size: 13px; font-weight: 700; color: var(--navy)">{{ toast }}</span>
 </div>
 <template data-if="showOut">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<label for="outText2" style="font-size: 12px; font-weight: 700; color: #4A5366">{{ outLabel }}</label>
-<textarea id="outText2" readonly="readonly" value="{{ outText }}" rows="8" style="width: 100%; box-sizing: border-box; border: 1px solid #C9CDD6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: #1C2230; background: #F7F8FA; resize: vertical"></textarea>
+<label for="outText2" style="font-size: 12px; font-weight: 700; color: var(--gray-md)">{{ outLabel }}</label>
+<textarea id="outText2" readonly="readonly" value="{{ outText }}" rows="8" style="width: 100%; box-sizing: border-box; border: 1px solid var(--gray-lt); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; color: var(--navy); background: rgba(13,27,42,.03); resize: vertical"></textarea>
 </div>
 </template>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">주간 입력 합계는 주 종료일(일요일)이 그 달에 속한 주차만 더한 참고값입니다. 보고에는 월 원장 확정값을 씁니다. 반복매출 비중과 첫 결제 CAC는 입력값으로 자동 계산합니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">주간 입력 합계는 주 종료일(일요일)이 그 달에 속한 주차만 더한 참고값입니다. 보고에는 월 원장 확정값을 씁니다. 반복매출 비중과 첫 결제 CAC는 입력값으로 자동 계산합니다.</p>
 </section>
 </template>
 
 <template data-if="isReview">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">원칙 1 · 자동 수집 현황</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">실무자가 숫자를 옮기지 않도록, 아래 원천에서 자동으로 가져와 표시합니다. 연동 전에는 「자동 수집 대기」로 두고 숫자를 지어내지 않습니다. 수동 입력은 자동 원천이 없는 값에만 예외로 허용합니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">원칙 1 · 자동 수집 현황</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">실무자가 숫자를 옮기지 않도록, 아래 원천에서 자동으로 가져와 표시합니다. 연동 전에는 「자동 수집 대기」로 두고 숫자를 지어내지 않습니다. 수동 입력은 자동 원천이 없는 값에만 예외로 허용합니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 18%">원천</th><th scope="col" style="width: 34%">가져오는 데이터</th><th scope="col" style="width: 34%">수집 방식 · 주기</th><th scope="col" style="width: 14%">상태</th></tr></thead>
 <tbody>
-<template data-for="srcRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">{{ r.src }}</th><td>{{ r.what }}</td><td>{{ r.how }}</td><td>{{ r.st }}</td></tr></template>
+<template data-for="srcRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">{{ r.src }}</th><td>{{ r.what }}</td><td>{{ r.how }}</td><td>{{ r.st }}</td></tr></template>
 </tbody>
 </table>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">원칙 2 · 목표 대비 성과 분석 (주간회의)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">달성률 100% 이상은 「잘된 점」으로, 이유(기여 채널 · 캠페인 · 행사)를 함께 적습니다. 90% 미만은 퍼널 단계별 하락, 채널 CPA, 일정 지연 순으로 원인을 찾고 개선점을 도출해 「스케줄 · R&amp;R」 탭의 할 일로 넘깁니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">원칙 2 · 목표 대비 성과 분석 (주간회의)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">달성률 100% 이상은 「잘된 점」으로, 이유(기여 채널 · 캠페인 · 행사)를 함께 적습니다. 90% 미만은 퍼널 단계별 하락, 채널 CPA, 일정 지연 순으로 원인을 찾고 개선점을 도출해 「스케줄 · R&amp;R」 탭의 할 일로 넘깁니다.</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 18%">지표</th><th scope="col" style="width: 15%">목표</th><th scope="col" style="width: 18%">실적</th><th scope="col" style="width: 10%">달성률</th><th scope="col" style="width: 10%">판단</th><th scope="col" style="width: 29%">기준</th></tr></thead>
 <tbody>
-<template data-for="kpiRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">{{ r.k }}</th><td>{{ r.goal }}</td><td>{{ r.act }}</td><td>{{ r.rate }}</td><td>{{ r.judge }}</td><td>{{ r.note }}</td></tr></template>
+<template data-for="kpiRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">{{ r.k }}</th><td>{{ r.goal }}</td><td>{{ r.act }}</td><td>{{ r.rate }}</td><td>{{ r.judge }}</td><td>{{ r.note }}</td></tr></template>
 </tbody>
 </table>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<div style="flex: 1 1 280px; padding: 12px 14px; border-radius: 12px; background: #F3F4F7"><b style="color: #1F2A44">잘된 점과 이유</b><p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">실적 연동 후 자동 작성. 예: 「가입 112% · 카카오 채널 CPA 520원으로 기여」 형식.</p></div>
-<div style="flex: 1 1 280px; padding: 12px 14px; border-radius: 12px; background: #F3F4F7"><b style="color: #1F2A44">미달 원인 · 개선점</b><p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">실적 연동 후 자동 작성. 예: 「계약 50% · 상담 → 계약 전환 하락 → 상담 후 48시간 내 2차 연락」 형식.</p></div>
+<div style="flex: 1 1 280px; padding: 12px 14px; border-radius: 8px; background: rgba(13,27,42,.04)"><b style="color: var(--navy)">잘된 점과 이유</b><p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">실적 연동 후 자동 작성. 예: 「가입 112% · 카카오 채널 CPA 520원으로 기여」 형식.</p></div>
+<div style="flex: 1 1 280px; padding: 12px 14px; border-radius: 8px; background: rgba(13,27,42,.04)"><b style="color: var(--navy)">미달 원인 · 개선점</b><p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">실적 연동 후 자동 작성. 예: 「계약 50% · 상담 → 계약 전환 하락 → 상담 후 48시간 내 2차 연락」 형식.</p></div>
 </div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">목표 · 실측 차트</h2>
-<h3 style="margin: 0; font-size: 15px; color: #1F2A44">월별 목표 KPI · 매출 목표와 비용 예산</h3>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">사업계획서 v10 기준선 그대로입니다. 네이비 막대는 매출 목표, 빗금 회색 막대는 비용 예산(관리용 가정)입니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">목표 · 실측 차트</h2>
+<h3 style="margin: 0; font-size: 15px; color: var(--navy)">월별 목표 KPI · 매출 목표와 비용 예산</h3>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">사업계획서 v10 기준선 그대로입니다. 네이비 막대는 매출 목표, 빗금 회색 막대는 비용 예산(관리용 가정)입니다.</p>
 <div style="overflow-x: auto"><div style="display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: 6px; align-items: end; height: 210px; min-width: 600px">
 <template data-for="mChart" data-as="c">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end">
-<span style="font-size: 10.5px; font-weight: 700; color: #1C2230">{{ c.revLab }}</span>
+<span style="font-size: 10.5px; font-weight: 700; color: var(--navy)">{{ c.revLab }}</span>
 <div style="display: flex; gap: 3px; align-items: flex-end; height: 150px">
-<div title="{{ c.revTip }}" style="width: 14px; height: {{ c.revH }}; background: #1F2A44; border-radius: 4px 4px 0 0"></div>
-<div title="{{ c.costTip }}" style="width: 14px; height: {{ c.costH }}; background: repeating-linear-gradient(45deg, #B8BFCC 0 3px, #E6E8ED 3px 6px); border: 1px solid #8E9DBC; border-bottom: 0; border-radius: 4px 4px 0 0"></div>
+<div title="{{ c.revTip }}" style="width: 14px; height: {{ c.revH }}; background: var(--navy); border-radius: 4px 4px 0 0"></div>
+<div title="{{ c.costTip }}" style="width: 14px; height: {{ c.costH }}; background: repeating-linear-gradient(45deg, var(--gray-lt) 0 3px, var(--gray-lt) 3px 6px); border: 1px solid var(--gray-md); border-bottom: 0; border-radius: 4px 4px 0 0"></div>
 </div>
 <span style="font-size: 12px; font-weight: 800">{{ c.name }}</span>
 </div>
 </template>
 </div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #4A5366"><span><span style="display: inline-block; width: 12px; height: 12px; background: #1F2A44; vertical-align: -2px"></span> 매출 목표</span><span><span style="display: inline-block; width: 12px; height: 12px; background: repeating-linear-gradient(45deg, #B8BFCC 0 3px, #E6E8ED 3px 6px); border: 1px solid #8E9DBC; vertical-align: -2px"></span> 비용 예산</span><span>연 매출 {{ mChartTotal }} · 연 비용 {{ mChartCost }}</span></div>
-<h3 style="margin: 4px 0 0; font-size: 15px; color: #1F2A44">지면별 이탈률 비교 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid #1F2A44; border-radius: 999px">[확인 필요]</span></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">낮을수록 고객이 머무는 지면입니다. 출처: 내부 정리 자료(20261212). 측정 기간과 산식은 원 데이터로 확인 전입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--gray-md)"><span><span style="display: inline-block; width: 12px; height: 12px; background: var(--navy); vertical-align: -2px"></span> 매출 목표</span><span><span style="display: inline-block; width: 12px; height: 12px; background: repeating-linear-gradient(45deg, var(--gray-lt) 0 3px, var(--gray-lt) 3px 6px); border: 1px solid var(--gray-md); vertical-align: -2px"></span> 비용 예산</span><span>연 매출 {{ mChartTotal }} · 연 비용 {{ mChartCost }}</span></div>
+<h3 style="margin: 4px 0 0; font-size: 15px; color: var(--navy)">지면별 이탈률 비교 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid var(--navy); border-radius: 20px">[확인 필요]</span></h3>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">낮을수록 고객이 머무는 지면입니다. 출처: 내부 정리 자료(20261212). 측정 기간과 산식은 원 데이터로 확인 전입니다.</p>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <template data-for="churnRows" data-as="r">
 <div style="display: grid; grid-template-columns: minmax(120px, 34%) 1fr 56px; gap: 10px; align-items: center">
-<span style="font-size: 13px; font-weight: 700; color: #1C2230">{{ r.name }}</span>
-<div style="height: 18px; background: #F3F4F7; border-radius: 6px; overflow: hidden"><div style="height: 18px; width: {{ r.w }}; {{ r.fill }}"></div></div>
+<span style="font-size: 13px; font-weight: 700; color: var(--navy)">{{ r.name }}</span>
+<div style="height: 18px; background: rgba(13,27,42,.04); border-radius: 6px; overflow: hidden"><div style="height: 18px; width: {{ r.w }}; {{ r.fill }}"></div></div>
 <span style="font-size: 13px; font-weight: 800; text-align: right">{{ r.v }}</span>
 </div>
 </template>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #4A5366"><span><span style="display: inline-block; width: 12px; height: 12px; background: #1F2A44; vertical-align: -2px"></span> 버티는 지면</span><span><span style="display: inline-block; width: 12px; height: 12px; background: repeating-linear-gradient(45deg, #4A5366 0 3px, #C6CEDD 3px 6px); vertical-align: -2px"></span> 무너지는 지면 (수리 우선)</span></div>
-<h3 style="margin: 4px 0 0; font-size: 15px; color: #1F2A44">고객 수용 한계선 3단계 목표 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid #1F2A44; border-radius: 999px">[확인 필요]</span></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">목표치입니다. 출처: 내부 정리 자료(20261212). 함께 정리된 21일 관계 지속률 23% → 40%도 확인 전 수치입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--gray-md)"><span><span style="display: inline-block; width: 12px; height: 12px; background: var(--navy); vertical-align: -2px"></span> 버티는 지면</span><span><span style="display: inline-block; width: 12px; height: 12px; background: repeating-linear-gradient(45deg, var(--gray-md) 0 3px, var(--gray-lt) 3px 6px); vertical-align: -2px"></span> 무너지는 지면 (수리 우선)</span></div>
+<h3 style="margin: 4px 0 0; font-size: 15px; color: var(--navy)">고객 수용 한계선 3단계 목표 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid var(--navy); border-radius: 20px">[확인 필요]</span></h3>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">목표치입니다. 출처: 내부 정리 자료(20261212). 함께 정리된 21일 관계 지속률 23% → 40%도 확인 전 수치입니다.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
 <template data-for="ccSteps" data-as="t">
-<div style="padding: 12px 14px; border: 2px solid #1F2A44; border-radius: 12px; background: {{ t.bg }}; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 12px; font-weight: 800; color: #4A5366">{{ t.step }}</span>
-<span style="font-size: 22px; font-weight: 800; color: #1F2A44">{{ t.mult }}</span>
-<div style="height: 10px; background: #E6E8ED; border-radius: 6px; overflow: hidden"><div style="height: 10px; width: {{ t.w }}; background: #1F2A44"></div></div>
-<span style="font-size: 12.5px; color: #4A5366; line-height: 1.5">{{ t.how }}</span>
+<div style="padding: 12px 14px; border: 2px solid var(--navy); border-radius: 8px; background: {{ t.bg }}; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--gray-md)">{{ t.step }}</span>
+<span style="font-size: 22px; font-weight: 800; color: var(--navy)">{{ t.mult }}</span>
+<div style="height: 10px; background: var(--gray-lt); border-radius: 6px; overflow: hidden"><div style="height: 10px; width: {{ t.w }}; background: var(--navy)"></div></div>
+<span style="font-size: 12.5px; color: var(--gray-md); line-height: 1.5">{{ t.how }}</span>
 </div>
 </template>
 </div>
-<h3 style="margin: 4px 0 0; font-size: 15px; color: #1F2A44">AI 전화 1차 실증 · 통화 실행가능성 검증 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid #1F2A44; border-radius: 999px">[확인 필요]</span></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">전화가 실제로 연결되고 대화가 이어지는지만 본 결과이며, 선별 정확도나 효과를 뜻하지 않습니다. 출처: 여보세요 AI 전화 1차 운영 결과 리포트(2026-12-01, Notion) · 테스트 통화 41/74건 = 55.4%. 12/15 주간회의 전까지 [확인 필요]로 둡니다.</p>
+<h3 style="margin: 4px 0 0; font-size: 15px; color: var(--navy)">AI 전화 1차 실증 · 통화 실행가능성 검증 <span style="font-size: 12px; font-weight: 800; padding: 2px 8px; border: 1px solid var(--navy); border-radius: 20px">[확인 필요]</span></h3>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">전화가 실제로 연결되고 대화가 이어지는지만 본 결과이며, 선별 정확도나 효과를 뜻하지 않습니다. 출처: 여보세요 AI 전화 1차 운영 결과 리포트(2026-12-01, Notion) · 테스트 통화 41/74건 = 55.4%. 12/15 주간회의 전까지 [확인 필요]로 둡니다.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px">
 <template data-for="feasRows" data-as="f">
-<div style="padding: 10px 12px; border-radius: 12px; background: #F3F4F7; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4A5366">{{ f.k }}</span><span style="font-size: 18px; font-weight: 800; color: #1F2A44">{{ f.v }}</span></div>
+<div style="padding: 10px 12px; border-radius: 8px; background: rgba(13,27,42,.04); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: var(--gray-md)">{{ f.k }}</span><span style="font-size: 18px; font-weight: 800; color: var(--navy)">{{ f.v }}</span></div>
 </template>
 </div>
 </div>
@@ -662,23 +680,23 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 
 <template data-if="isPlan">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">원칙 3 · 이번 주 할 일과 R&amp;R</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">12/15(화) 13:30 주간회의와 2026-12-15 00:10 기준 문서(노션 워크스페이스 분석 · 노션 주간업무 운영방안 · 슬랙 분석 · 종합분석 · 원장 #161)에서 확인된 실제 할 일입니다. 노션 「주간 업무」 정비 항목(상태 6종·중복 옵션·이번 주 입력)도 함께 넣었습니다. 담당을 고르면 「내 할 일」만 보입니다. 날짜나 값이 정해지지 않은 항목은 [확인 필요]로 두었습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">원칙 3 · 이번 주 할 일과 R&amp;R</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">12/15(화) 13:30 주간회의와 2026-12-15 00:10 기준 문서(노션 워크스페이스 분석 · 노션 주간업무 운영방안 · 슬랙 분석 · 종합분석 · 원장 #161)에서 확인된 실제 할 일입니다. 노션 「주간 업무」 정비 항목(상태 6종·중복 옵션·이번 주 입력)도 함께 넣었습니다. 담당을 고르면 「내 할 일」만 보입니다. 날짜나 값이 정해지지 않은 항목은 [확인 필요]로 두었습니다.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <template data-for="roleFilters" data-as="g"><button type="button" data-on-click="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="{{ g.style }}">{{ g.label }}</button></template>
 </div>
-<p style="margin: 0; font-size: 14px; font-weight: 800; color: #1F2A44">{{ myCount }}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 800; color: var(--navy)">{{ myCount }}</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 22%">담당</th><th scope="col" style="width: 40%">할 일</th><th scope="col" style="width: 12%">기한</th><th scope="col" style="width: 10%">상태</th><th scope="col" style="width: 16%">출처</th></tr></thead>
 <tbody>
-<template data-for="planRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">{{ r.who }}</th><td>{{ r.t }}</td><td>{{ r.due }}</td><td>{{ r.st }}</td><td>{{ r.from }}</td></tr></template>
+<template data-for="planRows" data-as="r"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">{{ r.who }}</th><td>{{ r.t }}</td><td>{{ r.due }}</td><td>{{ r.st }}</td><td>{{ r.from }}</td></tr></template>
 </tbody>
 </table>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">일정 · 마감 (노션 팀 캘린더 · 슬랙 실상, 2026-12-15 00:10)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">오늘(12/15)부터 12/31까지 확정된 일정과 마감입니다. 사무실은 두 곳입니다 — 본사(서울핀테크랩 위워크 여의도점 8층, 주간회의 SFL 05 C·20B)와 시청점(SKT Startup Lab 스파크랩플러스 시청점 20층 2011호).</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">일정 · 마감 (노션 팀 캘린더 · 슬랙 실상, 2026-12-15 00:10)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">오늘(12/15)부터 12/31까지 확정된 일정과 마감입니다. 사무실은 두 곳입니다 — 본사(서울핀테크랩 위워크 여의도점 8층, 주간회의 SFL 05 C·20B)와 시청점(SKT Startup Lab 스파크랩플러스 시청점 20층 2011호).</p>
 <table class="t">
 <thead><tr><th scope="col" style="width: 13%">날짜 · 시간</th><th scope="col" style="width: 51%">일정</th><th scope="col" style="width: 20%">담당 · 장소</th><th scope="col" style="width: 16%">출처 · 상태</th></tr></thead>
 <tbody>
@@ -703,40 +721,40 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 <tr><td>[확인 필요]</td><td>시놀워크(2027 하반기) 프로젝트 — 노션 상태가 '삭제'로 표시되어 계속/정리 결정 필요</td><td>김민지 대표</td><td>노션 4장</td></tr>
 </tbody>
 </table>
-<p style="margin: 0; font-size: 12.5px; color: #4A5366; line-height: 1.6">노션 실무 참고: 김연재 부사장 개인 업무 페이지는 템플릿만 있고 비어 있으며 연차 대장에도 행이 없습니다(입사일 확정 후 추가). TIPS 전용 페이지는 노션에 없습니다. ☎️ 비품관리·★계정 정보에 휴대폰·계정·비밀번호가 그대로 적혀 있어 이 화면에는 옮기지 않았습니다.</p>
+<p style="margin: 0; font-size: 12.5px; color: var(--gray-md); line-height: 1.6">노션 실무 참고: 김연재 부사장 개인 업무 페이지는 템플릿만 있고 비어 있으며 연차 대장에도 행이 없습니다(입사일 확정 후 추가). TIPS 전용 페이지는 노션에 없습니다. 비품관리·계정 정보에 휴대폰·계정·비밀번호가 그대로 적혀 있어 이 화면에는 옮기지 않았습니다.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">스케줄 간트 · 2026-12-12 ~ 12-31 (실제 일정)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">아래 간트는 지금 진행 중인 실제 일정입니다. 기준 2026-12-15 00:10 (KST) · 출처 노션 팀 캘린더, 슬랙 22:57 실상, 시놀 작업 원장 #158. 위 담당 버튼을 고르면 그 담당 일정과 전원 일정만 보입니다. 날짜가 없는 항목은 지어내지 않고 아래 「날짜 확인 필요」에 둡니다.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 800; color: #1F2A44">{{ ganttCount }}</p>
-<div style="overflow-x: auto; border: 1px solid #E6E8ED; border-radius: 12px">
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">스케줄 간트 · 2026-12-12 ~ 12-31 (실제 일정)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">아래 간트는 지금 진행 중인 실제 일정입니다. 기준 2026-12-15 00:10 (KST) · 출처 노션 팀 캘린더, 슬랙 22:57 실상, 시놀 작업 원장 #158. 위 담당 버튼을 고르면 그 담당 일정과 전원 일정만 보입니다. 날짜가 없는 항목은 지어내지 않고 아래 「날짜 확인 필요」에 둡니다.</p>
+<p style="margin: 0; font-size: 14px; font-weight: 800; color: var(--navy)">{{ ganttCount }}</p>
+<div style="overflow-x: auto; border: 1px solid var(--gray-lt); border-radius: 8px">
 <div style="min-width: 1080px; display: flex; flex-direction: column">
-<div style="display: grid; grid-template-columns: 250px 130px 118px 118px 70px 1fr; align-items: end; background: #F3F4F7; border-bottom: 1px solid #D9DCE3; font-size: 12px; font-weight: 700; color: #4A5366">
+<div style="display: grid; grid-template-columns: 250px 130px 118px 118px 70px 1fr; align-items: end; background: rgba(13,27,42,.04); border-bottom: 1px solid var(--gray-lt); font-size: 12px; font-weight: 700; color: var(--gray-md)">
 <span style="padding: 9px 10px">항목</span><span style="padding: 9px 10px">담당</span><span style="padding: 9px 10px">시작</span><span style="padding: 9px 10px">마감</span><span style="padding: 9px 10px">상태</span>
 <div style="display: grid; grid-template-columns: repeat(20, 1fr); padding: 4px 0">
 <template data-for="ganttDays" data-as="d"><span style="{{ d.style }}">{{ d.top }}<br>{{ d.wd }}</span></template>
 </div>
 </div>
 <template data-for="ganttRows" data-as="g">
-<div style="display: grid; grid-template-columns: 250px 130px 118px 118px 70px 1fr; align-items: stretch; border-bottom: 1px solid #E6E8ED; font-size: 13px; color: #1C2230">
-<span style="padding: 9px 10px; font-weight: 700; line-height: 1.45">{{ g.t }}<br><span style="font-size: 12px; font-weight: 400; color: #4A5366">{{ g.from }}</span></span>
+<div style="display: grid; grid-template-columns: 250px 130px 118px 118px 70px 1fr; align-items: stretch; border-bottom: 1px solid var(--gray-lt); font-size: 13px; color: var(--navy)">
+<span style="padding: 9px 10px; font-weight: 700; line-height: 1.45">{{ g.t }}<br><span style="font-size: 12px; font-weight: 400; color: var(--gray-md)">{{ g.from }}</span></span>
 <span style="padding: 9px 10px; line-height: 1.45">{{ g.who }}</span>
 <span style="padding: 9px 10px; line-height: 1.45">{{ g.start }}</span>
 <span style="padding: 9px 10px; line-height: 1.45">{{ g.end }}</span>
 <span style="padding: 9px 10px"><span style="{{ g.stStyle }}">{{ g.st }}</span></span>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(20, 1fr); align-items: center; background-image: linear-gradient(to right, #E6E8ED 1px, transparent 1px); background-size: 5% 100%">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(20, 1fr); align-items: center; background-image: linear-gradient(to right, var(--gray-lt) 1px, transparent 1px); background-size: 5% 100%">
 <template data-for="g.segs" data-as="b"><span style="{{ b.style }}"></span></template>
 </div>
 </div>
 </template>
 </div>
 </div>
-<p style="margin: 0; font-size: 12px; color: #4A5366; line-height: 1.6">막대: 진한 네이비 = 완료 · 가운데 네이비 = 진행 · 연한 네이비 = 예정 · 2px 네이비 테두리 = 대기 · 미완 · 확인 대기 · 요청 전. 굵은 날짜 = 화요일 주간회의, 네이비 테두리 날짜 = 기준일(12/15). 확정된 일정은 진행자 확인 뒤 구글 캘린더에 넣습니다(캘린더 계정 확인 전이라 아직 넣지 않음).</p>
-<h3 style="margin: 4px 0 0; font-size: 15px; color: #1F2A44">날짜 확인 필요 ({{ tbdCount }}건)</h3>
+<p style="margin: 0; font-size: 12px; color: var(--gray-md); line-height: 1.6">막대: 진한 네이비 = 완료 · 가운데 네이비 = 진행 · 연한 네이비 = 예정 · 2px 네이비 테두리 = 대기 · 미완 · 확인 대기 · 요청 전. 굵은 날짜 = 화요일 주간회의, 네이비 테두리 날짜 = 기준일(12/15). 확정된 일정은 진행자 확인 뒤 구글 캘린더에 넣습니다(캘린더 계정 확인 전이라 아직 넣지 않음).</p>
+<h3 style="margin: 4px 0 0; font-size: 15px; color: var(--navy)">날짜 확인 필요 ({{ tbdCount }}건)</h3>
 <table class="t">
 <thead><tr><th scope="col" style="width: 46%">항목</th><th scope="col" style="width: 18%">담당</th><th scope="col" style="width: 16%">날짜</th><th scope="col" style="width: 20%">출처</th></tr></thead>
 <tbody>
-<template data-for="tbdRows" data-as="u"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: #1C2230; border-bottom: 1px solid #E6E8ED">{{ u.t }}</th><td>{{ u.who }}</td><td>{{ u.when }}</td><td>{{ u.from }}</td></tr></template>
+<template data-for="tbdRows" data-as="u"><tr><th scope="row" style="text-align: left; padding: 9px 10px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--gray-lt)">{{ u.t }}</th><td>{{ u.who }}</td><td>{{ u.when }}</td><td>{{ u.from }}</td></tr></template>
 </tbody>
 </table>
 </div>
@@ -745,27 +763,27 @@ input[type=number]:focus,select:focus,textarea:focus,button:focus-visible{outlin
 
 <template data-if="isDecide">
 <section style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #D9DCE3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 17px; color: #1F2A44">원칙 4 · 의사결정 · 실행 보드 (경영자 뷰)</h2>
-<p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">결정이 끝나면 스케줄이 생기고, 진척도를 실시간으로 봅니다. 아래 항목은 2026-12-15 00:10 기준 실제 미결 사항과 병목입니다(예시 아님). 이 화면의 변경은 회의 중 정리용이라 저장되지 않습니다.</p>
+<div style="background: var(--white); border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; color: var(--navy)">원칙 4 · 의사결정 · 실행 보드 (경영자 뷰)</h2>
+<p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">결정이 끝나면 스케줄이 생기고, 진척도를 실시간으로 봅니다. 아래 항목은 2026-12-15 00:10 기준 실제 미결 사항과 병목입니다(예시 아님). 이 화면의 변경은 회의 중 정리용이라 저장되지 않습니다.</p>
 <template data-for="decRows" data-as="d">
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #E6E8ED">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="{{ d.tag }}">{{ d.rank }}</span><span style="{{ d.tag }}">{{ d.kind }}</span><b style="font-size: 14.5px; color: #1C2230">{{ d.t }}</b></div>
-<span style="font-size: 13px; color: #4A5366">담당 {{ d.owner }} · 기한 {{ d.due }} · 진척 {{ d.prog }}</span>
-<div style="height: 8px; border-radius: 999px; background: #E6E9F0"><div style="{{ d.bar }}"></div></div>
-<template data-if="d.hasBlock"><span style="font-size: 13px; font-weight: 700; color: #1F2A44; padding: 6px 10px; border: 2px solid #1F2A44; border-radius: 10px; background: #E6E9F0">병목 · 점검: {{ d.block }}</span></template>
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" data-on-click="{{ d.up }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #1F2A44; background: #FFFFFF; color: #1F2A44">우선순위 올리기</button><button type="button" data-on-click="{{ d.later }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #1F2A44; background: #FFFFFF; color: #1F2A44">1주 리스케줄</button><button type="button" data-on-click="{{ d.prog10 }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #1F2A44; background: #FFFFFF; color: #1F2A44">진척 +10%</button></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--gray-lt)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="{{ d.tag }}">{{ d.rank }}</span><span style="{{ d.tag }}">{{ d.kind }}</span><b style="font-size: 14.5px; color: var(--navy)">{{ d.t }}</b></div>
+<span style="font-size: 13px; color: var(--gray-md)">담당 {{ d.owner }} · 기한 {{ d.due }} · 진척 {{ d.prog }}</span>
+<div style="height: 8px; border-radius: 20px; background: rgba(13,27,42,.06)"><div style="{{ d.bar }}"></div></div>
+<template data-if="d.hasBlock"><span style="font-size: 13px; font-weight: 700; color: var(--navy); padding: 6px 10px; border: 2px solid var(--navy); border-radius: 10px; background: rgba(13,27,42,.06)">병목 · 점검: {{ d.block }}</span></template>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" data-on-click="{{ d.up }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--navy); background: var(--white); color: var(--navy)">우선순위 올리기</button><button type="button" data-on-click="{{ d.later }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--navy); background: var(--white); color: var(--navy)">1주 리스케줄</button><button type="button" data-on-click="{{ d.prog10 }}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--navy); background: var(--white); color: var(--navy)">진척 +10%</button></div>
 </div>
 </template>
 <template data-if="hasDecLog">
-<div style="padding: 12px 14px; border-radius: 12px; background: #F3F4F7"><b style="color: #1F2A44">변경 기록 (이 화면에서만)</b>
-<template data-for="decLog" data-as="l"><p style="margin: 0; font-size: 13px; color: #4A5366; line-height: 1.6">{{ l.x }}</p></template></div>
+<div style="padding: 12px 14px; border-radius: 8px; background: rgba(13,27,42,.04)"><b style="color: var(--navy)">변경 기록 (이 화면에서만)</b>
+<template data-for="decLog" data-as="l"><p style="margin: 0; font-size: 13px; color: var(--gray-md); line-height: 1.6">{{ l.x }}</p></template></div>
 </template>
 </div>
 </section>
 </template>
 
-<footer style="font-size: 12px; color: #4A5366; line-height: 1.7">출처: 시놀 2027년 사업계획서 v10 (20261212) · 시놀 2027년 마케팅 계획 v10 (20261212) · 시놀 KPI 대시보드 2027 주간회의용 v3 (20261211) · IR 2026.11 · 시놀 전체자료 종합분석/노션 워크스페이스 분석/슬랙 분석 (2026-12-14 23시) · 시놀_노션_주간업무_운영방안_20261214.md (2026-12-15 00:10) · 시놀 작업 원장(SINOR_LEDGER) #161. 실적 원본은 KPI 엑셀 v3의 01_주간_트래킹과 02_채널별_실전환에 입력합니다. 이 화면의 입력은 회의 중 계산용이며 이 브라우저에만 저장됩니다.</footer>
+<footer style="font-size: 12px; color: var(--gray-md); line-height: 1.7">출처: 시놀 2027년 사업계획서 v10 (20261212) · 시놀 2027년 마케팅 계획 v10 (20261212) · 시놀 KPI 대시보드 2027 주간회의용 v3 (20261211) · IR 2026.11 · 시놀 전체자료 종합분석/노션 워크스페이스 분석/슬랙 분석 (2026-12-14 23시) · 시놀_노션_주간업무_운영방안_20261214.md (2026-12-15 00:10) · 시놀 작업 원장(SINOR_LEDGER) #161. 실적 원본은 KPI 엑셀 v3의 01_주간_트래킹과 02_채널별_실전환에 입력합니다. 이 화면의 입력은 회의 중 계산용이며 이 브라우저에만 저장됩니다.</footer>
 </main>
 </div>
 </template>
@@ -881,7 +899,7 @@ class Component extends DCLogic {
         { name: '제휴 성과형 CPS/CPA', sub: 'Q2 개시 · 구매확정 정산액', m: [0,0,0,9,11,12,13,14,15,16,15,15] },
         { name: '시럽 월 구독제', sub: '9,900원 + 하트 병행 · 반복매출', m: [4.5,5.5,6.5,7.5,8,8.5,9,9.5,9.5,10,10.5,11], rec: true },
         { name: '시놀트립 멤버십', sub: '연 49,900원 가설 · 반복매출', m: [3.5,4.5,5.5,6.5,7,7,7,6.5,7,7,6.5,7], rec: true },
-        { name: '기존 배너·네이티브 광고', sub: '월 500만 원 베이스라인', m: [5,5,5,5,5,5,5,5,5,5,5,5] },
+        { name: '기존 배너·네이티브 광고', sub: '월 500만 원 매출 베이스라인', m: [5,5,5,5,5,5,5,5,5,5,5,5] },
         { name: '결정사 SaaS 구독', sub: 'Q3 유료 PoC · 반복매출', m: [0,0,0,0,0,0,4.8,5.6,6.4,7.2,8,8], rec: true },
         { name: '모임 운영 정산 수수료', sub: '정산 수수료 3.5%', m: [1,1,1,1.2,1.2,1.2,1.3,1.3,1.4,1.4,1.5,1.5] }
       ],
@@ -891,7 +909,7 @@ class Component extends DCLogic {
         { name: '퍼포먼스 마케팅·CRM', m: [8,9,10,11,11,11,11,11,11,11,10,10] },
         { name: 'Cloud·AI API·SaaS·결제', m: [6,6,6,7,7,7,8,8,8,9,9,9] }
       ],
-      COLORS: ['#1F2A44','#33415F','#47587A','#5D6E92','#7586A8','#8E9DBC','#A9B5CE','#C6CEDD'],
+      COLORS: ['#0d1b2a','#1a2f45','#243b55','#3d5573','var(--gold)','var(--teal)','var(--gray-dk)','var(--gray-md)'],
       CH: [
         { key: 'perf', name: '퍼포먼스', sub: '구글·유튜브·네이버·Meta', budget: 2795000, join: 2792 },
         { key: 'off', name: '오프라인', sub: '모임 유치·교육·옥외·추천', budget: 2020000, join: 2820 },
@@ -976,13 +994,13 @@ class Component extends DCLogic {
     function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
     // tabs
     var tabDefs = [['summary','경영 요약'],['finance','매출 · 재무'],['weekly','주간회의'],['channel','채널별 실전환'],['marketing','마케팅 믹스'],['action','실행 · 안전'],['investor','투자사 월간보고'],['review','회의 분석'],['plan','스케줄 · R&R'],['decide','의사결정 보드']];
-    var tabs = tabDefs.map(function (t) { var on = st.tab === t[0]; return { label: t[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ tab: t[0], showOut: false }); }, style: 'flex: 1 1 130px; min-height: 44px; padding: 0 10px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; border: 1px solid ' + (on ? '#1F2A44' : '#D9DCE3') + '; background: ' + (on ? '#1F2A44' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#4A5366') }; });
+    var tabs = tabDefs.map(function (t) { var on = st.tab === t[0]; return { label: t[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ tab: t[0], showOut: false }); }, style: 'flex: 1 1 130px; min-height: 44px; padding: 0 13px; border-radius: 20px; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; border: 1px solid ' + (on ? 'var(--navy)' : 'var(--gray-lt)') + '; background: ' + (on ? 'var(--navy)' : 'var(--white)') + '; color: ' + (on ? 'var(--white)' : 'var(--gray-md)') }; });
     // quarters
     var revM = [], costM = [], recM = [];
     for (var m = 0; m < 12; m++) { var r = 0, rc = 0, c = 0; LEV.forEach(function (l) { r += l.m[m]; if (l.rec) rc += l.m[m]; }); D.COSTS.forEach(function (k) { c += k.m[m]; }); revM.push(r); recM.push(rc); costM.push(c); }
     var qd = [0,1,2,3].map(function (q) { return { r: sum(revM.slice(q * 3, q * 3 + 3)), c: sum(costM.slice(q * 3, q * 3 + 3)) }; });
     var qmax = Math.max.apply(null, qd.map(function (d) { return Math.max(d.r, d.c); }));
-    var qcols = qd.map(function (d, q) { var res = d.r - d.c; return { name: 'Q' + (q + 1), revLab: self.eok(d.r), costLab: self.eok(d.c), revH: (d.r / qmax * 130).toFixed(0) + 'px', costH: (d.c / qmax * 130).toFixed(0) + 'px', resLab: '잔여 ' + (res < 0 ? '-' : '+') + self.eok(Math.abs(res)), resStyle: 'font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ' + (res < 0 ? 'background: #1F2A44; color: #FFFFFF' : 'background: #E6E8ED; color: #1F2A44') }; });
+    var qcols = qd.map(function (d, q) { var res = d.r - d.c; return { name: 'Q' + (q + 1), revLab: self.eok(d.r), costLab: self.eok(d.c), revH: (d.r / qmax * 130).toFixed(0) + 'px', costH: (d.c / qmax * 130).toFixed(0) + 'px', resLab: '잔여 ' + (res < 0 ? '-' : '+') + self.eok(Math.abs(res)), resStyle: 'font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 20px; ' + (res < 0 ? 'background: var(--navy); color: var(--white)' : 'background: var(--gray-lt); color: var(--navy)') }; });
     // levers
     var lt = LEV.map(function (l) { return sum(l.m); }), lmax = Math.max.apply(null, lt), lsum = sum(lt);
     var leverBars = LEV.map(function (l, k) { return { name: l.name, sub: l.sub, w: (lt[k] / lmax * 100).toFixed(1) + '%', color: COLORS[k], amt: self.eok(lt[k]), share: (lt[k] / lsum * 100).toFixed(1) + '%' }; });
@@ -991,9 +1009,9 @@ class Component extends DCLogic {
     // 목표 · 실측 차트 (2026-12-12)
     var mmax = Math.max(Math.max.apply(null, revM), Math.max.apply(null, costM));
     var mChart = revM.map(function (r, k) { return { name: (k + 1) + '월', revLab: self.eok(r).replace(' 원', ''), revH: (r / mmax * 140).toFixed(0) + 'px', costH: (costM[k] / mmax * 140).toFixed(0) + 'px', revTip: (k + 1) + '월 매출 목표 ' + self.eok(r), costTip: (k + 1) + '월 비용 예산 ' + self.eok(costM[k]) }; });
-    var HOLD = 'background: #1F2A44', DROP = 'background: repeating-linear-gradient(45deg, #4A5366 0 4px, #C6CEDD 4px 8px)';
+    var HOLD = 'background: var(--navy)', DROP = 'background: repeating-linear-gradient(45deg, var(--gray-md) 0 4px, var(--gray-lt) 4px 8px)';
     var churnRows = [['버티는 지면 ① 핵심', 7.0, HOLD], ['버티는 지면 ② 핵심', 7.7, HOLD], ['버티는 지면 ③ 오프라인 모임', 12.0, HOLD], ['무너지는 지면 ① 시놀트립(여행)', 72.7, DROP], ['무너지는 지면 ②', 75.8, DROP]].map(function (c) { return { name: c[0], v: c[1].toFixed(1) + '%', w: c[1] + '%', fill: c[2] }; });
-    var ccSteps = [['1단계 · 현재', '1.5배', 50, '수익 동선 수리 착수 (결제 기본값 · 여행 페이지)', '#FFFFFF'], ['2단계 · 단기 목표', '2.5배', 83, 'AI 전화 선별 → 오프라인 첫 참여 전환 확대', '#FFFFFF'], ['3단계 · 중기 목표', '3.0배+', 100, '활동 확장으로 다중 BM 결합', '#F3F4F7']].map(function (t) { return { step: t[0], mult: t[1], w: t[2] + '%', how: t[3], bg: t[4] }; });
+    var ccSteps = [['1단계 · 현재', '1.5배', 50, '수익 동선 수리 착수 (결제 기본값 · 여행 페이지)', 'var(--white)'], ['2단계 · 단기 목표', '2.5배', 83, 'AI 전화 선별 → 오프라인 첫 참여 전환 확대', 'var(--white)'], ['3단계 · 중기 목표', '3.0배+', 100, '활동 확장으로 다중 BM 결합', 'rgba(13,27,42,.04)']].map(function (t) { return { step: t[0], mult: t[1], w: t[2] + '%', how: t[3], bg: t[4] }; });
     var feasRows = [['대상', '14명'], ['발신', '74건'], ['대화문', '58건'], ['발언', '427개'], ['총 통화 시간', '111분 2초']].map(function (f) { return { k: f[0], v: f[1] }; });
     var mi = st.month - 1, mt = revM[mi];
     var monthStack = LEV.map(function (l, k) { return { w: (l.m[mi] / mt * 100).toFixed(2) + '%', color: COLORS[k], v: l.m[mi] }; }).filter(function (s) { return s.v > 0; });
@@ -1019,7 +1037,7 @@ class Component extends DCLogic {
         s.w[cur.id] = s.w[cur.id] || {}; if (val === '') delete s.w[cur.id][f[0]]; else s.w[cur.id][f[0]] = val; if (!Object.keys(s.w[cur.id]).length) delete s.w[cur.id]; self.save(s);
       } };
     });
-    function box(warn) { return 'display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 12px; ' + (warn ? 'border: 2px solid #1F2A44; background: #E6E9F0' : 'border: 1px solid #D9DCE3; background: #F7F8FA'); }
+    function box(warn) { return 'display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 8px; ' + (warn ? 'border: 2px solid var(--navy); background: rgba(13,27,42,.06)' : 'border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); background: var(--white)'); }
     var wCardsRaw = [
       ['매출 달성률' + (w.partial ? ' (부분 목표)' : ''), this.pct(cw.revRate) + this.stat(cw.revRate), '목표 ' + this.man(w.rev) + partialNote, cw.revRate !== null && cw.revRate < 0.9],
       ['가입 달성률' + (w.partial ? ' (부분 목표)' : ''), this.pct(cw.joinRate) + this.stat(cw.joinRate), '목표 ' + this.fmt(w.join) + '명' + partialNote, cw.joinRate !== null && cw.joinRate < 0.9],
@@ -1112,7 +1130,7 @@ class Component extends DCLogic {
       });
       return { name: c.name + ' · ' + c.sub, budget: bud > 0 ? self.man(bud) : '0원', planJoin: self.fmt(c.join) + '명', fields: fields,
         result: '가입 CPA ' + (cpa === null ? '—' : self.fmt(cpa) + '원') + ' · 첫 결제 CAC ' + (cac === null ? '—' : self.fmt(cac) + '원') + ' · 판단: ' + judge,
-        box: 'display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; ' + (warn ? 'border: 2px solid #1F2A44; background: #E6E9F0' : 'border: 1px solid #D9DCE3; background: #FFFFFF') };
+        box: 'display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 8px; ' + (warn ? 'border: 2px solid var(--navy); background: rgba(13,27,42,.06)' : 'border: 1px solid var(--gray-lt); border-left: 3px solid var(--gold); background: var(--white)') };
     });
     var doChCopy = function () {
       var lines = ['[시놀 채널별 실전환 ' + w.id + '] 집계 ' + w.mon + ' ~ ' + w.sun];
@@ -1124,10 +1142,10 @@ class Component extends DCLogic {
     // marketing bars
     var jmax = Math.max.apply(null, D.CH.map(function (c) { return c.join; }));
     var mixBars = D.CH.map(function (c) { return { name: c.name, sub: c.sub, w: (c.join / jmax * 100).toFixed(1) + '%', join: self.fmt(c.join) + '명', sub2: c.budget ? Math.round(c.budget / 10000) + '만 원 · CPA ' + self.fmt(c.budget / c.join) + '원' : '예산 0원' }; });
-    mixBars.push({ name: '합계', sub: '월 가입 목표 1만 명 대비 부족분 2,717명', w: '72.8%', join: '7,283명', sub2: '505만 원(기존 표) · CPA 693원' });
+    mixBars.push({ name: '합계', sub: '월 가입 목표 1만 명 대비 부족분 2,717명', w: '72.8%', join: '7,283명', sub2: '5,050,000원 · CPA 693원' });
     // gates
-    var gateFilters = [['ALL','전체'],['P0','P0 먼저'],['P1','P1'],['P2','P2']].map(function (g) { var on = st.gateP === g[0]; return { label: g[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ gateP: g[0] }); }, style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid ' + (on ? '#1F2A44' : '#D9DCE3') + '; background: ' + (on ? '#1F2A44' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#4A5366') }; });
-    var gates = D.GATES.filter(function (g) { return st.gateP === 'ALL' || g[0] === st.gateP; }).map(function (g) { return { p: g[0], when: g[1], t: g[2], gate: g[3], kpi: g[4], owner: g[5], delay: g[6], prioStyle: 'flex: 0 0 42px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 13px; font-weight: 900; ' + (g[0] === 'P0' ? 'background: #1F2A44; color: #FFFFFF' : (g[0] === 'P1' ? 'background: #C6CEDD; color: #1F2A44' : 'background: #E6E8ED; color: #4A5366')) }; });
+    var gateFilters = [['ALL','전체'],['P0','P0 먼저'],['P1','P1'],['P2','P2']].map(function (g) { var on = st.gateP === g[0]; return { label: g[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ gateP: g[0] }); }, style: 'min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid ' + (on ? 'var(--navy)' : 'var(--gray-lt)') + '; background: ' + (on ? 'var(--navy)' : 'var(--white)') + '; color: ' + (on ? 'var(--white)' : 'var(--gray-md)') }; });
+    var gates = D.GATES.filter(function (g) { return st.gateP === 'ALL' || g[0] === st.gateP; }).map(function (g) { return { p: g[0], when: g[1], t: g[2], gate: g[3], kpi: g[4], owner: g[5], delay: g[6], prioStyle: 'flex: 0 0 42px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 13px; font-weight: 900; ' + (g[0] === 'P0' ? 'background: var(--navy); color: var(--white)' : (g[0] === 'P1' ? 'background: var(--gray-lt); color: var(--navy)' : 'background: var(--gray-lt); color: var(--gray-md)')) }; });
     // investor
     var im = st.invMonth, ie = store.i[im] || {}, ip = store.i[im - 1] || null;
     function wsum(k) { var t = null; W.forEach(function (x) { if (x.sunMonth === im - 1) { var v = self.num((store.w[x.id] || {})[k]); if (v !== null) t = (t || 0) + v; } }); return t; }
@@ -1137,7 +1155,7 @@ class Component extends DCLogic {
       ['recShare','반복매출 비중','Recurring Share','기본안 20.3% · 도전 22%','calc',null],
       ['mau','30일 활성 사용자','30d Active Users','2,792명 (2026.08, 3,019명과 대조 필요)','명',null],
       ['verified','본인인증 회원','Verified Users','12,567명 (2026.08.12)','명',null],
-      ['ad','월 광고 집행액','Monthly Ad Spend','확정 예산 500만 원 · 기존 표 505만 원','원','ad'],
+      ['ad','월 광고 집행액','Monthly Ad Spend','확정 예산 5,050,000원 (퍼포먼스 2,795,000 + 오프라인 2,255,000)','원','ad'],
       ['first','신규 첫 결제 고객','First Purchases','Q1 기준선 확보 중','명','first'],
       ['cac','첫 결제 CAC','First-Purchase CAC','1.67만 원 (IR 유료 CAC)','calc',null],
       ['contract','시럽인연 계약','Matchmaking Contracts','최근 월 8건 · 월 목표 ' + ([8,8,8,12,12,12,null,null,null,18,18,18][im - 1] || '확인 필요'),'건','contract']
@@ -1167,8 +1185,8 @@ class Component extends DCLogic {
     };
 
     // ---- 운영 원칙 4가지 (2026-12-12 시안) ----
-    var pill = function (on) { return 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid ' + (on ? '#1F2A44' : '#D9DCE3') + '; background: ' + (on ? '#1F2A44' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#4A5366'); };
-    var tag = 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid #1F2A44; color: #1F2A44; background: #F3F4F7; white-space: nowrap';
+    var pill = function (on) { return 'min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid ' + (on ? 'var(--navy)' : 'var(--gray-lt)') + '; background: ' + (on ? 'var(--navy)' : 'var(--white)') + '; color: ' + (on ? 'var(--white)' : 'var(--gray-md)'); };
+    var tag = 'font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--navy); color: var(--navy); background: rgba(13,27,42,.04); white-space: nowrap';
     var srcRows = [
       ['서비스 DB', '회원·본인인증·가입·탈퇴, 모임, 시럽인연 상담·계약', '읽기 전용 계정으로 조회 쿼리 · 매일 06:00 · 화요일 12:00 최종', '연동 대기'],
       ['결제 PG', '결제·환불·구독 갱신, 레버별 매출', 'PG 정산 API · 매일 06:00 · 원장 대사', '연동 대기'],
@@ -1185,7 +1203,7 @@ class Component extends DCLogic {
       ['반복매출', '800만 원', '구독·멤버십·SaaS'],
       ['시럽인연 계약', '8건', '1~3월 월 목표'],
       ['월 가입', '1만 명', '예상 7,283명 · 차이 2,717명 확인 필요'],
-      ['광고비', '500만 원', '확정 예산 · 기존 505만 원 표와 −5만 원 차이 [확인 필요]'],
+      ['광고비', '505만 원', '확정 예산 5,050,000원 · 퍼포먼스 2,795,000 + 오프라인 2,255,000'],
       ['평균 가입 CPA', '693원', '퍼포먼스 상한 1,500원']
     ].map(function (r) { return { k: r[0], goal: r[1], note: r[2], act: '자동 수집 대기', rate: '-', judge: '-' }; });
     var ROLES = [['ALL','전체'],['CEO','경영자'],['STR','전략 · IR (김연재 부사장)'],['MKT','마케팅'],['PRD','프로덕트 (최지영)'],['DEV','개발 (우종선 님)'],['OPS','운영 · CS']];
@@ -1193,7 +1211,7 @@ class Component extends DCLogic {
     var TASKS = [
       ['STR', '3강 정본 22장 확정 · 총 45장(47·50장 표기) 정리', '12/15 13:30 전', '진행', '종합분석 3장'],
       ['STR', '대표 발송용 3강 22장 PDF 생성 · 발송 여부 확인', '12/15 회의 전', '확인 필요', '발송 기록 0건'],
-      ['CEO', '월 마케팅 예산 500만 원 확정 · −5만 원 조정처 결정', '12/15 13:30', '대기', '종합분석 4장'],
+      ['CEO', '월 마케팅 예산 5,050,000원(505만 원) 확정 반영 확인', '12/15 13:30', '진행', '종합분석 4장'],
       ['CEO', '070 AI 안부전화 구독 유지/해지 결정', '12/23', '대기', '노션 5장'],
       ['MKT', '12/21 LED 광고 매체별 최종 금액·견적 확정 · 계좌·디자인물 전달', '12/15 실질 마감', '진행', 'Slack 51_마케팅'],
       ['MKT', '다같이낭독 소재 1:1 1080×1080 · 연결 페이지 마감', '12/17', '진행', 'Slack 51_마케팅'],
@@ -1203,7 +1221,7 @@ class Component extends DCLogic {
       ['OPS', '디딤돌 R&D 연차보고서 · 삼삼엠투 결과보고서', '12/21 · 12/23', '예정', '노션 팀 캘린더'],
       ['PRD', '노션 「주간 업무」 이번 주(12월 3주차) 항목 등록 — 담당자·마감일·주차 3칸, 1인 3~5건', '12/15 13:30 회의 중', '대기', '주간업무 운영방안 6-2'],
       ['PRD', '상태 6종 합의 · 중복 옵션 3종(12월 2주차·진행 중/진행중·완료) 정리안 작성 → 대표 승인', '12/16~19', '대기', '주간업무 운영방안 5-1'],
-      ['CEO', '중복 옵션 병합 승인 · 피클 노션 연결 범위 결정(★계정 정보·비품관리·휴가 정책 제외)', '12/19', '대기', '주간업무 운영방안 5·8'],
+      ['CEO', '중복 옵션 병합 승인 · 피클 노션 연결 범위 결정(계정 정보·비품관리·휴가 정책 제외)', '12/19', '대기', '주간업무 운영방안 5·8'],
       ['STR', '부사장 개인 업무 페이지 첫 항목(AI 안부전화 기술 검토) 등록', '12/15', '대기', '노션 개인 업무 · 온보딩'],
       ['PRD', '12월 4주차 항목 등록 첫 시행 (목 17:00 → 화 13:30 회의)', '12/17', '예정', '주간업무 운영방안 5-3']
     ];
@@ -1244,16 +1262,16 @@ class Component extends DCLogic {
     for (var gd = 12; gd <= 31; gd++) {
       var wdi = (gd - 12 + 6) % 7;
       var isTue = wdi === 2, isBase = gd === 15;
-      ganttDays.push({ top: String(gd), wd: WD[wdi], style: 'text-align: center; font-size: 11px; line-height: 1.3; padding: 2px 0; margin: 0 1px; border-radius: 6px; ' + (isTue ? 'font-weight: 900; color: #1F2A44; ' : 'font-weight: 600; color: #4A5366; ') + (isBase ? 'border: 2px solid #1F2A44' : 'border: 2px solid transparent') });
+      ganttDays.push({ top: String(gd), wd: WD[wdi], style: 'text-align: center; font-size: 11px; line-height: 1.3; padding: 2px 0; margin: 0 1px; border-radius: 6px; ' + (isTue ? 'font-weight: 900; color: var(--navy); ' : 'font-weight: 600; color: var(--gray-md); ') + (isBase ? 'border: 2px solid var(--navy)' : 'border: 2px solid transparent') });
     }
     var barStyle = function (stt) {
-      if (stt === '완료') return 'background: #1F2A44; border: 2px solid #1F2A44';
-      if (stt === '진행') return 'background: #7586A8; border: 2px solid #7586A8';
-      if (stt === '예정') return 'background: #C6CEDD; border: 2px solid #C6CEDD';
-      return 'background: #E6E9F0; border: 2px solid #1F2A44';
+      if (stt === '완료') return 'background: var(--navy); border: 2px solid var(--navy)';
+      if (stt === '진행') return 'background: var(--navy-lt); border: 2px solid var(--navy-lt)';
+      if (stt === '예정') return 'background: var(--gray-lt); border: 2px solid var(--gray-lt)';
+      return 'background: rgba(13,27,42,.06); border: 2px solid var(--navy)';
     };
     var stStyleOf = function (stt) {
-      return 'font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid #1F2A44; ' + (stt === '완료' ? 'background: #1F2A44; color: #FFFFFF' : (stt === '진행' ? 'background: #7586A8; color: #FFFFFF; border-color: #7586A8' : 'background: #FFFFFF; color: #1F2A44'));
+      return 'font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 20px; white-space: nowrap; border: 1px solid var(--navy); ' + (stt === '완료' ? 'background: var(--navy); color: var(--white)' : (stt === '진행' ? 'background: var(--navy-lt); color: var(--white); border-color: var(--navy-lt)' : 'background: var(--white); color: var(--navy)'));
     };
     var ganttRows = GANTT.filter(function (g) { return st.role === 'ALL' || g[0] === 'ALL' || g[0] === st.role; }).map(function (g) {
       return { who: g[1], t: g[2], start: g[3], end: g[4], st: g[5], stStyle: stStyleOf(g[5]), from: g[7],
@@ -1262,7 +1280,7 @@ class Component extends DCLogic {
     var ganttCount = (st.role === 'ALL' ? '전체 일정 ' : roleName[st.role] + ' · 전원 일정 ') + ganttRows.length + '건 · 날짜 확인 필요 ' + TBD.length + '건';
     var tbdRows = TBD.map(function (u) { return { t: u[0], who: u[1], when: u[2], from: u[3] }; });
     var decs = st.decs || [
-      { id: 1, kind: '예산', t: '월 마케팅 예산 500만 원 확정 · −5만 원 조정처 결정', owner: '김민지 대표 · 김연재 부사장', due: 0, prog: 30, block: '시트 배분 합계 505만 원과 −5만 원 미정' },
+      { id: 1, kind: '예산', t: '월 마케팅 예산 5,050,000원(505만 원) 확정 반영', owner: '김연재 부사장', due: 0, prog: 100, block: '' },
       { id: 2, kind: '자료', t: '3강 정본 22장 확정 · 총 45장 표기 통일 · 대표 PDF 발송', owner: '김연재 부사장', due: 0, prog: 60, block: '구판 27장·2쪽 요약 PDF 혼재, 발송 0건' },
       { id: 3, kind: '사업', t: '시놀워크(2027 하반기) 계속/정리 결정', owner: '김민지 대표', due: 0, prog: 0, block: '노션 프로젝트 상태가 삭제' },
       { id: 4, kind: '상품', t: '1/8 단체미팅 참가비 14.5만 vs 9.9만 확정', owner: '김미숙 이사', due: 0, prog: 40, block: '노션·슬랙 값 불일치' },
@@ -1272,7 +1290,7 @@ class Component extends DCLogic {
     function setDecs(next, log) { var l = (st.decLog || []).slice(); if (log) l.unshift(log); self.setState({ decs: next, decLog: l.slice(0, 8) }); }
     function decWhen(n) { if (n === 0) return '12월 3주 (12/15)'; if (n === 1) return '12월 4주 (12/22)'; if (n === 2) return '12월 5주 (12/29)'; return '1월 ' + (n - 2) + '주'; }
     var decRows = decs.map(function (d, idx) {
-      return { kind: d.kind, t: d.t, owner: d.owner, due: decWhen(d.due) + (d.due > 4 ? ' 이후' : ''), prog: d.prog + '%', bar: 'height: 8px; border-radius: 999px; background: #1F2A44; width: ' + Math.max(2, d.prog) + '%', block: d.block, hasBlock: !!d.block, tag: tag, rank: (idx + 1) + '순위',
+      return { kind: d.kind, t: d.t, owner: d.owner, due: decWhen(d.due) + (d.due > 4 ? ' 이후' : ''), prog: d.prog + '%', bar: 'height: 8px; border-radius: 20px; background: var(--navy); width: ' + Math.max(2, d.prog) + '%', block: d.block, hasBlock: !!d.block, tag: tag, rank: (idx + 1) + '순위',
         up: function () { if (idx === 0) return; var n = decs.slice(); var x = n[idx]; n[idx] = n[idx - 1]; n[idx - 1] = x; setDecs(n, '우선순위 올림: ' + d.t); },
         later: function () { var n = decs.map(function (e) { return e.id === d.id ? Object.assign({}, e, { due: e.due + 1 }) : e; }); setDecs(n, '1주 리스케줄: ' + d.t); },
         prog10: function () { var n = decs.map(function (e) { return e.id === d.id ? Object.assign({}, e, { prog: Math.min(100, e.prog + 10) }) : e; }); setDecs(n, '진척 +10%: ' + d.t); } };
