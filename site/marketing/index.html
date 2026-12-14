@@ -133,6 +133,36 @@ svg text.mu{fill:var(--gray-md)}
 .sink .bar2 i{display:block;height:100%;background:var(--gold)}
 .sink .sb .badge{background:rgba(247,245,240,.94);color:#0d1b2a;font-weight:500}
 
+/* weekly · monthly · gantt */
+.gt{overflow-x:auto;border:1px solid var(--gray-lt);border-radius:10px;background:var(--white);margin:12px 0 8px;-webkit-overflow-scrolling:touch}
+.gt-in{min-width:920px}
+.gt-h,.gt-r{display:grid;grid-template-columns:206px 132px 112px 92px minmax(0,1fr);align-items:stretch}
+.gt-h{background:#f3f4f7;border-bottom:1px solid var(--gray-lt);font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-md)}
+.gt-h>span{padding:8px 10px}
+.gt-wk{display:grid;grid-template-columns:repeat(7,1fr);padding:0}
+.gt-wk>span{text-align:center;font-size:10.5px;line-height:1.35;padding:4px 0;border-left:1px solid var(--gray-lt);color:var(--gray-md);font-family:'DM Mono',monospace}
+.gt-wk>span b{display:block;color:var(--navy);font-size:11px}
+.gt-r{border-bottom:1px solid var(--gray-lt);font-size:13px;color:var(--gray-dk)}
+.gt-r:last-child{border-bottom:0}
+.gt-r>div{padding:9px 10px;display:flex;align-items:center}
+.gt-r .gt-t{font-weight:600;color:var(--navy);line-height:1.4}
+.gt-track{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;background-image:linear-gradient(to right,var(--gray-lt) 1px,transparent 1px);background-size:calc(100% / 7) 100%;padding:0!important}
+.gt-bar{grid-row:1;height:14px;margin:0 3px;border-radius:5px}
+.gt-bar.done{background:var(--green)}
+.gt-bar.plan{background:var(--gold)}
+.gt-bar.focus{background:var(--teal)}
+.gt-bar.risk{background:var(--rose)}
+.st{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.04em;padding:3px 8px;border-radius:20px;white-space:nowrap;font-weight:500}
+.st.done{background:rgba(74,222,128,.18);color:#1f7a45}
+.st.plan{background:rgba(201,168,76,.22);color:#7a5300}
+.st.focus{background:rgba(45,212,191,.18);color:#0f766e}
+.st.risk{background:rgba(248,113,113,.18);color:#a32020}
+.gt-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--gray-md);margin:0 0 16px}
+.gt-legend span{display:inline-flex;align-items:center;gap:6px}
+.gt-legend i{width:22px;height:10px;border-radius:4px;display:inline-block}
+.mini{display:inline-block;height:6px;border-radius:999px;background:var(--gray-lt);width:88px;vertical-align:middle;overflow:hidden}
+.mini>i{display:block;height:100%;background:var(--gold)}
+
 /* feedback */
 .fbform{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));margin-bottom:10px}
 .fbform label{display:block}
@@ -269,7 +299,7 @@ footer.foot .lbl{display:block;margin-bottom:6px}
 <button role="tab" id="tab-funnel" aria-controls="pane-funnel" aria-selected="false" tabindex="-1" data-tab="funnel"><span class="n">02</span>퍼널·싱크홀</button>
 <button role="tab" id="tab-mix" aria-controls="pane-mix" aria-selected="false" tabindex="-1" data-tab="mix"><span class="n">03</span>예산·믹스</button>
 <button role="tab" id="tab-offline" aria-controls="pane-offline" aria-selected="false" tabindex="-1" data-tab="offline"><span class="n">04</span>오프라인·제휴</button>
-<button role="tab" id="tab-plan" aria-controls="pane-plan" aria-selected="false" tabindex="-1" data-tab="plan"><span class="n">05</span>일정·실적</button>
+<button role="tab" id="tab-plan" aria-controls="pane-plan" aria-selected="false" tabindex="-1" data-tab="plan"><span class="n">05</span>주별·간트</button>
 <button role="tab" id="tab-seo" aria-controls="pane-seo" aria-selected="false" tabindex="-1" data-tab="seo"><span class="n">06</span>웹 SEO·AEO·GEO</button>
 <button role="tab" id="tab-aso" aria-controls="pane-aso" aria-selected="false" tabindex="-1" data-tab="aso"><span class="n">07</span>앱 ASO</button>
 <button role="tab" id="tab-sns" aria-controls="pane-sns" aria-selected="false" tabindex="-1" data-tab="sns"><span class="n">08</span>SNS·유튜브·숏폼</button>
@@ -676,7 +706,55 @@ footer.foot .lbl{display:block;margin-bottom:6px}
 
 <!-- 04 일정·실적 -->
 <section role="tabpanel" id="pane-plan" aria-labelledby="tab-plan" tabindex="0" hidden>
-<div class="sec-head"><h2>주간 실행 일정 · 11/30~12/28</h2><span class="kicker">05 · Plan &amp; Actuals</span></div>
+<div class="sec-head"><h2>주별 관리 · 월별 통계 · 간트</h2><span class="kicker">05 · Weekly &amp; Gantt</span></div>
+<p class="lede">마케팅 실무진이 <b>주 단위로 관리</b>하고, 경영진이 <b>월 단위로 비교</b>하며, 진행 상황은 <b>색으로 한눈에</b> 보는 화면입니다. 일정·용어·상태 표기는 <a href="/kpi/">KPI 대시보드 2027</a>의 스케줄 간트와 같은 규칙을 씁니다(항목·담당·기간·상태 + 타임라인, 날짜가 없는 항목은 <mark>[확인 필요]</mark>).</p>
+
+<h3>주별 관리 · 12/15~1/25</h3>
+<p class="src">주 시작은 화요일 주간회의 기준입니다. 상태는 견적·계약·발주처럼 저장소 밖에서 확정되는 단계라 담당자 확인 전에는 <mark>[확인 필요]</mark>로 둡니다.</p>
+<div class="tw"><table>
+<thead><tr><th>주차</th><th>기간</th><th>주요 과제</th><th>담당</th><th>진행 상태</th><th>확인·증빙</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">12월 3주</td><td class="nw mono">12/15~12/21</td><td>GA4 이벤트 6종·UTM 복구 착수 · 아티클 상위 20편 제목·메타 · LED S배너 최종 확정(12/15) · 세라젬 세팅</td><td>우종선 · 박희수 · 이정은 · 김미숙</td><td><span class="badge b-new">진행</span></td><td>주간회의 12/15 13:30</td></tr>
+<tr><td class="nw cell-b">12월 4주</td><td class="nw mono">12/22~12/28</td><td>싱크홀 6단계 첫 측정 · 유튜브 「시놀사랑방」 연결 · ASO 부제·언어 교정 마감 · 세라젬 현장 가동</td><td>김연재 · 최지영 · 이정은 · 박희수</td><td><span class="badge b-action">예정</span></td><td>전환 이벤트 수집 로그 [확인 필요]</td></tr>
+<tr><td class="nw cell-b">12월 5주</td><td class="nw mono">12/29~1/4</td><td>시놀사주 후킹 퍼널 · 시놀트립 웹앱 개편 · 12월 정산 리포트</td><td>최지영 · 이정은</td><td><span class="badge b-action">예정</span></td><td>12월 결산 [확인 필요]</td></tr>
+<tr><td class="nw cell-b">1월 1주</td><td class="nw mono">1/5~1/11</td><td>시럽인연 단체미팅(1/8 19:00) · 코웨이 뉴스레터 · 토스 미니앱 오픈</td><td>김미숙 · 최은경 · 김민지 대표 · 김연재</td><td><span class="badge b-action">예정</span></td><td>참가비 14.5만/9.9만 <mark>[확인 필요]</mark></td></tr>
+<tr><td class="nw cell-b">1월 2주</td><td class="nw mono">1/12~1/18</td><td>온보딩 7일 챌린지 시작 · LED 게시 종료(1/20) 준비 · 인턴 근무 종료(1/15) 인수인계</td><td>김미숙 · 김연재</td><td><span class="badge b-hold">[확인 필요]</span></td><td>인수인계 문서 [확인 필요]</td></tr>
+<tr><td class="nw cell-b">1월 3주</td><td class="nw mono">1/19~1/25</td><td>LED 결과 집계 · 재결제·재참여 지표 첫 판정 · AEO/GEO 인용 점검</td><td>최지영 · 이정은</td><td><span class="badge b-hold">[확인 필요]</span></td><td>월간 리포트 [확인 필요]</td></tr>
+</tbody></table></div>
+
+<h3>월별 통계</h3>
+<p class="src">예산은 대표님 시트 기준 12월 확정값(5,050,000원)입니다. 11월·1월은 집행 실적이 집계되지 않아 숫자를 채우지 않았습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>월</th><th class="num">예산(원)</th><th class="num">목표 가입</th><th class="num">예상 가입</th><th class="num">달성률</th><th class="num">평균 CPA</th><th>기준·비고</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">2026-11</td><td class="num"><mark>[확인 필요]</mark></td><td class="num"><mark>[확인 필요]</mark></td><td class="num"><mark>[확인 필요]</mark></td><td class="num">—</td><td class="num"><mark>[확인 필요]</mark></td><td>GA4 세션 6,206(11/16~12/13)만 실측, 집행 실적 미집계</td></tr>
+<tr><td class="nw cell-b">2026-12</td><td class="num">5,050,000</td><td class="num">10,000</td><td class="num">7,283</td><td class="num">72.8%<div class="mini"><i style="width:72.8%"></i></div></td><td class="num">693</td><td>대표님 시트 확정(퍼포먼스 2,795,000 + 오프라인 2,255,000)</td></tr>
+<tr><td class="nw cell-b">2027-01</td><td class="num"><mark>[확인 필요]</mark></td><td class="num"><mark>[확인 필요]</mark></td><td class="num"><mark>[확인 필요]</mark></td><td class="num">—</td><td class="num"><mark>[확인 필요]</mark></td><td>토스 미니앱·코웨이 뉴스레터·메리미 이월분 반영 예정</td></tr>
+</tbody></table></div>
+<div class="note"><span class="lbl">Monthly read</span><b>12월은 확정, 11월·1월은 미집계</b>입니다. 월별 비교를 하려면 ① 월 마감일에 GA4·광고계정에서 가입·CPA를 확정하고 ② 예산은 대표님 시트의 월 행을 그대로 옮기는 순서가 필요합니다. 확정 전 숫자를 추정으로 채우면 다음 달 비교가 무너지므로 <mark>[확인 필요]</mark>로 남깁니다.</div>
+
+<h3>마케팅 실행 간트 · 색상 도식</h3>
+<p class="src">막대 색 = 상태 구분. <b>초록</b> 완료·진행중, <b>골드</b> 예정·대기, <b>틸</b> 신규·집중, <b>로즈</b> 마감임박·리스크. 주 단위(화~월) 격자이며 오른쪽으로 밀어 1월까지 볼 수 있습니다.</p>
+<div class="gt"><div class="gt-in">
+<div class="gt-h"><span>항목</span><span>담당</span><span>기간</span><span>상태</span><div class="gt-wk"><span><b>12/15</b>3주</span><span><b>12/22</b>4주</span><span><b>12/29</b>5주</span><span><b>1/5</b>1주</span><span><b>1/12</b>2주</span><span><b>1/19</b>3주</span><span><b>1/26</b>4주</span></div></div>
+<div class="gt-r"><div class="gt-t">GA4 이벤트 6종·UTM 복구</div><div>우종선(개발 리드)</div><div class="mono">12/15~1/4</div><div><span class="st done">진행중</span></div><div class="gt-track"><i class="gt-bar done" style="grid-column:1/4"></i></div></div>
+<div class="gt-r"><div class="gt-t">아티클 상위 20편 제목·메타</div><div>박희수 · 이정은</div><div class="mono">12/15~12/21</div><div><span class="st done">진행중</span></div><div class="gt-track"><i class="gt-bar done" style="grid-column:1/2"></i></div></div>
+<div class="gt-r"><div class="gt-t">SEO·AEO·GEO 자산 정비(3주)</div><div>최지영 · 우종선</div><div class="mono">12/22~1/11</div><div><span class="st focus">집중</span></div><div class="gt-track"><i class="gt-bar focus" style="grid-column:2/5"></i></div></div>
+<div class="gt-r"><div class="gt-t">CRM·SMS 반박 제거 시퀀스</div><div>최지영 선임</div><div class="mono">12/22~1/11</div><div><span class="st focus">신규</span></div><div class="gt-track"><i class="gt-bar focus" style="grid-column:2/5"></i></div></div>
+<div class="gt-r"><div class="gt-t">온보딩 7일 챌린지</div><div>김미숙 이사</div><div class="mono">1/12~1/25</div><div><span class="st focus">신규</span></div><div class="gt-track"><i class="gt-bar focus" style="grid-column:5/7"></i></div></div>
+<div class="gt-r"><div class="gt-t">LED S배너(노원) 집행</div><div>김미숙 이사</div><div class="mono">12/21~1/20</div><div><span class="st risk">마감임박</span></div><div class="gt-track"><i class="gt-bar risk" style="grid-column:1/7"></i></div></div>
+<div class="gt-r"><div class="gt-t">시럽인연 단체미팅 1/8</div><div>김미숙 · 최은경</div><div class="mono">1/5~1/8</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:4/5"></i></div></div>
+<div class="gt-r"><div class="gt-t">이정은 인턴 근무 종료 1/15</div><div>마케팅 운영</div><div class="mono">1/15</div><div><span class="st risk">마감임박</span></div><div class="gt-track"><i class="gt-bar risk" style="grid-column:5/6"></i></div></div>
+<div class="gt-r"><div class="gt-t">시놀사주 후킹 퍼널</div><div>최지영 선임</div><div class="mono">12/22~12/31</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:2/4"></i></div></div>
+<div class="gt-r"><div class="gt-t">시놀트립 웹앱 개편</div><div>최지영 선임</div><div class="mono">12/21~1/4</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:1/4"></i></div></div>
+<div class="gt-r"><div class="gt-t">유튜브 「시놀사랑방」 연결·정비</div><div>이정은 인턴</div><div class="mono">12/22~1/4</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:2/4"></i></div></div>
+<div class="gt-r"><div class="gt-t">iOS 언어·부제 ASO 교정</div><div>스토어 권한자 <mark>[확인 필요]</mark></div><div class="mono">12/15~12/28</div><div><span class="st plan">대기</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:1/3"></i></div></div>
+<div class="gt-r"><div class="gt-t">세라젬 웰라운지 가입 전환</div><div>김민지 대표 · 박희수</div><div class="mono">12/21~12/28</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:1/3"></i></div></div>
+<div class="gt-r"><div class="gt-t">코웨이 뉴스레터</div><div>김민지 대표</div><div class="mono">1/5~1/11</div><div><span class="st plan">예정</span></div><div class="gt-track"><i class="gt-bar plan" style="grid-column:4/5"></i></div></div>
+</div></div>
+<div class="gt-legend"><span><i style="background:var(--green)"></i>완료·진행중</span><span><i style="background:var(--gold)"></i>예정·대기</span><span><i style="background:var(--teal)"></i>신규·집중</span><span><i style="background:var(--rose)"></i>마감임박·리스크</span><span>막대 위치는 「일정」 시트와 KPI 대시보드 스케줄 간트의 날짜를 그대로 옮긴 것입니다.</span></div>
+
+<h3>12월 주간 실행 상세 · 11/30~12/28</h3>
 <p class="src">출처: 「일정」 시트. 주 단위(시작일 월요일 기준)이고 점은 해당 주 작업 표시입니다.</p>
 <div class="flow">
 <div class="step"><span class="t">W1 · 11/30</span><b>소액 테스트</b><span>랜딩·UTM·전환 추적 착수</span></div>
