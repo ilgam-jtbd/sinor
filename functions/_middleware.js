@@ -153,7 +153,7 @@ export async function onRequest(context) {
   if (path === '/auth/password') {
     if (request.method !== 'POST') return Response.redirect(`${url.origin}/auth/login`, 303);
     const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return loginPage(403, '/', '로그인을 다시 시도해 주세요.');
+    if (origin && origin !== url.origin) return loginPage(403, '/', `로그인을 다시 시도해 주세요. [DBG origin=${origin} | url=${url.href} | sfs=${request.headers.get('Sec-Fetch-Site')} | host=${request.headers.get('Host')} | ct=${request.headers.get('Content-Type')}]`);
     let form;
     try { form = await request.formData(); } catch (e) { return loginPage(400, '/', '로그인을 다시 시도해 주세요.'); }
     const nxt = safeNext(form.get('next'));
