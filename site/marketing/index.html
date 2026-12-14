@@ -1,0 +1,1283 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>시놀 2027 통합 마케팅 대시보드 · 시놀 직원 페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#0d1b2a;--navy-mid:#1a2f45;--navy-lt:#243b55;
+  --gold:#c9a84c;--teal:#2dd4bf;--green:#4ade80;--rose:#f87171;
+  --gray-dk:#4a5568;--gray-md:#718096;--gray-lt:#e2e8f0;
+  --cream:#f7f5f0;--white:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--gray-dk);font:400 15px/1.65 'Pretendard',sans-serif;word-break:keep-all}
+h1,h2,h3,.serif{font-family:'DM Serif Display',serif;font-weight:400;color:var(--navy);letter-spacing:-.01em}
+h1{font-size:2.25rem;line-height:1.18;margin:8px 0 10px}
+h2{font-size:1.5rem;margin:0 0 12px;line-height:1.25}
+h3{font-size:1.1rem;margin:26px 0 8px}
+p{margin:8px 0}
+a{color:var(--navy);text-decoration-color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--navy-lt)}
+code{font-family:'DM Mono',monospace;font-size:.86em;background:rgba(13,27,42,.06);padding:1px 5px;border-radius:4px;color:var(--navy)}
+.mono,.num{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums}
+.lbl{font-family:'DM Mono',monospace;font-size:.62rem;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-md)}
+mark{background:rgba(248,113,113,.16);color:#8a2e10;font-family:'DM Mono',monospace;font-size:.78em;padding:1px 6px;border-radius:20px;font-weight:500;white-space:nowrap}
+
+/* cover */
+.cover{background:var(--navy);color:var(--white);border-bottom:3px solid var(--gold)}
+.cover .wrap{max-width:1320px;margin:0 auto;padding:30px 20px 24px}
+.cover .eyebrow{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.cover h1{color:var(--white);font-size:2.3rem;margin:0 0 8px}
+.cover .sub{color:#c6d2e2;font-size:15px;max-width:900px;margin:0 0 20px}
+.cover .sub b{color:var(--white);font-weight:600}
+.cover-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--navy-lt);border:1px solid var(--navy-lt);border-radius:8px;overflow:hidden}
+.cover-stats div{background:var(--navy-mid);padding:11px 14px}
+.cover-stats .lbl{color:#9fb0c6;display:block;margin-bottom:3px}
+.cover-stats b{font-family:'DM Mono',monospace;font-size:1.05rem;color:var(--white);font-weight:500}
+.cover-stats b.rose{color:var(--rose)}
+.cover-stats b.gold{color:var(--gold)}
+
+/* shell */
+.shell{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;padding:24px 20px 70px;align-items:start}
+.rail{position:sticky;top:0;align-self:start;padding:4px 0 8px}
+.rail .lbl{margin:0 0 8px 10px}
+.rail [role=tablist]{display:flex;flex-direction:column;gap:2px}
+.rail button{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;font:inherit;font-size:14.5px;color:var(--gray-dk);cursor:pointer;transition:background .12s,color .12s}
+.rail button .n{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.06em;color:var(--gray-md);min-width:16px}
+.rail button:hover{background:rgba(13,27,42,.05)}
+.rail button[aria-selected=true]{background:var(--navy);color:var(--white)}
+.rail button[aria-selected=true] .n{color:var(--gold)}
+.rail button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rail-legend{margin:20px 0 0;padding:12px 12px 10px;background:var(--white);border:1px solid var(--gray-lt);border-radius:10px}
+.rail-legend .lbl{margin:0 0 8px}
+.rail-legend p{font-size:12.5px;margin:5px 0;display:flex;align-items:center;gap:6px;color:var(--gray-md)}
+.rail-foot{margin:14px 0 0;padding:0 2px}
+.rail-foot a{display:block;font-size:13.5px;padding:7px 10px;border:1px solid var(--gray-lt);border-radius:20px;background:var(--white);text-decoration:none;margin-bottom:6px;color:var(--navy)}
+.rail-foot a span{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--gold);margin-right:6px;letter-spacing:.1em}
+
+.content{min-width:0}
+.content section[role=tabpanel]{animation:fade .18s ease-out}
+.content section[role=tabpanel][hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:14px}
+.sec-head .kicker{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);opacity:.55}
+.lede{font-size:15.5px;color:var(--grey-dk,#4a5568);margin:0 0 14px;max-width:860px}
+.src{font-size:13px;color:var(--gray-md);margin:6px 0 10px}
+.src code{font-size:.95em}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 20px}
+.card{background:var(--white);border:1px solid var(--gray-lt);border-radius:10px;border-left:3px solid var(--gold);padding:14px 15px}
+.card .k{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-md);margin-bottom:5px}
+.card .v{display:block;font-family:'DM Serif Display',serif;font-size:1.55rem;line-height:1.15;color:var(--navy);margin-bottom:4px}
+.card .v .u{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:var(--gray-md);margin-left:4px}
+.card .n{font-size:12.5px;line-height:1.45;color:var(--gray-md);display:block}
+.card.s-ok{border-left-color:var(--green)}
+.card.s-risk{border-left-color:var(--rose)}
+.card.s-new{border-left-color:var(--teal)}
+.card.s-action{border-left-color:var(--gold)}
+.card .v.rose{color:#a32020}
+.card .delta{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.02em}
+.delta.down{color:#a32020}
+.delta.up{color:#1f7a45}
+
+/* badges */
+.badge{border-radius:20px;padding:.15rem .55rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:inline-block}
+.b-ok{background:rgba(74,222,128,.16);color:#1f7a45}
+.b-risk{background:rgba(248,113,113,.16);color:#a32020}
+.b-new{background:rgba(45,212,191,.16);color:#0f766e}
+.b-action{background:rgba(201,168,76,.2);color:#7a5300}
+.b-hold{background:rgba(113,128,150,.14);color:#4a5568}
+
+/* progress */
+.bar{height:6px;border-radius:999px;background:var(--gray-lt);overflow:hidden;margin-top:7px}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--gold)}
+.bar>i.rose{background:var(--rose)}
+.bar>i.teal{background:var(--teal)}
+
+/* charts · diagrams */
+.panel{background:var(--white);border:1px solid var(--gray-lt);border-radius:10px;padding:15px 17px}
+.panel .ph{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-md);margin:0 0 3px}
+.panel h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.02rem;color:var(--navy);margin:0 0 2px}
+.panel .cap{font-size:12.5px;color:var(--gray-md);margin:0 0 8px;line-height:1.45}
+.panel svg{display:block;width:100%;height:auto}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:12px;margin:12px 0 18px;align-items:start}
+.charts .panel.wide{grid-column:1/-1}
+svg text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;fill:var(--navy)}
+svg text.m{font-family:'DM Mono',monospace}
+svg text.mu{fill:var(--gray-md)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--gray-md);margin:9px 0 0}
+.legend span{display:inline-flex;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.swipe{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* sinkhole funnel diagram */
+.sink{margin:12px 0 6px;border:1px solid var(--gray-lt);border-radius:10px;background:var(--white);padding:10px 12px 4px}
+.sink ol{list-style:none;margin:0;padding:0}
+.sink li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:stretch;margin:0 0 6px}
+.sink li:last-child{margin-bottom:2px}
+.sink .sn{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--gold);padding-top:11px;text-align:right}
+.sink .sb{border-radius:7px;padding:9px 12px;background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+.sink .sb .nm{font-weight:700;font-size:14px}
+.sink .sb .ds{font-size:12.5px;color:#c6d2e2;margin-top:2px;line-height:1.45}
+.sink .sb .tg{position:absolute;right:0;top:0;bottom:0;width:6px}
+.sink .lv1{background:var(--navy)}
+.sink .lv2{background:#1a2f45}
+.sink .lv3{background:#243b55}
+.sink .lv4{background:#0f5f56}
+.sink .lv5{background:#7a5300}
+.sink .lv6{background:#8f2f2f}
+.sink .bar2{height:9px;border-radius:999px;background:var(--gray-lt);overflow:hidden;margin-top:7px}
+.sink .bar2 i{display:block;height:100%;background:var(--gold)}
+
+/* feedback */
+.fbform{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));margin-bottom:10px}
+.fbform label{display:block}
+.fbform .lbl{display:block;margin-bottom:4px}
+.fbform select,.fbform input,.fbform textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--gray-lt);border-radius:8px;background:var(--white);color:var(--gray-dk)}
+.fbform textarea{min-height:76px;resize:vertical;grid-column:1/-1}
+.fbact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.btn{font:inherit;font-size:14px;padding:9px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:var(--white);cursor:pointer;min-height:42px}
+.btn:hover{background:var(--navy-lt)}
+.btn.ghost{background:var(--white);color:var(--navy)}
+.fblist{margin-top:14px;display:grid;gap:9px}
+.fbitem{border:1px solid var(--gray-lt);border-left:3px solid var(--gold);border-radius:9px;background:var(--white);padding:11px 13px}
+.fbitem.p0{border-left-color:var(--rose)}
+.fbitem.p1{border-left-color:var(--gold)}
+.fbitem.p2{border-left-color:var(--teal)}
+.fbitem .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fbitem .meta{font-size:12px;color:var(--gray-md);margin-top:6px}
+.fbitem .body{margin:7px 0 0;font-size:14px;color:var(--gray-dk);white-space:pre-wrap}
+.fbitem button{font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--gray-lt);background:#fff;color:var(--gray-md);cursor:pointer}
+.empty{font-size:13px;color:var(--gray-md);border:1px dashed var(--gray-lt);border-radius:8px;padding:12px}
+
+/* tables */
+.tw{overflow-x:auto;margin:12px 0 16px;background:var(--white);border:1px solid var(--gray-lt);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}
+th{background:var(--navy);color:var(--white);font-family:'DM Mono',monospace;font-size:.6rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:9px 11px;white-space:nowrap;vertical-align:bottom}
+td{padding:9px 11px;border-bottom:1px solid var(--gray-lt);vertical-align:top;color:var(--gray-dk)}
+tbody tr:nth-child(even) td{background:rgba(13,27,42,.03)}
+tbody tr:hover td{background:rgba(201,168,76,.08)}
+tr:last-child td{border-bottom:0}
+tfoot td{background:var(--navy-mid)!important;color:var(--white);font-weight:600;border-bottom:0}
+tfoot td .mono{color:var(--white)}
+td.num,th.num{text-align:right;white-space:nowrap;font-family:'DM Mono',monospace;font-size:.82rem}
+td.nw,th.nw{white-space:nowrap}
+.cell-b{color:var(--navy);font-weight:600}
+.t-ok{color:#1f7a45;font-weight:600}
+.t-risk{color:#a32020;font-weight:600}
+.t-warn{color:#7a5300;font-weight:600}
+
+/* notes */
+.note{background:var(--white);border:1px solid var(--gray-lt);border-left:3px solid var(--navy);border-radius:10px;padding:13px 16px;margin:14px 0;font-size:14px}
+.note.risk{border-left-color:var(--rose)}
+.note.action{border-left-color:var(--gold)}
+.note .lbl{display:block;margin-bottom:5px;color:var(--navy)}
+.note b{color:var(--navy)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 18px}
+.flow .step{flex:1 1 190px;min-width:172px;background:var(--white);border:1px solid var(--gray-lt);border-radius:8px;padding:11px 13px}
+.flow .step .t{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.flow .step b{display:block;color:var(--navy);font-size:14px;margin:2px 0 3px}
+.flow .step span{font-size:12.5px;color:var(--gray-md)}
+.flow .arrow{align-self:center;color:var(--gold);font-family:'DM Mono',monospace;font-size:1rem}
+
+/* collapsible */
+details.more{background:var(--white);border:1px solid var(--gray-lt);border-radius:10px;margin:12px 0 16px}
+details.more>summary{cursor:pointer;padding:11px 14px;font-size:14px;color:var(--navy);font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"OPEN";font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--gold)}
+details.more[open]>summary::after{content:"CLOSE"}
+details.more[open]>summary{border-bottom:1px solid var(--gray-lt)}
+details.more .tw{border:0;border-radius:0;margin:0}
+details.more .tw+*{padding:0 14px 12px}
+@media print{details.more>summary{display:none}}
+
+/* lists */
+ol.clean,ul.clean{padding-left:20px;margin:10px 0 16px}
+ol.clean li,ul.clean li{margin:7px 0}
+.rank{list-style:none;padding:0;margin:10px 0 18px}
+.rank li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-lt)}
+.rank li:last-child{border-bottom:0}
+.rank .rn{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--gold);padding-top:2px}
+
+/* filter chips */
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.filters button{font:inherit;font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--gray-lt);background:var(--white);color:var(--gray-dk);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.filters .count{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gray-md);margin-left:6px}
+tr.hide{display:none}
+
+footer.foot{max-width:1320px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--gray-lt);color:var(--gray-md);font-size:13px}
+footer.foot .lbl{display:block;margin-bottom:6px}
+
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr;gap:10px;padding:14px 14px 60px}
+  .rail{position:sticky;top:0;z-index:20;background:var(--cream);padding:8px 0;border-bottom:1px solid var(--gray-lt)}
+  .rail>.lbl,.rail-legend,.rail-foot{display:none}
+  .rail [role=tablist]{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:thin}
+  .rail button{width:auto;white-space:nowrap;border:1px solid var(--gray-lt);border-radius:20px;padding:7px 12px;font-size:13.5px;background:var(--white)}
+  .rail button .n{min-width:0}
+  .cover h1{font-size:1.6rem}
+  .cover .wrap{padding:22px 14px 18px}
+  h2{font-size:1.25rem}
+  h3{font-size:1.02rem}
+  body{font-size:14.5px}
+  table{font-size:13px}
+  .card .v{font-size:1.4rem}
+}
+@media print{
+  .rail,footer.foot .nprint{display:none}
+  .shell{display:block;max-width:none}
+  section[role=tabpanel][hidden]{display:block!important}
+  .cover{background:#fff;color:var(--navy);border-bottom:2px solid var(--navy)}
+  .cover h1,.cover .sub b{color:var(--navy)}
+  .cover .sub{color:var(--gray-dk)}
+  .cover-stats div{background:#fff;border:1px solid var(--gray-lt)}
+  .cover-stats b{color:var(--navy)}
+  .tw{break-inside:auto}
+  a{text-decoration:none}
+}
+</style></head><body>
+<style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 2027 직원 페이지</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i on" href="/marketing/" aria-current=page>통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/improve/">개선 보고서</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">운영보드</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
+
+<header class="cover">
+<div class="wrap">
+<p class="eyebrow">Sinor 2027 · Marketing Operations · 2026-12-15</p>
+<h1>시놀 2027 통합 마케팅 대시보드</h1>
+<p class="sub">마케팅 실무자와 경영진이 같은 숫자를 보는 화면입니다. 월 믹스·싱크홀 6단계 퍼널·채널 실측·개발·기획 요청을 한자리에 모았습니다. 숫자는 자료에 적힌 값을 그대로 옮겼고, 확정되지 않은 값은 재계산하지 않고 <b>[확인 필요]</b>로 남겼습니다. 월 예산은 대표님 시트 기준 <b>5,050,000원</b>으로 확정입니다.</p>
+<div class="cover-stats">
+<div><span class="lbl">월 예산 (확정)</span><b class="gold">5,050,000 원</b></div>
+<div><span class="lbl">퍼포먼스 / 오프라인</span><b>279.5만 + 225.5만</b></div>
+<div><span class="lbl">예상 가입 / 목표</span><b>7,283 / 10,000</b></div>
+<div><span class="lbl">주요 이벤트 (전환)</span><b class="rose">0 건</b></div>
+<div><span class="lbl">기준일</span><b>2026-12-15</b></div>
+</div>
+</div>
+</header>
+
+<div class="shell">
+<aside class="rail">
+<p class="lbl">Sections</p>
+<div role="tablist" aria-label="통합 마케팅 대시보드 탭" aria-orientation="vertical">
+<button role="tab" id="tab-summary" aria-controls="pane-summary" aria-selected="true" tabindex="0" data-tab="summary"><span class="n">01</span>요약</button>
+<button role="tab" id="tab-funnel" aria-controls="pane-funnel" aria-selected="false" tabindex="-1" data-tab="funnel"><span class="n">02</span>퍼널·싱크홀</button>
+<button role="tab" id="tab-mix" aria-controls="pane-mix" aria-selected="false" tabindex="-1" data-tab="mix"><span class="n">03</span>예산·믹스</button>
+<button role="tab" id="tab-offline" aria-controls="pane-offline" aria-selected="false" tabindex="-1" data-tab="offline"><span class="n">04</span>오프라인·제휴</button>
+<button role="tab" id="tab-plan" aria-controls="pane-plan" aria-selected="false" tabindex="-1" data-tab="plan"><span class="n">05</span>일정·실적</button>
+<button role="tab" id="tab-seo" aria-controls="pane-seo" aria-selected="false" tabindex="-1" data-tab="seo"><span class="n">06</span>웹 SEO·AEO·GEO</button>
+<button role="tab" id="tab-aso" aria-controls="pane-aso" aria-selected="false" tabindex="-1" data-tab="aso"><span class="n">07</span>앱 ASO</button>
+<button role="tab" id="tab-sns" aria-controls="pane-sns" aria-selected="false" tabindex="-1" data-tab="sns"><span class="n">08</span>SNS·유튜브·숏폼</button>
+<button role="tab" id="tab-ticket" aria-controls="pane-ticket" aria-selected="false" tabindex="-1" data-tab="ticket"><span class="n">09</span>개발·기획 요청</button>
+</div>
+<div class="rail-legend">
+<p class="lbl">Legend</p>
+<p><span class="badge b-risk">위험</span> 지금 손실 발생</p>
+<p><span class="badge b-action">주의</span> 개선 필요</p>
+<p><span class="badge b-ok">양호</span> 유지</p>
+<p><span class="badge b-new">진행</span> 착수됨</p>
+<p><span class="badge b-hold">미착수</span> 요청 전</p>
+</div>
+<div class="rail-foot">
+<a href="/kpi/"><span>→</span>KPI 대시보드 2027</a>
+<a href="/plan/"><span>→</span>2027 사업계획</a>
+<a href="/learn/"><span>→</span>SEO·AEO·GEO 학습</a>
+</div>
+</aside>
+
+<main class="content">
+
+<!-- 01 요약 -->
+<section role="tabpanel" id="pane-summary" aria-labelledby="tab-summary" tabindex="0">
+<div class="sec-head"><h2>한 줄 결론</h2><span class="kicker">01 · Summary</span></div>
+<p class="lede">콘텐츠와 오프라인 자산은 이미 쌓였는데(아티클 232편, 블로그 월 3~19건, 단체미팅·시놀트립 실적, 스토어 평점 4.1~4.4), 그 자산이 <b>검색·AI·스토어에서 발견되고 측정되는 구조가 없어</b> 성과가 새고 있습니다. 12월 믹스는 예상 가입 7,283명으로 목표 10,000명의 72.8%이고, 부족분 2,717명은 토스 미니앱 1월 이월이 가장 큰 원인입니다.</p>
+
+<div class="cards">
+<div class="card s-ok"><span class="k">월 광고 예산 · 확정</span><span class="v">5,050,000<span class="u">원</span></span><span class="n">2026-12-15 대표님 시트 기준 확정 · 퍼포먼스 279.5만 + 오프라인 225.5만</span></div>
+<div class="card"><span class="k">예산 비중</span><span class="v">55.3<span class="u">% / 44.7%</span></span><span class="n">퍼포먼스 2,795,000 · 오프라인 2,255,000 합계 5,050,000<div class="bar"><i style="width:55.3%"></i></div></span></div>
+<div class="card"><span class="k">예상 가입 / 목표</span><span class="v">7,283<span class="u">/ 10,000 명</span></span><span class="n">달성률 72.8% · <span class="delta down">−2,717명</span><div class="bar"><i style="width:72.8%"></i></div></span></div>
+<div class="card s-new"><span class="k">평균 CPA</span><span class="v">693<span class="u">원</span></span><span class="n">퍼포먼스 단독 CPA 1,001원</span></div>
+<div class="card s-ok"><span class="k">웹 세션 · 28일</span><span class="v">6,206</span><span class="n">GA4 2026-11-16~12-13 · 자연검색 49.3%</span></div>
+<div class="card s-risk"><span class="k">주요 이벤트 · 전환</span><span class="v rose">0<span class="u">건</span></span><span class="n">스토어 이동·상담 신청 미측정</span></div>
+</div>
+
+<div class="charts">
+<div class="panel">
+<span class="ph">Gauge · 2026-12-14</span>
+<h4>월 가입 목표 달성률</h4>
+<p class="cap">목표 10,000명 대비 예상 7,283명 · 부족 2,717명</p>
+<svg viewBox="0 0 320 188" role="img" aria-label="월 가입 목표 달성률 72.8퍼센트, 7,283명 대 10,000명">
+<path d="M40 160 A120 120 0 0 1 280 160" fill="none" stroke="#e6e2d6" stroke-width="20" stroke-linecap="round" pathLength="100"/>
+<path d="M40 160 A120 120 0 0 1 280 160" fill="none" stroke="#c9a84c" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="72.8 100"/>
+<text class="m" x="160" y="130" text-anchor="middle" font-size="36" fill="#0d1b2a">72.8%</text>
+<text class="m mu" x="160" y="152" text-anchor="middle" font-size="12">7,283 / 10,000</text>
+<text class="m mu" x="34" y="182" text-anchor="middle" font-size="11">0</text>
+<text class="m mu" x="286" y="182" text-anchor="middle" font-size="11">10,000</text>
+<circle cx="160" cy="60" r="3" fill="#f87171"/>
+</svg>
+</div>
+<div class="panel">
+<span class="ph">Budget · KRW · 확정</span>
+<h4>월 예산 5,050,000원 확정</h4>
+<p class="cap">퍼포먼스 279.5만(55.3%) + 오프라인 225.5만(44.7%) · 2026-12-15 대표님 시트 기준</p>
+<svg viewBox="0 0 340 150" role="img" aria-label="확정 예산 5,050,000원의 퍼포먼스 279만5천원과 오프라인 225만5천원 구성">
+<rect x="10" y="30" width="166" height="28" rx="3" fill="#0d1b2a"/>
+<rect x="176" y="30" width="134" height="28" fill="#c9a84c"/>
+<text class="m" x="93" y="49" text-anchor="middle" font-size="12" fill="#f7f5f0">279.5</text>
+<text class="m" x="243" y="49" text-anchor="middle" font-size="12" fill="#0d1b2a">225.5</text>
+<line x1="10" y1="80" x2="310" y2="80" stroke="#e2e8f0"/>
+<text class="m mu" x="10" y="94" font-size="10">0</text>
+<text class="m mu" x="160" y="94" text-anchor="middle" font-size="10">250</text>
+<text class="m mu" x="310" y="94" text-anchor="end" font-size="10">505만 원</text>
+<text class="m" x="10" y="118" font-size="11.5" fill="#1f7a45">확정 5,050,000원 · 잔여 0원</text>
+<text class="mu" x="10" y="138" font-size="11">대표님 시트 기준 확정 · 주간회의 집행 점검</text>
+</svg>
+</div>
+<div class="panel">
+<span class="ph">Mix</span>
+<h4>예산 구성 비중</h4>
+<p class="cap">퍼포먼스 55.3% · 오프라인 44.7%</p>
+<svg viewBox="0 0 200 170" role="img" aria-label="퍼포먼스 55.3퍼센트, 오프라인 44.7퍼센트 예산 비중">
+<circle cx="100" cy="74" r="50" fill="none" stroke="#0d1b2a" stroke-width="22" stroke-dasharray="173.7 314.2" transform="rotate(-90 100 74)"/>
+<circle cx="100" cy="74" r="50" fill="none" stroke="#c9a84c" stroke-width="22" stroke-dasharray="140.5 314.2" stroke-dashoffset="-173.7" transform="rotate(-90 100 74)"/>
+<text class="m" x="100" y="72" text-anchor="middle" font-size="16" fill="#0d1b2a">505</text>
+<text class="m mu" x="100" y="89" text-anchor="middle" font-size="10">만 원</text>
+<text class="m mu" x="100" y="146" text-anchor="middle" font-size="11">279.5 / 225.5</text>
+<text class="mu" x="100" y="162" text-anchor="middle" font-size="10.5">퍼포먼스 / 오프라인</text>
+</svg>
+</div>
+</div>
+
+<h3>5채널 신호등</h3>
+<p class="src">2026-12-14 재판정 · 근거는 <a href="#seo">06 웹</a>, <a href="#aso">07 앱</a>, <a href="#sns">08 SNS</a> 탭에 있습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>채널</th><th>상태</th><th>판정 근거</th><th>한 줄 처방</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">SEO</td><td><span class="badge b-risk">위험</span></td><td>전 페이지 H1 0개, <code>/tour</code>가 하나투어 메타, 232편 sitemap 미등재, 아티클 개별 색인 없음</td><td>아티클 제목·메타·sitemap·H1부터. 코드 수정 없이 이번 주 가능</td></tr>
+<tr><td class="nw cell-b">AEO</td><td><span class="badge b-action">주의</span></td><td><code>llms.txt</code> 보유·NewsArticle 스키마는 있으나 <code>author=관리자</code>, <code>mainEntityOfPage</code> 공란, FAQ 0건</td><td>FAQPage + Q&amp;A 블록 3개씩. 가장 빨리 효과 나는 구간</td></tr>
+<tr><td class="nw cell-b">GEO</td><td><span class="badge b-risk">위험</span></td><td>아티클 주제로 질의하면 구글 AI 개요가 "시놀의 직접적 연관성 확인되지 않음". AI Assistant 유입 378세션/28일</td><td>수요는 이미 있음. 엔티티·정의 문장·인용 형식 정비</td></tr>
+<tr><td class="nw cell-b">ASO</td><td><span class="badge b-risk">위험</span></td><td>iOS 2종 언어가 영어만, 시럽 Play 「중년 소개팅」 30위 밖, 시놀 「동호회」 iOS 14위</td><td>언어 설정 + 부제·키워드 교체(비용 0) → 스크린샷·리뷰 운영</td></tr>
+<tr><td class="nw cell-b">SNS·블로그</td><td><span class="badge b-action">주의</span></td><td>네이버 블로그 월 3~19건(이웃 347) / 인스타는 시럽인연 계정 1개(4,064) / 공식 유튜브 「시놀사랑방」(구독 38·24편)이 어디에도 연결되지 않음</td><td>블로그 리듬 고정, 링크 통일, 유튜브는 신설이 아니라 기존 채널 연결·정비</td></tr>
+<tr><td class="nw cell-b">측정 0단계</td><td><span class="badge b-risk">위험</span></td><td>GA4 주요 이벤트 0건, Search Console 속성 없음, 스토어 이동 추적 없음</td><td>6개 이벤트부터. 이게 없으면 나머지 개선의 성과를 판정할 수 없음</td></tr>
+<tr><td class="nw cell-b">GitHub·문서체계</td><td><span class="badge b-ok">양호</span></td><td><code>CLAUDE.md</code>·<code>AGENTS.md</code>·<code>docs/03 정본</code>·<code>docs/reports</code> 체계 작동, 12/13까지 푸시</td><td>기본 브랜치 정리, 채널 지표 절 추가</td></tr>
+</tbody></table></div>
+
+<h3>지금 결정이 필요한 것</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>안건</th><th>현재 상태</th><th>이 화면에서의 처리</th></tr></thead>
+<tbody>
+<tr><td class="num">01</td><td class="cell-b">월 예산 5,050,000원</td><td>2026-12-15 대표님 시트 기준 확정</td><td>퍼포먼스 279.5만 + 오프라인 225.5만으로 통일. CPA 초과 매체는 주간회의에서 재배분</td></tr>
+<tr><td class="num">02</td><td class="cell-b">시럽인연 예산 비중 상향(퍼포먼스의 50%, 약 137만 원)</td><td>시트 배정은 350,000원(퍼포먼스의 12.5%)</td><td>현재 값은 시트 그대로 두고, 상향안은 <a href="#mix">03 예산·믹스</a>의 결정 항목으로 분리</td></tr>
+<tr><td class="num">03</td><td class="cell-b">GA4·서비스 DB 읽기 전용 계정 명의</td><td>광고·DB·PG·서치어드바이저 접근 불가</td><td>권한이 열리기 전까지 채널 실측 칸은 GA4 웹 값만 채움</td></tr>
+<tr><td class="num">04</td><td class="cell-b">외부모임유치 시트의 목표</td><td>담당·기관·모임 종류 3열 목록만 있음</td><td>목표 모임 수·목표 가입·기한 부여를 요청 항목 21번으로 등록</td></tr>
+</tbody></table></div>
+
+<h3>이번 주 실행 우선순위</h3>
+<ol class="clean">
+<li><b>측정 복구</b> — GA4 이벤트 6종(store_click, download_page_view, consult_submit, phone_click, kakao_click, article_scroll_75)과 Search Console·서치어드바이저 등록. 이게 없으면 3주 실행의 성과를 판정할 수 없습니다.</li>
+<li><b>아티클 상위 20편 제목·메타 교체 + sitemap 등재</b> — 코드 수정 없이 가능하고, 개별 유입 0의 직접 원인을 건드립니다.</li>
+<li><b><code>/silovematch</code> 체류 1초 원인 점검</b> — 매출 49% 상품의 문이 1초 만에 닫히고 있습니다.</li>
+<li><b>iOS 2종 언어 '한국어' 추가, 앱스토어 인스타 핸들 교정, 「老맨스」 삭제</b> — 스토어 메타데이터와 문자열만으로 반영됩니다.</li>
+</ol>
+<div class="note action"><span class="lbl">Reading order</span>경영진은 이 탭과 <a href="/kpi/">KPI 대시보드</a>만 보면 되고, 실무자는 <a href="#funnel">02 퍼널·싱크홀</a> → <a href="#mix">03 예산·믹스</a> → <a href="#plan">05 일정·실적</a> → <a href="#ticket">09 개발·기획 요청</a> 순으로 보면 됩니다. 외부 공개용 숫자(MAU·재방문율·Q1 계약 건수 등)는 이 화면에 넣지 않았습니다.</div>
+</section>
+
+<!-- 02 퍼널·싱크홀 -->
+<section role="tabpanel" id="pane-funnel" aria-labelledby="tab-funnel" tabindex="0" hidden>
+<div class="sec-head"><h2>싱크홀 6단계 퍼널 · 주간 전환 진단</h2><span class="kicker">02 · Funnel &amp; Sinkhole</span></div>
+<p class="lede">고객 여정 여섯 단계 중 하나라도 비면 유입이 그 구간에서 빠져나갑니다. 유튜브 「AI 마케팅 라이브」(2026-12-14)의 싱크홀 6단계 틀에 시놀 실측을 하나씩 대입해, <b>어느 단계가 지금 새는지</b>를 같은 화면에서 판정합니다. 단계별 전환율은 전환 태그 복구 전이라 대부분 <mark>[확인 필요]</mark>입니다.</p>
+<p class="src">출처: 「유튜브 AI 마케팅 라이브 시놀 적용 분석」(2026-12-15 00:40) + 「시놀 전채널 진단」(2026-12-14) + GA4 2026-11-16~12-13. 방송의 성공사례 수치는 강사 주장이므로 시놀 도입 시 자체 A/B 테스트로 검증합니다.</p>
+
+<div class="sink">
+<ol>
+<li><span class="sn">01</span><div class="sb lv1"><span class="nm">인지 · 발견 가능성</span><div class="ds">검색·AI·스토어·유튜브에서 먼저 보이는가 — 아티클 232편 sitemap 0편, 14페이지 전부 H1 0개, 유튜브 「시놀사랑방」은 어디에도 연결되지 않음 <span class="badge b-risk">위험</span></div><span class="bar2"><i style="width:22%"></i></span></div></li>
+<li><span class="sn">02</span><div class="sb lv2"><span class="nm">호기심 · 다음 행동이 보이는가</span><div class="ds">상품·상세에서 다음 행동이 보이는가 — <code>/silovematch</code> 조회 518·사용자 325인데 평균 체류 <b>1초</b> <span class="badge b-risk">위험</span></div><span class="bar2"><i style="width:18%"></i></span></div></li>
+<li><span class="sn">03</span><div class="sb lv3"><span class="nm">정보 습득 · 검색하면 후기·정보가 깔려 있는가</span><div class="ds">블로그 이웃 347 · 12월 3건, 아티클 개별 색인 0, GEO 질의 시 구글 AI 개요가 “시놀의 직접적 연관성 확인되지 않음” <span class="badge b-risk">위험</span></div><span class="bar2"><i style="width:34%"></i></span></div></li>
+<li><span class="sn">04</span><div class="sb lv4"><span class="nm">의심 해소 · 리뷰가 불안을 지우는가</span><div class="ds">Play 평점 4.4(시놀 161건·부정 3.8% / 시럽 372건·부정 7.9%), 미답변 1점 리뷰(“탈퇴 전화 무응답”) 남음 <span class="badge b-action">주의</span></div><span class="bar2"><i style="width:52%"></i></span></div></li>
+<li><span class="sn">05</span><div class="sb lv5"><span class="nm">망설임 제거 · 환불·체험 같은 장치</span><div class="ds">무료 사주 후킹 · 시럽인연 무료 상담 · 세라젬 음료쿠폰은 이미 있지만 퍼널 단계로 측정되지 않음 <span class="badge b-hold">[확인 필요]</span></div><span class="bar2"><i style="width:46%"></i></span></div></li>
+<li><span class="sn">06</span><div class="sb lv6"><span class="nm">결제 간편성</span><div class="ds">카카오 1클릭 가입은 시트 전제에만 있고, 결제·재결제 구간은 GA4 주요 이벤트 0건이라 측정되지 않음 <span class="badge b-hold">[확인 필요]</span></div><span class="bar2"><i style="width:30%"></i></span></div></li>
+</ol>
+<div class="legend"><span><i style="background:#0d1b2a"></i>막대 길이는 “단계 준비도”의 시각 표시(추정)이며 전환율이 아닙니다</span></div>
+</div>
+
+<h3>단계별 실측 진단</h3>
+<div class="tw"><table>
+<thead><tr><th>단계</th><th>지금 상태 · 근거</th><th>병목 판정</th><th>이번 주 실행</th><th>측정 방법(제안)</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">① 인지</td><td>아티클 232편 중 sitemap 등재 0편 · H1 0/14페이지 · 유튜브 24편·구독 38명이 웹·앱·블로그 어디에도 링크 없음</td><td><span class="badge b-risk">위험</span> 발견 경로가 내부 링크 하나에만 의존</td><td>상위 20편 제목·메타 + sitemap 등재 · 유튜브 링크 연결</td><td>GSC 노출·색인 수, 채널별 유입 세션</td></tr>
+<tr><td class="nw cell-b">② 호기심</td><td><code>/silovematch</code> 518회 조회 · 사용자 325명 · 평균 체류 1초(전체 평균 36초)</td><td><span class="badge b-risk">위험</span> 매출 49% 상품의 문이 1초 만에 닫힘</td><td>첫 화면 로딩·렌더 오류 점검, 상담 CTA를 이미지 밖 텍스트로</td><td>체류 30초 이상 비율 · CTA 클릭률</td></tr>
+<tr><td class="nw cell-b">③ 정보 습득</td><td>GA4 AI Assistant 378세션(참여율 60.6%), 자연검색 3,057세션(69.4%) — 수요는 있음. 다만 아티클 개별 색인 0, <code>author=관리자</code>, FAQ 0건</td><td><span class="badge b-risk">위험</span> 질문이 와도 인용할 자산이 없음</td><td>아티클 하단 Q&amp;A 3문항(FAQPage) · 엔티티 정의 문장 고정</td><td>AI 답변 인용 건수 · 아티클 개별 세션</td></tr>
+<tr><td class="nw cell-b">④ 의심 해소</td><td>Play 리뷰 161건(설치 1만+ → 1.6%) · 부정 3.8% / 시럽 부정 7.9% · 불만 1위가 결제·과금, 2위가 지역 매칭</td><td><span class="badge b-action">주의</span> 리뷰 모수가 얇고 부정 대응이 수동</td><td>48시간 공개 답변 템플릿 3종 · 안전·사기 걱정 콘텐츠 주 2회</td><td>리뷰 응답률, 상담 신청 전환</td></tr>
+<tr><td class="nw cell-b">⑤ 망설임 제거</td><td>무료 사주 후킹·무료 상담·음료쿠폰 등 장치가 흩어져 있고, 체험·환불·보증 문구의 실측 자료는 없음</td><td><span class="badge b-hold">[확인 필요]</span> 장치가 있어도 단계로 설계되지 않음</td><td>가입 직후→첫 모임 전→결제 직전 3단 반박 제거 시퀀스 설계</td><td>첫 모임 신청률 · 망설임 단계 이탈률</td></tr>
+<tr><td class="nw cell-b">⑥ 결제 간편성</td><td>카카오 1클릭 가입은 시트 전제 · GA4 주요 이벤트(store_click·consult_submit 등) 0건 · 재결제율 미계측</td><td><span class="badge b-hold">[확인 필요]</span> 측정 자체가 없음</td><td>GA4 이벤트 6종 + UTM 복구 → 유입→가입→프로필→첫 모임→결제→재결제 구간 연결</td><td>구간별 전환율 · 재결제율</td></tr>
+</tbody></table></div>
+
+<h3>주간 전환율 · 싱크홀 진단</h3>
+<p class="src">주 1회(월요일 주간회의 전) 갱신. 실측이 없으면 <mark>[확인 필요]</mark>로 두고, 추정치를 채우지 않습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>구간</th><th>전환율 정의(제안)</th><th class="num">현재</th><th class="num">기준선</th><th>측정 근거</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">① → ②</td><td>검색·SNS·광고 유입 세션 → 핵심 상품 페이지 조회</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>GA4 페이지 조회는 있으나 유입-도달 연결 미측정</td></tr>
+<tr><td class="nw cell-b">② → ③</td><td>상품·아티클 체류 30초 이상 비율</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>평균 참여시간 36초, <code>/silovematch</code> 1초만 실측</td></tr>
+<tr><td class="nw cell-b">③ → ④</td><td>후기·리뷰·상담 페이지 도달률</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>리뷰 페이지 유입 이벤트 없음</td></tr>
+<tr><td class="nw cell-b">④ → ⑤</td><td>상담·체험·쿠폰 신청률</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>consult_submit 이벤트 없음</td></tr>
+<tr><td class="nw cell-b">⑤ → ⑥</td><td>가입 완료율(랜딩 → 회원가입 완료)</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>12/14부터 웹앱 가입 완료를 전환으로 추적 중</td></tr>
+<tr><td class="nw cell-b">⑥ → 재결제</td><td>재결제율·재참여율</td><td class="num">[확인 필요]</td><td class="num">[확인 필요]</td><td>Admin 통계에 재결제율 미계측</td></tr>
+</tbody></table></div>
+<div class="note action"><span class="lbl">Sinkhole rule · 제안</span><b>판정 규칙(제안)</b> — 매주 같은 요일 같은 정의로 계산해 직전 4주 중간값과 비교하고, <b>20% 이상 떨어진 단계 1개</b>만 그 주의 싱크홀로 지정합니다. 지표는 양(세션·조회)과 질(체류·브랜드 검색·문의 전환)을 함께 보고, 둘이 엇갈리면 질 지표를 우선합니다. 이 규칙과 기준선은 12/15 주간회의에서 확정합니다.</div>
+
+<h3>시놀 적용안 8건 · 방송 분석에서 옮긴 실행</h3>
+<div class="tw"><table>
+<thead><tr><th class="num">#</th><th>실행안</th><th>담당</th><th>기한</th><th>측정 지표</th></tr></thead>
+<tbody>
+<tr><td class="num">Y1</td><td class="cell-b">싱크홀 6단계로 퍼널 재정의 — 인지→호기심→정보→의심 해소→망설임 제거→결제</td><td>김연재 협업·지원 · 최지영 기획</td><td>2026-12-22 <mark>[확인 필요]</mark></td><td>단계별 전환율</td></tr>
+<tr><td class="num">Y2</td><td class="cell-b">전환 태그·UTM 복구 후 유입→가입→프로필→첫 모임→결제→재결제 구간 측정</td><td>우종선 개발 리드</td><td>3주 실행 기간 내</td><td>GA4 주요 이벤트 0건 해소</td></tr>
+<tr><td class="num">Y3</td><td class="cell-b">회원 실제 질문·불안(안전·사기 걱정·혼자 가도 되는지) 콘텐츠 시리즈</td><td>김미숙 이사 · 이정은 인턴</td><td>주 2회 <mark>[확인 필요]</mark></td><td>브랜드 검색량·체류시간·가입 전환</td></tr>
+<tr><td class="num">Y4</td><td class="cell-b">검색·AEO/GEO 자산 정비 — 홈페이지·블로그·후기 표기 일관화</td><td>최지영 기획 · 우종선 개발</td><td>2027-01 <mark>[확인 필요]</mark></td><td>AI 답변 인용 여부·검색 노출</td></tr>
+<tr><td class="num">Y5</td><td class="cell-b">CRM·SMS 반박 제거 시퀀스 — 가입 직후→첫 모임 전→결제 망설임→이탈 징후</td><td>최지영 선임 매니저</td><td>CRM 정비와 병행</td><td>첫 모임 신청률·재방문율</td></tr>
+<tr><td class="num">Y6</td><td class="cell-b">데일리 마케팅 리포트 — 키워드 노출·많이 읽힌 콘텐츠·퍼널 이상치·오늘 실행 제안</td><td>김연재 부사장(마케팅 운영)</td><td>매일 아침 요약과 결합</td><td>리포트 발송·실행 완료율</td></tr>
+<tr><td class="num">Y7</td><td class="cell-b">신규 유입 서비스(일자리·사주·AI 안부 전화)를 재구매·확장 장치로 평가</td><td>김민지 대표 총괄</td><td>2027 마일스톤</td><td>진성 회원 6,000명 <mark>[정의 확인 필요]</mark>·재참여율</td></tr>
+<tr><td class="num">Y8</td><td class="cell-b">온보딩 7일 챌린지와 운영자 피드백 환경 설계</td><td>김미숙 이사</td><td><mark>[확인 필요]</mark></td><td>7일 내 첫 경험 비율 60% 목표</td></tr>
+</tbody></table></div>
+
+<h3>실행 로드맵 · 12/15 → 2027-01</h3>
+<div class="flow">
+<div class="step"><span class="t">W1 · 12/15~12/21</span><b>측정 복구</b><span>GA4 이벤트 6종·UTM·태그 복구, 상위 20편 제목·메타, sitemap 등재</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W2 · 12/22~12/28</span><b>퍼널 재정의</b><span>6단계 전환율 첫 측정, 안전·불안 콘텐츠 1편, 리뷰 답변 템플릿 3종</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W3 · 2027-01</span><b>AEO/GEO 자산</b><span>FAQPage·엔티티·llms.txt 정비, CRM 반박 제거 시퀀스 가동</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W4 · 2027-01 하순</span><b>온보딩·확장</b><span>7일 챌린지·운영자 피드백 환경, 재결제·확장 지표 첫 판정</span></div>
+</div>
+
+<h3>채널에서 싱크홀까지 · 연동 구조</h3>
+<div class="panel">
+<p class="cap">유입 3갈래가 랜딩에서 합쳐지고, 검색 최적화 4개 축(SEO·AEO·GEO·ASO)이 인지·정보 단계를 받칩니다. 단계별 측정은 GA4 이벤트 6종이 전제입니다.</p>
+<div class="swipe"><svg viewBox="0 0 700 250" style="min-width:600px" role="img" aria-label="오프라인·퍼포먼스·외부모임 유입이 랜딩을 거쳐 가입으로 이어지는 채널 연동 구조">
+<defs><marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#718096"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<rect x="8" y="20" width="150" height="46" rx="8" fill="#fff" stroke="#e2e8f0"/><rect x="8" y="20" width="3" height="46" fill="#c9a84c"/><text x="88" y="48">오프라인 225.5만</text>
+<rect x="8" y="102" width="150" height="46" rx="8" fill="#fff" stroke="#e2e8f0"/><rect x="8" y="102" width="3" height="46" fill="#2dd4bf"/><text x="88" y="130">퍼포먼스 279.5만</text>
+<rect x="8" y="184" width="150" height="46" rx="8" fill="#fff" stroke="#e2e8f0"/><rect x="8" y="184" width="3" height="46" fill="#4ade80"/><text x="88" y="212">외부모임 유치</text>
+<rect x="250" y="90" width="160" height="72" rx="8" fill="#0d1b2a"/><text x="330" y="118" fill="#f7f5f0">랜딩 · 웹 · 앱</text><text x="330" y="138" font-size="11" fill="#c9a84c">/silovematch · /meeting</text>
+<rect x="520" y="90" width="172" height="72" rx="8" fill="#fff" stroke="#c9a84c" stroke-width="2"/><text x="606" y="118">가입 · 첫 모임</text><text x="606" y="139" font-size="11" fill="#4a5568">목표 10,000 / 예상 7,283</text>
+<rect x="250" y="8" width="160" height="36" rx="18" fill="#e6faf7" stroke="#2dd4bf"/><text x="330" y="31" font-size="12">SEO · AEO · GEO</text>
+<rect x="250" y="202" width="160" height="36" rx="18" fill="#faf3dc" stroke="#c9a84c"/><text x="330" y="225" font-size="12">ASO (스토어 4종)</text>
+</g>
+<g stroke="#718096" stroke-width="1.5" fill="none" marker-end="url(#ar1)">
+<path d="M158 43 L200 43 Q226 43 236 70 L248 98"/><path d="M158 125 L248 125"/><path d="M158 207 L200 207 Q226 207 236 180 L248 152"/>
+<path d="M330 44 L330 88"/><path d="M330 202 L330 164"/><path d="M410 125 L518 125"/>
+</g>
+</svg></div>
+<div class="legend"><span><i style="background:#0d1b2a"></i>규모·가입 수치는 「요약」 시트 기준(재계산 없음)</span><span><i style="background:#c9a84c"></i>전환 판정은 06 웹 탭 GA4 이벤트 6종 배포 후</span></div>
+</div>
+
+<div class="note risk"><span class="lbl">주의점 · 방송에서 확인된 위험</span><b>① 네이버 자동발행 금지</b> — 계정 제한 위험이 있어 임시저장까지만 권장됐습니다. <b>② 체험단·리뷰 표시 의무와 성과 과장 광고 규제</b> — "매출 2배"류 표현을 시놀 자산에 그대로 쓰지 않습니다. <b>③ 시니어·만남 영역은 효능식 표현 금지</b> — 안전과 신뢰가 핵심이므로 "효과 보장"으로 읽히는 문구는 쓰지 않습니다.</div>
+</section>
+
+<!-- 02 예산·믹스 -->
+<section role="tabpanel" id="pane-mix" aria-labelledby="tab-mix" tabindex="0" hidden>
+<div class="sec-head"><h2>12월 마케팅 믹스 — 채널별</h2><span class="kicker">03 · Budget &amp; Mix</span></div>
+<p class="src">출처: <code>시놀_Marketing_Plan_202612_latest.xlsx</code> 「요약」 시트(2026-12-14 19:31 수정본, 9시트). 예산·가입·CPA는 시트 값을 그대로 옮겼고 재계산하지 않았습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>구분</th><th>액션</th><th>담당</th><th class="num">월 예산(원)</th><th class="num">비중</th><th class="num">예상 가입</th><th class="num">CPA(원)</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="badge b-new">퍼포먼스</span></td><td>퍼포먼스 마케팅(구글·유튜브·네이버·Meta) — 소재: 시놀단체미팅·시놀트립·시럽 데이팅앱·시럽인연</td><td>이정은 인턴 · 김연재</td><td class="num">2,795,000</td><td class="num">55.3%</td><td class="num">2,792</td><td class="num">1,001</td></tr>
+<tr><td class="nw" rowspan="12"><span class="badge b-action">오프라인</span></td><td>모임 대량유치 — 모임장 설득 혜택·행사 지원·소개 촬영 지원</td><td>김민지 대표 · 김미숙 이사</td><td class="num">550,000</td><td class="num">10.9%</td><td class="num">2,000</td><td class="num">275</td></tr>
+<tr><td>세라젬 오프라인 가입 전환 — 웰라운지 현장 가입 → 음료쿠폰 결제(12/21 시작)</td><td>김민지 대표 · 박희수 매니저</td><td class="num">135,000</td><td class="num">2.7%</td><td class="num">300</td><td class="num">450</td></tr>
+<tr><td>코웨이 뉴스레터(1월) — 결합상품 고객 뉴스레터 게재 → 가입</td><td>김민지 대표 · 박희수 매니저</td><td class="num">100,000</td><td class="num">2.0%</td><td class="num">189</td><td class="num">529</td></tr>
+<tr><td>메리미 아파트단지 시럽인연 설명회 — 월 1회 × 회당 200명</td><td>김민지 대표 · 김진희 총괄</td><td class="num">0</td><td class="num">0%</td><td class="num">20</td><td class="num">0</td></tr>
+<tr><td>토스 앱 내 5060 모임 찾기 미니앱 → 시놀 가입(1월 이월 · 12월 0명)</td><td>김연재 · 우종선 리드</td><td class="num">0</td><td class="num">0%</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>복지관·교회 AI 활용 교육 — 월 4회 × 50명</td><td>김미숙 이사</td><td class="num">200,000</td><td class="num">4.0%</td><td class="num">160</td><td class="num">1,250</td></tr>
+<tr><td>현수막(오프라인) — 등산로 입구·지하철역 인근 지정게시대 3건</td><td>최은경 팀장</td><td class="num">420,000</td><td class="num">8.3%</td><td class="num">90</td><td class="num">4,667</td></tr>
+<tr><td>S배너(LED 디지털 패널) — 노원구청 앞·문화의거리, 12/21~1/20 1개월</td><td>김미숙 이사</td><td class="num">550,000</td><td class="num">10.9%</td><td class="num">120</td><td class="num">4,583</td></tr>
+<tr><td>보도자료 — 월 2건(제휴·서비스 출시 소식)</td><td>김민지 대표</td><td class="num">0</td><td class="num">0%</td><td class="num">90</td><td class="num">0</td></tr>
+<tr><td>콘텐츠 마케팅(월별 후기) — 시놀단체미팅·시놀트립 후기</td><td>박희수 매니저 · 이정은 인턴</td><td class="num">0</td><td class="num">0%</td><td class="num">72</td><td class="num">0</td></tr>
+<tr><td>지인 추천 이벤트 — 추천인·피추천인 보상(포인트 + 추첨 쿠폰)</td><td>최지영 선임 · 김성민 인턴</td><td class="num">300,000</td><td class="num">5.9%</td><td class="num">450</td><td class="num">667</td></tr>
+<tr><td>CRM 카카오톡 알림톡 — 시놀트립·시놀단체미팅 안내(기충전 잔액 사용, 추가 비용 0원)</td><td>최지영 선임</td><td class="num">0</td><td class="num">0%</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="nw"><span class="badge b-hold">기존</span></td><td>기존 가입(Organic) — 마케팅 없이 들어오던 월 기본 가입</td><td>—</td><td class="num">0</td><td class="num">0%</td><td class="num">1,000</td><td class="num">0</td></tr>
+</tbody>
+<tfoot><tr><td colspan="3">합계 · 대표님 시트 정본(확정)</td><td class="num">5,050,000</td><td class="num">100%</td><td class="num">7,283</td><td class="num">693</td></tr></tfoot>
+</table></div>
+<div class="note"><span class="lbl">Budget confirmed</span><b>예산 확정</b> — 월 마케팅 예산은 <b>5,050,000원</b>(퍼포먼스 2,795,000원 + 오프라인 2,255,000원)으로 2026-12-15 대표님 시트 기준 확정입니다. 이 화면·원장·Slack이 같은 숫자를 씁니다. 집행 중 CPA가 기준(퍼포먼스 1,001원 · 전체 693원)을 넘는 매체는 주간회의에서 재배분합니다.</div>
+
+<div class="charts">
+<div class="panel">
+<span class="ph">Media mix · 02 시트 합계</span>
+<h4>매체별 예산과 예상 가입</h4>
+<p class="cap">막대는 월 예산(원), 끝 숫자는 예산과 예상 가입입니다.</p>
+<svg viewBox="0 0 380 176" role="img" aria-label="매체별 예산과 예상 가입: 네이버 85만원 497명, 메타 74만5천원 862명, 구글 65만원 861명, 유튜브 55만원 572명">
+<g font-size="11.5">
+<text x="0" y="42">네이버</text><rect x="62" y="30" width="230" height="18" rx="3" fill="#0d1b2a"/><text class="m" x="298" y="43" font-size="10.5">85만 · 497명</text>
+<text x="0" y="74">Meta</text><rect x="62" y="62" width="201" height="18" rx="3" fill="#1a2f45"/><text class="m" x="269" y="75" font-size="10.5">74.5만 · 862명</text>
+<text x="0" y="106">구글</text><rect x="62" y="94" width="176" height="18" rx="3" fill="#243b55"/><text class="m" x="244" y="107" font-size="10.5">65만 · 861명</text>
+<text x="0" y="138">유튜브</text><rect x="62" y="126" width="149" height="18" rx="3" fill="#0f5f56"/><text class="m" x="217" y="139" font-size="10.5">55만 · 572명</text>
+</g>
+<line x1="62" y1="152" x2="352" y2="152" stroke="#e2e8f0"/>
+<text class="m mu" x="62" y="167" font-size="10">합계 279.5만 · 2,792명 · CPA 1,001원</text>
+</svg>
+</div>
+<div class="panel">
+<span class="ph">Service mix · 02 시트 합계</span>
+<h4>서비스별 예산과 예상 가입</h4>
+<p class="cap">시럽 데이팅앱은 예산 미배정(—)입니다.</p>
+<svg viewBox="0 0 380 176" role="img" aria-label="서비스별 예산과 예상 가입: 시놀트립 95만원 729명, 시놀사주 80만원 1142명, 시놀단체미팅 69만5천원 338명, 시럽인연 35만원 583명">
+<g font-size="11.5">
+<text x="0" y="42">시놀트립</text><rect x="74" y="30" width="212" height="18" rx="3" fill="#0d1b2a"/><text class="m" x="292" y="43" font-size="10.5">95만 · 729</text>
+<text x="0" y="74">시놀사주</text><rect x="74" y="62" width="178" height="18" rx="3" fill="#1a2f45"/><text class="m" x="258" y="75" font-size="10.5">80만 · 1,142</text>
+<text x="0" y="106">단체미팅</text><rect x="74" y="94" width="155" height="18" rx="3" fill="#243b55"/><text class="m" x="235" y="107" font-size="10.5">69.5만 · 338</text>
+<text x="0" y="138">시럽인연</text><rect x="74" y="126" width="78" height="18" rx="3" fill="#0f5f56"/><text class="m" x="158" y="139" font-size="10.5">35만 · 583</text>
+</g>
+<line x1="74" y1="152" x2="352" y2="152" stroke="#e2e8f0"/>
+<text class="m mu" x="74" y="167" font-size="10">퍼포먼스 합계 279.5만 · 2,792명</text>
+</svg>
+</div>
+</div>
+
+<h3>퍼포먼스 상세 — 매체 × 서비스</h3>
+<p class="src">도전 목표 CPA 약 1,000원의 전제: ① 무료 사주를 가입 조건으로 건 후킹(퍼포먼스 예산의 약 40%) ② 구글·메타 앱 캠페인으로 CPC 인하 ③ 카카오 1클릭 가입 ④ 전용 랜딩 ⑤ CPA 1,500원 넘는 광고그룹은 주간 단위 즉시 중단·이동.</p>
+<details class="more"><summary>퍼포먼스 상세 보기 — 매체 4 × 서비스 5, 20행</summary><div class="tw"><table>
+<thead><tr><th>매체</th><th>서비스</th><th>캠페인 유형</th><th class="num">월 예산(원)</th><th class="num">CPC(원)</th><th class="num">클릭</th><th class="num">전환율</th><th class="num">예상 가입</th><th class="num">CPA(원)</th></tr></thead>
+<tbody>
+<tr><td rowspan="5" class="nw cell-b">구글</td><td>시놀단체미팅</td><td>앱 캠페인(설치→가입)</td><td class="num">100,000</td><td class="num">200</td><td class="num">500</td><td class="num">13%</td><td class="num">65</td><td class="num">1,538</td></tr>
+<tr><td>시놀트립</td><td>앱 캠페인(설치→가입)</td><td class="num">200,000</td><td class="num">150</td><td class="num">1,333</td><td class="num">16%</td><td class="num">213</td><td class="num">939</td></tr>
+<tr><td>시놀사주</td><td>앱 캠페인 · 무료 사주 후킹</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽 데이팅앱</td><td>앱 캠페인(설치→가입)</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽인연</td><td>홈페이지 · 무료 상담 후킹</td><td class="num">350,000</td><td class="num">120</td><td class="num">2,917</td><td class="num">20%</td><td class="num">583</td><td class="num">600</td></tr>
+<tr><td rowspan="5" class="nw cell-b">네이버</td><td>시놀단체미팅</td><td>검색광고(파워링크)</td><td class="num">300,000</td><td class="num">350</td><td class="num">857</td><td class="num">14%</td><td class="num">120</td><td class="num">2,500</td></tr>
+<tr><td>시놀트립</td><td>검색광고(파워링크)</td><td class="num">400,000</td><td class="num">300</td><td class="num">1,333</td><td class="num">17%</td><td class="num">227</td><td class="num">1,762</td></tr>
+<tr><td>시놀사주</td><td>GFA · 무료 사주 후킹</td><td class="num">150,000</td><td class="num">180</td><td class="num">833</td><td class="num">18%</td><td class="num">150</td><td class="num">1,000</td></tr>
+<tr><td>시럽 데이팅앱</td><td>GFA 성과형 디스플레이</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽인연</td><td>GFA 성과형 디스플레이</td><td class="num">0</td><td class="num">220</td><td class="num">0</td><td class="num">12%</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td rowspan="5" class="nw cell-b">유튜브</td><td>시놀단체미팅</td><td>인스트림(전환 캠페인)</td><td class="num">100,000</td><td class="num">200</td><td class="num">500</td><td class="num">11%</td><td class="num">55</td><td class="num">1,818</td></tr>
+<tr><td>시놀트립</td><td>인스트림(전환 캠페인)</td><td class="num">250,000</td><td class="num">150</td><td class="num">1,667</td><td class="num">13%</td><td class="num">217</td><td class="num">1,152</td></tr>
+<tr><td>시놀사주</td><td>인스트림 · 무료 사주 후킹</td><td class="num">200,000</td><td class="num">120</td><td class="num">1,667</td><td class="num">18%</td><td class="num">300</td><td class="num">667</td></tr>
+<tr><td>시럽 데이팅앱</td><td>—</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽인연</td><td>인스트림(전환 캠페인)</td><td class="num">0</td><td class="num">150</td><td class="num">0</td><td class="num">10%</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td rowspan="5" class="nw cell-b">Meta<br>(Facebook·Instagram)</td><td>시놀단체미팅</td><td>릴스·피드 광고(전환 캠페인) — UTM 4종(info·mood·excite·trust)</td><td class="num">195,000</td><td class="num">220</td><td class="num">886</td><td class="num">11%</td><td class="num">98</td><td class="num">1,990</td></tr>
+<tr><td>시놀트립</td><td>릴스·피드 광고(전환 캠페인)</td><td class="num">100,000</td><td class="num">180</td><td class="num">556</td><td class="num">13%</td><td class="num">72</td><td class="num">1,389</td></tr>
+<tr><td>시놀사주</td><td>릴스 · 무료 사주 후킹</td><td class="num">450,000</td><td class="num">130</td><td class="num">3,462</td><td class="num">20%</td><td class="num">692</td><td class="num">650</td></tr>
+<tr><td>시럽 데이팅앱</td><td>—</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽인연</td><td>릴스·피드 광고(전환 캠페인)</td><td class="num">0</td><td class="num">200</td><td class="num">0</td><td class="num">10%</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody>
+<tfoot><tr><td colspan="3">합계</td><td class="num">2,795,000</td><td class="num">—</td><td class="num">16,511</td><td class="num">16.9%</td><td class="num">2,792</td><td class="num">1,001</td></tr></tfoot>
+</table></div>
+
+</details>
+<h3>매체별 · 서비스별 요약</h3>
+<div class="tw"><table style="min-width:520px">
+<thead><tr><th>매체</th><th class="num">월 예산(원)</th><th class="num">비중</th><th class="num">예상 가입</th><th class="num">CPA(원)</th></tr></thead>
+<tbody>
+<tr><td>구글</td><td class="num">650,000</td><td class="num">23.3%</td><td class="num">861</td><td class="num">755</td></tr>
+<tr><td>네이버</td><td class="num">850,000</td><td class="num">30.4%</td><td class="num">497</td><td class="num">1,710</td></tr>
+<tr><td>유튜브</td><td class="num">550,000</td><td class="num">19.7%</td><td class="num">572</td><td class="num">962</td></tr>
+<tr><td>Meta(Facebook·Instagram)</td><td class="num">745,000</td><td class="num">26.7%</td><td class="num">862</td><td class="num">864</td></tr>
+</tbody>
+<tfoot><tr><td>합계</td><td class="num">2,795,000</td><td class="num">100%</td><td class="num">2,792</td><td class="num">1,001</td></tr></tfoot>
+</table></div>
+<div class="tw"><table style="min-width:520px">
+<thead><tr><th>서비스</th><th class="num">월 예산(원)</th><th class="num">비중</th><th class="num">예상 가입</th><th class="num">CPA(원)</th></tr></thead>
+<tbody>
+<tr><td>시놀단체미팅</td><td class="num">695,000</td><td class="num">24.9%</td><td class="num">338</td><td class="num">2,056</td></tr>
+<tr><td>시놀트립</td><td class="num">950,000</td><td class="num">34.0%</td><td class="num">729</td><td class="num">1,303</td></tr>
+<tr><td>시놀사주</td><td class="num">800,000</td><td class="num">28.6%</td><td class="num">1,142</td><td class="num">701</td></tr>
+<tr><td>시럽 데이팅앱</td><td class="num">미배정</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>시럽인연</td><td class="num">350,000</td><td class="num">12.5%</td><td class="num">583</td><td class="num">600</td></tr>
+</tbody>
+<tfoot><tr><td>합계</td><td class="num">2,795,000</td><td class="num">100%</td><td class="num">2,792</td><td class="num">1,001</td></tr></tfoot>
+</table></div>
+
+<h3>믹스 설계 포인트 · 시트 원문 요약</h3>
+<ol class="clean">
+<li>토스 미니앱을 1월로 이월해 12월 예상 가입은 <b>7,283명(달성률 73%)</b>입니다. 목표 10,000명까지 2,717명이 부족하며, 토스 오픈일·노출 지면이 확정되면 「오프라인」 시트 K9에 예상치를 입력합니다.</li>
+<li>퍼포먼스 도전 목표 CPA 약 1,001원. 무료 사주 후킹·앱 캠페인·카카오 1클릭 가입이 전제입니다. 실측 CPA가 <b>1,500원을 넘으면 약 929명이 줄어</b> 목표 미달 폭이 그만큼 커집니다.</li>
+<li>시놀사주·시놀트립은 별도 액션이 아니라 퍼포먼스 광고 소재로 운영합니다. 서비스별 실적은 「KPI트래킹」 시트의 퍼포먼스 세부 행에서 따로 봅니다.</li>
+<li>세라젬은 12/21(4주차) 시작이라 12월은 300명만 반영했습니다. 1월부터 월 1,200명 수준이 되면 목표 미달 폭이 줄어듭니다.</li>
+<li>현수막은 등산로 입구·지하철 출구에 임의로 걸면 옥외광고물법 위반(과태료) 대상입니다. 구청 지정게시대만 쓰고, QR은 시놀워크·모임 랜딩으로 연결합니다.</li>
+<li>채널별 실적을 분리 집계하려면 가입 경로 코드(UTM·모임 초대코드·세라젬 QR·토스 미니앱 유입 코드)가 사전 준비에 반드시 포함돼야 합니다.</li>
+<li>CRM 카카오톡 알림톡은 이미 충전된 잔액 약 100만 원을 쓰므로 추가 예산은 0원입니다. 정보성 안내만 발송 가능하고 템플릿 심사가 필요합니다. 신규 가입 수치에는 반영하지 않았습니다.</li>
+</ol>
+
+<h3>UTM 규칙 · 「UTM」 시트</h3>
+<div class="tw"><table>
+<thead><tr><th>구분</th><th>값</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td class="nw mono">source</td><td class="mono">google / meta / kakao / naver / youtube / offline / qr / other</td><td>유입 발생 소스 = 광고 매체</td></tr>
+<tr><td class="nw mono">medium</td><td class="mono">cpc / da / sa / social / email / poster / namecard / blog</td><td>유입 방식 = 광고 유형 (DA = Display Ads, SA = Search Ads)</td></tr>
+<tr><td class="nw mono">campaign</td><td class="mono">meeting_info_2611 · meeting_mood_2611 · meeting_excite_2611 · meeting_trust_2611 · silovematch_invitation · poster_qr_2412 등</td><td>광고 캠페인 이름(소문자, 띄어쓰기 대신 _)</td></tr>
+</tbody></table></div>
+<p class="src">메타 UTM 누락은 별건으로 정리했습니다 — 2026-12-14부터는 웹앱 회원가입 완료를 전환으로 추적합니다(<a href="#ticket">09 개발·기획 요청</a> 참조).</p>
+</section>
+
+<!-- 03 오프라인·제휴 -->
+<section role="tabpanel" id="pane-offline" aria-labelledby="tab-offline" tabindex="0" hidden>
+<div class="sec-head"><h2>오프라인·제휴 — 가입 산출 근거</h2><span class="kicker">04 · Offline &amp; Partners</span></div>
+<p class="src">출처: 「오프라인」 시트. 예상 가입 = 모수 × 전환1 × 전환2 × 전환3 (빈 칸은 1로 계산). 가정치(파란 글씨)는 담당자가 실적으로 보정합니다.</p>
+<div class="tw"><table>
+<thead><tr><th>채널</th><th>담당</th><th>모수</th><th>전환</th><th class="num">예상 가입</th><th class="num">월 예산(원)</th><th class="num">CPA(원)</th></tr></thead>
+<tbody>
+<tr><td class="cell-b">모임 대량유치</td><td class="nw">김민지 대표 · 김미숙 이사</td><td>유치 목표 모임 50개 × 모임당 50명</td><td>단체 가입률 80%</td><td class="num">2,000</td><td class="num">550,000</td><td class="num">275</td></tr>
+<tr><td class="cell-b">세라젬 오프라인 가입 전환</td><td class="nw">김민지 대표 · 박희수 매니저</td><td>웰라운지 월 체험 방문객 6,000명</td><td>안내 도달 50% × 음료쿠폰 결제 40% × 12월 운영 25%(12/21~)</td><td class="num">300</td><td class="num">135,000</td><td class="num">450</td></tr>
+<tr><td class="cell-b">코웨이 뉴스레터(1월)</td><td class="nw">김민지 대표 · 박희수 매니저</td><td>발송 350,000건</td><td>오픈 18% × 클릭 1.5% × 랜딩→가입 20%</td><td class="num">189</td><td class="num">100,000</td><td class="num">529</td></tr>
+<tr><td class="cell-b">복지관·교회 AI 활용 교육</td><td class="nw">김미숙 이사</td><td>월 4회 × 회당 50명</td><td>교육 중 앱 가입 80%</td><td class="num">160</td><td class="num">200,000</td><td class="num">1,250</td></tr>
+<tr><td class="cell-b">메리미 아파트단지 시럽인연 설명회</td><td class="nw">김민지 대표 · 김진희 총괄</td><td>월 1회 × 200명</td><td>현장 앱 가입 10%(가정)</td><td class="num">20</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="cell-b">토스 「5060 모임찾기」 미니앱</td><td class="nw">김연재 · 우종선 리드</td><td>1월 오픈 후 입력(방문→가입 15% 목표)</td><td>—</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="cell-b">현수막(등산로·지하철역)</td><td class="nw">최은경 팀장</td><td>지정게시대 3개소 × 15일</td><td>건당 QR·검색 유입 75 × 가입 40%</td><td class="num">90</td><td class="num">420,000</td><td class="num">4,667</td></tr>
+<tr><td class="cell-b">S배너(LED 디지털 패널)</td><td class="nw">김미숙 이사</td><td>월 QR·검색 유입 300(가정)</td><td>유입→가입 40%</td><td class="num">120</td><td class="num">550,000</td><td class="num">4,583</td></tr>
+<tr><td class="cell-b">보도자료</td><td class="nw">김민지 대표</td><td>월 2건 × 매체 10곳 × 매체당 유입 15</td><td>유입→가입 30%</td><td class="num">90</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="cell-b">콘텐츠 마케팅(월별 후기)</td><td class="nw">박희수 매니저</td><td>월 2편 × 편당 조회 3,000</td><td>조회→유입 3% × 가입 40%</td><td class="num">72</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="cell-b">지인 추천 이벤트</td><td class="nw">최지영 선임</td><td>추천 참여 회원 300명 × 1.5명</td><td>—</td><td class="num">450</td><td class="num">300,000</td><td class="num">667</td></tr>
+<tr><td class="cell-b">CRM 카카오톡 알림톡</td><td class="nw">최지영 선임</td><td>발송 가능 125,000건(잔액 100만 원 ÷ 8원)</td><td>기존 회원 대상 → 신규 가입 0 가정</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="cell-b">기존 가입(Organic)</td><td>—</td><td>월 기본 가입 1,000명</td><td>—</td><td class="num">1,000</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody>
+<tfoot><tr><td colspan="4">합계 · 기존 가입 포함</td><td class="num">4,491</td><td class="num">2,255,000</td><td class="num">502</td></tr></tfoot>
+</table></div>
+<div class="note"><span class="lbl">Alimtalk</span><b>알림톡 가정</b> — 기충전 잔액 1,000,000원, 건당 8원 가정으로 발송 가능 125,000건. 시놀트립 안내 62,500건 / 시놀단체미팅 안내 62,500건으로 나눠 봤습니다. 단가는 발송 대행사 요금표(건당 약 7~10원대) 확인 후 수정합니다.</div>
+
+<h3>외부모임 유치 — 접촉 목록</h3>
+<p class="src">출처: 「외부모임유치」 시트(김미숙 이사, 기관·기업·모임 종류 3열)와 「외부모임 밍노트」 시트의 접촉 기록.</p>
+<div class="tw"><table>
+<thead><tr><th>담당</th><th>기관·기업</th><th>모임 종류 / 메모</th></tr></thead>
+<tbody>
+<tr><td rowspan="4" class="nw cell-b">김미숙 이사</td><td>한국여성경제인협회 남서울지회</td><td>분과 모임 · 동아리 모임 — 12월 행사 협찬(시럽인연 홍보 및 330만 원권 협찬), 분과 회비를 통한 모임 가입 설득 예정</td></tr>
+<tr><td>수서 안디옥교회</td><td>기관</td></tr>
+<tr><td>고려대학교 창업경영대학원교우회</td><td>참석은 못 하고 단톡 안내만 함</td></tr>
+<tr><td>아름다운화실 청담아트살롱</td><td>시놀아트 권유 및 모임 오픈 홍보</td></tr>
+<tr><td rowspan="5" class="nw cell-b">김민지 대표</td><td>베테랑소사이어티</td><td>접촉 목록</td></tr>
+<tr><td>로타리클럽 3640지구</td><td>접촉 목록</td></tr>
+<tr><td>도산아카데미</td><td>접촉 목록</td></tr>
+<tr><td>꿈꾸는요새</td><td>접촉 목록</td></tr>
+<tr><td>코리안시니어즈</td><td>접촉 목록</td></tr>
+</tbody></table></div>
+<div class="note risk"><span class="lbl">Gap</span><b>이 시트의 빈칸</b> — 예산·목표 인원·전환 가정이 없어 「모임 대량유치 2,000명(55만 원, CPA 275원)」과 연결되지 않습니다. <b>누가 몇 개 모임을 언제까지, 몇 명 목표</b>로 숫자를 붙이지 않으면 메모로 남습니다. 요청 항목 21번으로 등록해 두었습니다.</div>
+
+<h3>오프라인 광고 단가 조사</h3>
+<p class="src">출처: 「오프라인_조사」 시트. 단가가 확인된 항목만 '확인'으로 표시했습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>매체</th><th>위치·형태</th><th class="num">단가(원)</th><th>기준</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>구청 현수막 지정게시대</td><td>강동구(일자산·고덕산 인근)</td><td class="num">140,000</td><td>1개소·15일(VAT 포함), 디자인·제작·수수료·설치·철거 포함</td><td><span class="badge b-ok">확인</span></td></tr>
+<tr><td>구청 현수막 지정게시대</td><td>북한산·도봉산 인근(강북·도봉·은평)</td><td class="num">—</td><td>1개소·15일</td><td><span class="badge b-hold">조사 필요</span> 등산객 최다 유입 1순위</td></tr>
+<tr><td>구청 현수막 지정게시대</td><td>관악산·청계산 인근</td><td class="num">—</td><td>1개소·15일</td><td><span class="badge b-hold">조사 필요</span> 2순위</td></tr>
+<tr><td>구청 현수막 지정게시대</td><td>노원구(수락산·불암산 인근)</td><td class="num">—</td><td>1개소·15일</td><td><span class="badge b-action">견적 필요</span> 애드브랜딩</td></tr>
+<tr><td>지하철 역사 출구 디지털</td><td>서울 5·6·7·8호선 선택 역</td><td class="num">1,550,000</td><td>역 선택형 시작가(기간 조건 미기재)</td><td><span class="badge b-action">시작가 확인</span> 12월 예산 미포함, 1월 검토</td></tr>
+<tr><td>지하철 역사 광고(조명·포스터)</td><td>등산로 연계역(도봉산·북한산우이·수락산·사당)</td><td class="num">—</td><td>월</td><td><span class="badge b-hold">조사 필요</span> 견적 2곳 이상</td></tr>
+<tr><td>지하철 역사 광고(구좌 선택형)</td><td>서울 5~8호선 스크린도어·대기공간·출구</td><td class="num">990,000</td><td>베이직 시작가(광고물 보유 시)</td><td><span class="badge b-action">시작가 확인</span> 청계산입구역(신분당선)은 대상 아님</td></tr>
+<tr><td>청계산입구역 역사 광고</td><td>출구·대합실 포스터/액자/디지털 1~2구좌</td><td class="num">770,000</td><td>1개월(광고 50만 + 제작 25만, VAT 별도)</td><td><span class="badge b-ok">확인</span></td></tr>
+<tr><td>노원구 투명 LED(S배너)</td><td>노원역·태릉역 주변 1구좌</td><td class="num">550,000</td><td>4주(1구좌), 디자인은 내부(박희수)</td><td><span class="badge b-ok">최저가 확인</span> 이체 완료(12/8)</td></tr>
+</tbody></table></div>
+<p class="src">12/21~ 현수막 예산: 게시 단가 140,000원 × 3건 = 420,000원. 지하철·LED는 12월 예산에 넣지 않은 항목이 있으니, 집행 전 예산표와 대조해 주세요.</p>
+</section>
+
+<!-- 04 일정·실적 -->
+<section role="tabpanel" id="pane-plan" aria-labelledby="tab-plan" tabindex="0" hidden>
+<div class="sec-head"><h2>주간 실행 일정 · 11/30~12/28</h2><span class="kicker">05 · Plan &amp; Actuals</span></div>
+<p class="src">출처: 「일정」 시트. 주 단위(시작일 월요일 기준)이고 점은 해당 주 작업 표시입니다.</p>
+<div class="flow">
+<div class="step"><span class="t">W1 · 11/30</span><b>소액 테스트</b><span>랜딩·UTM·전환 추적 착수</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W2 · 12/7</span><b>추적 완료</b><span>가입 경로 코드, 소재 테스트</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W3 · 12/14</span><b>본 집행</b><span>CPA 기준 증액·재배분</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W4 · 12/21</span><b>오프라인 가동</b><span>세라젬 시작, 시놀트립 웹앱</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">W5 · 12/28</span><b>정산·리포트</b><span>코웨이 발송, 메리미 1회차</span></div>
+</div>
+<details class="more"><summary>주간 실행 일정 전체 보기 — 38개 과제, 5주</summary><div class="tw"><table>
+<thead><tr><th>구분</th><th>과제</th><th>담당</th><th class="num">11/30</th><th class="num">12/7</th><th class="num">12/14</th><th class="num">12/21</th><th class="num">12/28</th></tr></thead>
+<tbody>
+<tr><td rowspan="5" class="nw"><span class="badge b-new">사전 준비</span></td><td>① 모바일 웹 정상화 — 주요 화면 레이아웃, 가입·로그인 플로우 오류 수정</td><td class="nw">최지영 선임</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>② 랜딩 URL·UTM — 서비스 소재 4종 랜딩 확보</td><td class="nw">이정은 인턴</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>⑤ 전환 추적 · ⑥ 가입 경로 코드</td><td class="nw">이정은 인턴 · 우종선</td><td class="num">●</td><td class="num">●</td><td></td><td></td><td></td></tr>
+<tr><td>③ 웹앱 개편(시놀트립) — 하나투어 상품 노출, 가입·예약 동선 정리</td><td class="nw">최지영 선임</td><td></td><td></td><td></td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td>④ 유튜브 콘텐츠 확보(촬영 김진희) — 광고 소재 15초·6초 + 인터뷰</td><td class="nw">이정은 인턴</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td></td></tr>
+<tr><td rowspan="5" class="nw"><span class="badge b-action">퍼포먼스</span></td><td>광고 소재 제작 · 가입 전환 추적 세팅(GA4·구글애즈·네이버 전환 태그, 메타 픽셀, 가입 완료 이벤트)</td><td class="nw">이정은 인턴</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>시놀사주 개발·후킹 퍼널 — 광고 → 무료 사주 → 카카오 1클릭 가입 → 결과 → 모임·단체미팅 안내</td><td class="nw">최지영 선임</td><td></td><td></td><td></td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td>시놀트립 하나투어 연계 상품</td><td class="nw">김민지 대표 · 최지영 선임</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>소액 테스트 집행(전환 추적 전) — 서비스 소재 4종 랜딩 × 매체 UTM 설계</td><td class="nw">이정은 인턴</td><td class="num">●</td><td class="num">●</td><td></td><td></td><td></td></tr>
+<tr><td>본 집행 + 주간 최적화 — 12/14부터 CPA 기준 증액·재배분</td><td class="nw">이정은 인턴</td><td></td><td></td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-action">모임 유치</span></td><td>모임 리스트업·설득 패키지 — 80곳 리스트업 → 40곳 유치, 모임장 제안서·행사 지원</td><td class="nw">김미숙 이사</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>모임 유치·행사 지원·소개 촬영</td><td class="nw">김미숙 이사</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-hold">토스</span></td><td>입점·미니앱 개발(1월 이월) — 모임 찾기 → 시놀 가입 연동</td><td class="nw">김연재 · 우종선</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>미니앱 운영·토스 내 노출(1월 이월) — 주간 방문·가입 집계, 전환율 15% 목표</td><td class="nw">김연재 · 우종선</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td rowspan="3" class="nw"><span class="badge b-action">세라젬</span></td><td>쿠폰 비용 분담·정산 방식 협의</td><td class="nw">김민지 대표</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>거점 선정·쿠폰 결제 플로우·현장 세팅(POP·QR, 직원 스크립트)</td><td class="nw">김민지 대표</td><td></td><td class="num">●</td><td class="num">●</td><td></td><td></td></tr>
+<tr><td>현장 가입 전환 운영(1분기 이월)</td><td class="nw">김민지 대표 · 박희수 매니저</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-action">코웨이</span></td><td>결합상품 논의·지면·발송일 확정, 고객 전용 랜딩 + UTM, 경품 설계</td><td class="nw">김민지 대표 · 박희수 매니저</td><td></td><td></td><td class="num">●</td><td></td><td></td></tr>
+<tr><td>뉴스레터 발송·결과 리포트</td><td class="nw">김민지 대표</td><td></td><td></td><td></td><td></td><td class="num">●</td></tr>
+<tr><td rowspan="4" class="nw"><span class="badge b-action">메리미</span></td><td>아파트단지 협의 — 설명회 일정·장소·참석 대상 확정</td><td class="nw">김민지 대표 · 김진희 총괄</td><td></td><td></td><td></td><td></td><td class="num">●</td></tr>
+<tr><td>안내 자료 1세트·가입 경로 코드(QR·초대코드·UTM)</td><td class="nw">김민지 대표 · 김진희 총괄</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>참석 200명·현장 가입률 10% 목표 — 설명회 진행 + 현장 지원</td><td class="nw">김민지 대표 · 김진희 총괄</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>회차별 참석 수·가입 수 집계, 다음 회차 확정</td><td class="nw">김민지 대표 · 김진희 총괄</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-action">AI 교육</span></td><td>기관 섭외·교안 준비(복지관·교회)</td><td class="nw">김미숙 이사</td><td></td><td class="num">●</td><td class="num">●</td><td></td><td></td></tr>
+<tr><td>교육 운영(스마트폰 기초 → AI 활용 → 시놀앱 가입·사주·모임 실습)</td><td class="nw">김미숙 이사</td><td></td><td></td><td></td><td></td><td class="num">●</td></tr>
+<tr><td rowspan="3" class="nw"><span class="badge b-action">현수막</span></td><td>게시대 조사·신청·시안(큰 글씨 한 줄 + QR, 게시대별 UTM)</td><td class="nw">최은경 팀장 · 이정은 인턴</td><td class="num">●</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>지정게시대 게시(15일 단위, 전월 10·25일 접수)</td><td class="nw">최은경 팀장</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td>청계산입구역 역사 광고 견적·집행</td><td class="nw">최은경 팀장</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td rowspan="3" class="nw"><span class="badge b-action">S배너</span></td><td>S배너사와 LED 패널 광고 견적·집행</td><td class="nw">김미숙 이사</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>디자인 및 테스트(15일까지 시안 제공)</td><td class="nw">김미숙 이사</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1개월 게시 및 결과 체크 — 노원구청·문화의거리 2개소, UTM 체크</td><td class="nw">김미숙 이사</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="nw"><span class="badge b-new">보도자료</span></td><td>월 2건 배포(투자유치·시놀 사주 출시 등)</td><td class="nw">김민지 대표</td><td></td><td></td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td class="nw"><span class="badge b-new">콘텐츠</span></td><td>단체미팅·시놀트립 월별 후기 제작·게시(현장 사진, 유튜브용 영상 월 1편)</td><td class="nw">박희수 매니저 · 이정은 인턴</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-new">지인 추천</span></td><td>추천 기능·보상 준비 → 이벤트 운영</td><td class="nw">최지영 선임 · 김성민 인턴</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+<tr><td>기존 회원 대상 안내(앱 푸시·문자·모임 공지)</td><td class="nw">최지영 선임 · 김성민 인턴</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td rowspan="2" class="nw"><span class="badge b-new">CRM 알림톡</span></td><td>템플릿 작성·심사, 발송 시나리오 점검</td><td class="nw">최지영 선임</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>시놀 어드민 관리 메뉴 추가 · 시놀트립·단체미팅 안내 발송 · 결과 리포트</td><td class="nw">최지영 선임</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="nw"><span class="badge b-hold">공통</span></td><td>주간 실적 점검·예산 재배분</td><td>전원</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td><td class="num">●</td></tr>
+</tbody></table></div>
+
+</details>
+<h3>주간 가입 실적 트래킹</h3>
+<p class="src">출처: 「KPI트래킹」 시트. 2026-12-14 시점 입력값은 전부 0이고, 주간 목표 페이스는 월 목표 ÷ 4.3주 = <b>1,694명</b>입니다. 실적은 담당자가 주 1회 입력합니다.</p>
+<details class="more"><summary>주간 가입 실적 트래킹 전체 보기 — 19행, 2026-12-14 기준 전부 0</summary><div class="tw"><table>
+<thead><tr><th>액션</th><th>담당</th><th class="num">월 목표</th><th class="num">W1</th><th class="num">W2</th><th class="num">W3</th><th class="num">W4</th><th class="num">W5</th><th class="num">누적</th><th class="num">누적 집행액(원)</th></tr></thead>
+<tbody>
+<tr><td class="cell-b">퍼포먼스 마케팅</td><td class="nw">이정은 인턴</td><td class="num">2,792</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">128,411</td></tr>
+<tr><td>└ 시놀단체미팅 소재</td><td class="nw">이정은 인턴</td><td class="num">338</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>└ 시놀트립 소재</td><td class="nw">이정은 인턴</td><td class="num">729</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>└ 시놀사주 소재</td><td class="nw">이정은 인턴</td><td class="num">1,142</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>└ 시럽 데이팅앱 소재</td><td class="nw">이정은 인턴</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">128,411 <mark>[확인 필요]</mark></td></tr>
+<tr><td>└ 시럽인연 소재</td><td class="nw">이정은 인턴</td><td class="num">583</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>모임 대량유치</td><td class="nw">김미숙 이사</td><td class="num">2,000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>세라젬 오프라인</td><td class="nw">김민지 대표</td><td class="num">300</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>코웨이 뉴스레터</td><td class="nw">김민지 대표</td><td class="num">189</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>메리미 아파트 시럽인연 설명회</td><td class="nw">김민지 대표 · 김진희 총괄</td><td class="num">20</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>토스 「5060 모임찾기」 미니앱</td><td class="nw">김연재 · 우종선</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>AI 활용 교육</td><td class="nw">김미숙 이사</td><td class="num">160</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>현수막</td><td class="nw">최은경 팀장</td><td class="num">90</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>S배너(투명 LED 패널)</td><td class="nw">김미숙 이사</td><td class="num">120</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>보도자료</td><td class="nw">김민지 대표</td><td class="num">90</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>콘텐츠 마케팅(월별 후기)</td><td class="nw">박희수 매니저</td><td class="num">72</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>지인 추천 이벤트</td><td class="nw">최지영 선임</td><td class="num">450</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>CRM 카카오톡 알림톡</td><td class="nw">최지영 선임</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+<tr><td>기존 가입(Organic)</td><td>—</td><td class="num">1,000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">합계 · 세부 행 제외</td><td class="num">7,283</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">128,411</td></tr></tfoot>
+</table></div>
+</details>
+<div class="note risk"><span class="lbl">Read with care</span>① 누적 집행액 128,411원이 「시럽 데이팅앱 소재」 행에 입력돼 있는데, 이 소재는 예산이 배정되지 않은 줄입니다. 어느 매체·캠페인의 집행액인지 확인이 필요합니다 <mark>[확인 필요]</mark>. ② 퍼포먼스 누적 가입이 0인 것은 전환 추적이 붙기 전이라 집계 경로가 없기 때문입니다. ③ 「예시) 시놀사주 소재」 행(목표 1,300 · 누적 1,160 · CPA 1,034)은 예시값이라 합계에서 뺐습니다.</div>
+</section>
+
+<!-- 05 웹 SEO·AEO·GEO -->
+<section role="tabpanel" id="pane-seo" aria-labelledby="tab-seo" tabindex="0" hidden>
+<div class="sec-head"><h2>GA4 실측 · SEO · AEO · GEO</h2><span class="kicker">06 · Web</span></div>
+<p class="src">속성: <code>시놀_웹 - GA4</code>(p336035335), 2026-11-16~12-13(28일). 같은 이름 속성이 하나 더 있어(p336042376) 정본 미지정 상태입니다. 집계 구간이 다른 값(11/15~12/12 세션 6,057)도 자료에 있으니 인용할 때는 구간을 함께 적어 주세요.</p>
+<div class="cards">
+<div class="card"><span class="k">세션</span><span class="v">6,206</span><span class="n">참여 세션 3,029 (48.81%)</span></div>
+<div class="card"><span class="k">평균 참여 시간</span><span class="v">36<span class="u">초</span></span><span class="n">세션당 이벤트 4.87</span></div>
+<div class="card"><span class="k">활성 사용자</span><span class="v">5,235</span><span class="n">조회수 9,110 · 사용자당 1.77회</span></div>
+<div class="card s-risk"><span class="k">주요 이벤트 · 전환</span><span class="v rose">0</span><span class="n">수익 0원</span></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>채널</th><th class="num">세션</th><th class="num">비중</th><th class="num">참여 세션</th><th class="num">참여율</th><th class="num">평균 참여시간</th></tr></thead>
+<tbody>
+<tr><td class="cell-b">Organic Search</td><td class="num">3,057</td><td class="num">49.26%</td><td class="num">2,121</td><td class="num">69.38%</td><td class="num">58초</td></tr>
+<tr><td class="cell-b">Direct</td><td class="num">2,514</td><td class="num">40.51%</td><td class="num">512</td><td class="num">20.37%</td><td class="num">10초</td></tr>
+<tr><td class="cell-b">AI Assistant</td><td class="num">378</td><td class="num">6.09%</td><td class="num">229</td><td class="num">60.58%</td><td class="num">33초</td></tr>
+<tr><td class="cell-b">Organic Social</td><td class="num">174</td><td class="num">2.80%</td><td class="num">93</td><td class="num">53.45%</td><td class="num">21초</td></tr>
+<tr><td class="cell-b">Referral</td><td class="num">42</td><td class="num">0.68%</td><td class="num">33</td><td class="num">78.57%</td><td class="num">49초</td></tr>
+<tr><td class="cell-b">Unassigned</td><td class="num">42</td><td class="num">0.68%</td><td class="num">6</td><td class="num">14.29%</td><td class="num">16초</td></tr>
+<tr><td class="cell-b">Organic Video</td><td class="num">27</td><td class="num">0.44%</td><td class="num">14</td><td class="num">51.85%</td><td class="num">38초</td></tr>
+<tr><td class="cell-b">Paid Search</td><td class="num">4</td><td class="num">0.06%</td><td class="num">0</td><td class="num">0%</td><td class="num">0초</td></tr>
+</tbody></table></div>
+<div class="note action"><span class="lbl">Reading</span>자연검색이 절반을 만들고 품질도 가장 좋습니다(참여율 69.4%, 58초). AI Assistant는 4번째 채널(378세션)이고 참여율이 Direct의 3배입니다 — AEO/GEO를 손대면 바로 성과가 나는 구간입니다. Direct 2,514세션의 체류 10초는 앱 인앱 브라우저·문자 링크·봇 유입이 섞인 패턴이라 브랜드 충성으로 읽으면 안 됩니다.</div>
+
+<div class="charts">
+<div class="panel wide">
+<span class="ph">GA4 · 2026-11-16~12-13</span>
+<h4>채널별 세션과 참여율</h4>
+<p class="cap">세션 6,206 · 참여 세션 3,029(48.81%) · 주요 이벤트 0건. 막대 길이는 세션, 괄호는 참여율입니다.</p>
+<svg viewBox="0 0 700 210" role="img" aria-label="GA4 채널별 세션: 자연검색 3057, 직접 2514, AI 어시스턴트 378, 소셜 174, 추천 42, 미분류 42, 영상 27, 유료 4">
+<g font-size="11.5">
+<text x="0" y="30">Organic Search</text><rect x="132" y="18" width="420" height="18" rx="3" fill="#0d1b2a"/><text class="m" x="560" y="31" font-size="10.5">3,057 (69.4%)</text>
+<text x="0" y="60">Direct</text><rect x="132" y="48" width="345" height="18" rx="3" fill="#1a2f45"/><text class="m" x="485" y="61" font-size="10.5">2,514 (20.4%)</text>
+<text x="0" y="90">AI Assistant</text><rect x="132" y="78" width="52" height="18" rx="3" fill="#0f766e"/><text class="m" x="192" y="91" font-size="10.5">378 (60.6%)</text>
+<text x="0" y="120">Organic Social</text><rect x="132" y="108" width="24" height="18" rx="3" fill="#2dd4bf"/><text class="m" x="164" y="121" font-size="10.5">174 (53.5%)</text>
+<text x="0" y="150">Referral</text><rect x="132" y="138" width="6" height="18" rx="2" fill="#c9a84c"/><text class="m" x="146" y="151" font-size="10.5">42 (78.6%)</text>
+<text x="0" y="180">Unassigned</text><rect x="132" y="168" width="6" height="18" rx="2" fill="#c9a84c"/><text class="m" x="146" y="181" font-size="10.5">42 (14.3%)</text>
+<text x="330" y="180">Organic Video 27 · Paid Search 4</text>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#0d1b2a"></i>자연검색·직접 유입이 89.8%</span><span><i style="background:#0f766e"></i>AI Assistant는 4번째 채널, 참여율은 Direct의 3배</span><span><i style="background:#c9a84c"></i>추천·미분류·영상·유료는 1% 미만</span></div>
+</div>
+</div>
+
+<h3>인기 페이지 · 이벤트</h3>
+<div class="tw"><table>
+<thead><tr><th>페이지</th><th class="num">조회수</th><th class="num">비중</th><th class="num">사용자</th><th class="num">평균 참여시간</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td class="num">4,319</td><td class="num">47.41%</td><td class="num">2,580</td><td class="num">52초</td></tr>
+<tr><td><code>/information/</code> 칼럼 목록</td><td class="num">2,362</td><td class="num">25.93%</td><td class="num">1,911</td><td class="num">29초</td></tr>
+<tr><td><code>/silovematch</code></td><td class="num">518</td><td class="num">5.69%</td><td class="num">325</td><td class="num t-risk">1초</td></tr>
+<tr><td><code>/meeting</code></td><td class="num">411</td><td class="num">4.51%</td><td class="num">270</td><td class="num">40초</td></tr>
+<tr><td><code>/information</code></td><td class="num">341</td><td class="num">3.74%</td><td class="num">240</td><td class="num">17초</td></tr>
+<tr><td><code>/silove</code></td><td class="num">289</td><td class="num">3.17%</td><td class="num">181</td><td class="num">8초</td></tr>
+<tr><td><code>/company</code></td><td class="num">133</td><td class="num">1.46%</td><td class="num">95</td><td class="num">48초</td></tr>
+<tr><td><code>/adv</code></td><td class="num">60</td><td class="num">0.66%</td><td class="num">37</td><td class="num">44초</td></tr>
+<tr><td><code>/gangwon</code></td><td class="num">58</td><td class="num">0.64%</td><td class="num">46</td><td class="num">7초</td></tr>
+<tr><td><code>/download</code></td><td class="num">52</td><td class="num">0.57%</td><td class="num">40</td><td class="num">10초</td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="badge b-ok">있는 이벤트 12종</span></td><td class="mono" style="font-size:12.5px;line-height:1.8">page_view 9,110 · session_start 6,382 · user_engagement 5,696 · first_visit 4,985 · scroll 1,806 · view_search_results 1,522 · click 465 · video_start 78 · video_progress 112 · video_complete 23 · view_item 20 · ButtonPress 3</td></tr>
+<tr><td class="nw"><span class="badge b-risk">없는 이벤트</span></td><td><b>store_click</b>(play/app) · <b>download_page_view</b> · <b>consult_submit</b> · <b>phone_click</b> · <b>kakao_click</b> · <b>article_scroll_75</b> — 매출로 이어지는 행동이 하나도 측정되지 않습니다</td></tr>
+</tbody></table></div>
+
+<h3>페이지별 실측 · 2026-12-14</h3>
+<details class="more"><summary>페이지 14개 실측 표 보기 — 용량·title·H1·alt·본문 단어</summary><div class="tw"><table>
+<thead><tr><th>페이지</th><th class="num">용량</th><th>title</th><th class="num">desc</th><th class="num">H1</th><th class="num">H2</th><th>이미지(alt 없음)</th><th class="num">본문 단어</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td class="num">2,753KB</td><td>시놀 - 액티브시니어 놀이터</td><td class="num">96자</td><td class="num t-risk">0</td><td class="num">0</td><td>100(23)</td><td class="num">9,815</td></tr>
+<tr><td><code>/main</code></td><td class="num">2,753KB</td><td>홈과 동일</td><td class="num">동일</td><td class="num t-risk">0</td><td class="num">0</td><td>100(23)</td><td class="num">9,815</td></tr>
+<tr><td><code>/company</code></td><td class="num">981KB</td><td>시놀 회사소개</td><td class="num">35자</td><td class="num t-risk">0</td><td class="num">2</td><td>63(2)</td><td class="num">5,376</td></tr>
+<tr><td><code>/download</code></td><td class="num">378KB</td><td>시놀 앱 다운로드</td><td class="num">41자</td><td class="num t-risk">0</td><td class="num">0</td><td>16(2)</td><td class="num">857</td></tr>
+<tr><td><code>/moim</code></td><td class="num">1,014KB</td><td>시놀 - 모임 찾기</td><td class="num">26자</td><td class="num t-risk">0</td><td class="num">0</td><td>46(6)</td><td class="num">1,167</td></tr>
+<tr><td><code>/silove</code></td><td class="num">668KB</td><td class="t-risk">시럽 - 이성친구 만남</td><td class="num">시럽 - 인생2막 나의 반쪽찾기</td><td class="num t-risk">0</td><td class="num">0</td><td>35(6)</td><td class="num">1,185</td></tr>
+<tr><td><code>/silovematch</code></td><td class="num">1,108KB</td><td class="t-risk">시럽인연</td><td class="num">진지한 만남을 위한 프리미엄 매칭</td><td class="num t-risk">0</td><td class="num">4</td><td>22(3)</td><td class="num">2,048</td></tr>
+<tr><td><code>/tour</code></td><td class="num">58KB</td><td class="t-risk">하나투어 : 꿈꾸는 대로, 펼쳐지다</td><td class="num">하나투어 패키지·항공권·호텔</td><td class="num t-risk">0</td><td class="num">1</td><td>11(10)</td><td class="num t-risk">30</td></tr>
+<tr><td><code>/meeting</code></td><td class="num">551KB</td><td>그 시절 추억의 단체미팅</td><td class="num">34자</td><td class="num t-risk">0</td><td class="num">0</td><td>17(6)</td><td class="num">1,190</td></tr>
+<tr><td><code>/sinorlab</code></td><td class="num">736KB</td><td>시니어를 위한 맞춤 저당 간식, 시놀랩</td><td class="num">25자</td><td class="num t-risk">0</td><td class="num">0</td><td>41(13)</td><td class="num">1,089</td></tr>
+<tr><td><code>/carehub</code></td><td class="num">325KB</td><td>홈과 동일</td><td class="num">동일</td><td class="num t-risk">0</td><td class="num">0</td><td>11(2)</td><td class="num">1,072</td></tr>
+<tr><td><code>/information</code></td><td class="num">336KB</td><td>시놀 시니어 칼럼</td><td class="num">33자</td><td class="num t-risk">0</td><td class="num">0</td><td>10(2)</td><td class="num">1,136</td></tr>
+<tr><td><code>/fees</code></td><td class="num">244KB</td><td>시놀 이용 정책</td><td class="num">홈과 동일</td><td class="num t-risk">0</td><td class="num">0</td><td>4(2)</td><td class="num">787</td></tr>
+<tr><td><code>/resort</code></td><td class="num">414KB</td><td>켄싱턴 리조트&amp;호텔(시놀 전용 특가)</td><td class="num">홈과 동일</td><td class="num t-risk">0</td><td class="num">0</td><td>12(2)</td><td class="num">823</td></tr>
+</tbody></table></div>
+</details>
+<p class="src">14페이지 전부 H1이 0개입니다. 구조화 데이터는 전 페이지 <b>OnlineStore + 배송·14일 반품·반품배송비 2,500원</b>(쇼핑몰 기본값)이 들어가 있고, Organization·MobileApplication·FAQPage·BreadcrumbList는 전무합니다. sitemap은 51개 URL·아티클 0개, <code>lastmod</code> 없음, priority 전부 0.8입니다.</p>
+
+<h3>수정할 것 · W-1 ~ W-11</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>문제</th><th>근거</th><th>영향</th></tr></thead>
+<tbody>
+<tr><td class="num">W-1</td><td class="cell-b">H1 태그가 전 페이지 0개</td><td>14페이지 실측</td><td>검색엔진이 페이지 주제를 잡는 1차 신호가 없음</td></tr>
+<tr><td class="num">W-2</td><td class="cell-b"><code>/tour</code>가 하나투어 페이지 상태</td><td>title·description·본문 30단어, <code>msinor.hanatour.com</code> 연결</td><td>브랜드 신뢰 훼손 + 시놀트립 검색 수요를 하나투어에 넘겨 줌</td></tr>
+<tr><td class="num">W-3</td><td class="cell-b"><code>/silove</code>·<code>/silovematch</code> 메타가 시럽·시럽인연</td><td>title "시럽 - 이성친구 만남" · "시럽인연"</td><td>시놀 브랜드 검색과 분리, 시럽 자산이 시놀 도메인에 갇힘, 체류 1초와 직결</td></tr>
+<tr><td class="num">W-4</td><td class="cell-b">전 페이지 쇼핑몰 스키마(OnlineStore)</td><td>JSON-LD 1번 블록</td><td>구글에 "반품 14일·반품배송비 2,500원" 서비스로 표시</td></tr>
+<tr><td class="num">W-5</td><td class="cell-b">아티클이 sitemap에 0건</td><td>sitemap 51개 URL 전수</td><td>232편이 색인 발견 경로를 내부 링크에만 의존</td></tr>
+<tr><td class="num">W-6</td><td><code>lastmod</code> 없음·priority 전부 0.8</td><td>sitemap</td><td>갱신 신호를 줄 수 없고 우선순위 정보가 무의미</td></tr>
+<tr><td class="num">W-7</td><td class="cell-b">중복·미완성 페이지</td><td><code>/main</code>=홈 완전 동일, <code>/carehub</code>·<code>/fees</code>·<code>/resort</code>가 홈 description 그대로</td><td>중복 콘텐츠 신호, 페이지별 검색 유입 불가</td></tr>
+<tr><td class="num">W-8</td><td class="cell-b">홈 2.75MB</td><td>이미지 100장 중 23장 alt 누락, 스크립트 다수</td><td>50~70대 모바일 회선에서 체감 지연, 이탈 요인</td></tr>
+<tr><td class="num">W-9</td><td class="cell-b"><code>/silovematch-consult</code>·<code>/silovematch</code> HTML에 슬랙 웹훅 URL 노출</td><td>소스 내 <code>hooks.slack.com</code></td><td>폼 스팸·채널 오염 위험 — 즉시 제거·재발급 요청</td></tr>
+<tr><td class="num">W-10</td><td>전화·채널 CTA가 이미지 안에만 있는 구간</td><td><code>/download</code>·<code>/meeting</code></td><td>검색엔진이 CTA 텍스트를 읽지 못함</td></tr>
+<tr><td class="num">W-11</td><td class="cell-b">임베드 영상 1편 재생 불가</td><td>홈·회사소개 iframe <code>euUN_CYCk_M</code>(연합뉴스TV) → 오류 153</td><td>첫 화면에 "동영상 플레이어 구성 오류" 상자</td></tr>
+</tbody></table></div>
+<div class="note risk"><span class="lbl">Priority</span><b>보안 항목(W-9)은 다른 항목보다 먼저 처리해 주세요.</b> 웹훅 주소가 소스에 있으면 누구나 그 채널로 폼을 보낼 수 있습니다. 서버 프록시로 옮기고 웹훅을 재발급하는 것이 순서입니다.</div>
+
+<h3>AEO·GEO 실행안</h3>
+<ol class="clean">
+<li><b>엔티티 정리</b> — Organization(시놀(주)) + Brand 3종(시놀·시럽·시럽인연) + MobileApplication 4종. <code>sameAs</code>에 블로그·인스타(정확한 계정)·카카오 채널·앱 스토어 URL·유튜브 채널(<code>UCpyTmsvKHESJEWKehZTArDQ</code>)·언론 보도 3건 이상.</li>
+<li><b>아티클 스키마 보강</b> — <code>author</code>를 실명·직함으로, <code>mainEntityOfPage.@id</code>=canonical, <code>dateModified</code> 실제 갱신일, <code>image</code> 대표 1장, <code>about</code>/<code>mentions</code>에 주제 엔티티.</li>
+<li><b>Q&amp;A 블록 삽입</b> — 각 아티클 하단에 자주 묻는 질문 3개 + 40~60자 답(FAQPage). AI 인용 확률을 가장 빨리 올리는 형식입니다.</li>
+<li><b><code>llms.txt</code> 확장</b> — 핵심 페이지 12개 + 대표 아티클 30편 + 서비스 정의 1문단 + FAQ 10개 요약, 60줄 내외.</li>
+<li><b>정의 문장 고정</b> — "시놀은 50세 이상 액티브 시니어를 위한 모임·여행·만남 커뮤니티 앱이다"를 홈·about·<code>llms.txt</code>·스키마 description에 같은 문구로 반복.</li>
+<li><b>AI 채널 정기 점검</b> — GA4에서 AI Assistant를 맞춤 채널 그룹으로 고정하고, 인용이 잡히는 주제를 아티클로 재생산(월 1회).</li>
+</ol>
+
+<h3>아티클 232편 현황</h3>
+<div class="tw"><table>
+<thead><tr><th>항목</th><th>값</th></tr></thead>
+<tbody>
+<tr><td class="nw">총 글 수</td><td><b>232편</b> — 게시판 6개: 알쓸시잡 100 · 웰라이프 53 · 트렌드리포트 37 · 연애 30 · 재테크 9 · 여행 3</td></tr>
+<tr><td class="nw">본문 분량</td><td>중간값 1,254단어 (p10 947 / p90 1,851)</td></tr>
+<tr><td class="nw">이미지</td><td>편당 평균 16.3장, <b>210편 전부 alt 누락 이미지 1장 이상</b></td></tr>
+<tr><td class="nw">내부 링크 / 동영상</td><td>편당 평균 3.2개 / 2편</td></tr>
+<tr><td class="nw">구조화 데이터</td><td>209편 NewsArticle + 전 페이지 OnlineStore(쇼핑몰 기본값)</td></tr>
+<tr><td class="nw">작성자 표기</td><td><code>author: 관리자</code>(전편)</td></tr>
+<tr><td class="nw">sitemap 등재</td><td class="t-risk">0편</td></tr>
+<tr><td class="nw">발행 분포</td><td>2025-06 19 · 07 57 · 08 37 · 09 20 → 2025-12~2026-06 6개월 공백 → 2026-07 3 · 08 3 · 09 3 · 10 9 · 11 9 · 12 3</td></tr>
+</tbody></table></div>
+<p class="src">즉시 할 일은 ① 상위 20편 제목·메타를 검색어형으로 교체 ② 메타 설명 수동 작성(자동 긁기 제거) ③ 아티클 하단 CTA 3종(관련 모임·앱 다운로드·카카오 채널) ④ 대표 이미지 alt ⑤ sitemap에 아티클 포함입니다. 제목 규칙 예: <code>[시놀 칼럼] 부모님 통장에서 빠져나간 돈…</code> → <code>부모님 통장 이체, 상속세 붙는 기준 금액 (2026)</code>.</p>
+</section>
+
+<!-- 06 앱 ASO -->
+<section role="tabpanel" id="pane-aso" aria-labelledby="tab-aso" tabindex="0" hidden>
+<div class="sec-head"><h2>4개 스토어 실측 · ASO</h2><span class="kicker">07 · App Stores</span></div>
+<div class="tw"><table>
+<thead><tr><th>항목</th><th>시놀 · Play</th><th>시럽 · Play</th><th>시놀 · App Store</th><th>시럽 · App Store</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">앱 이름</td><td>시놀 - 50+ 친구만들기&amp;모임 취미 동호회</td><td>시럽 - 중장년 안심 데이트 &amp; 이성 만남 앱</td><td>시놀</td><td>시럽</td></tr>
+<tr><td class="nw cell-b">부제·짧은 설명</td><td>"50세 이상을 위한 문화 &amp; 여가 모임 커뮤니티…"</td><td>"새로운 인연을 만나는 특별한 기회!…"</td><td class="t-risk">50+ 안전한 중년 이성친구 만남</td><td>별도 부제 없음</td></tr>
+<tr><td class="nw cell-b">평점 / 리뷰</td><td class="mono">4.4 / 161</td><td class="mono">4.4 / 372</td><td class="mono">4.2 / 11</td><td class="mono">4.1 / 43</td></tr>
+<tr><td class="nw cell-b">다운로드</td><td class="mono">1만+</td><td class="mono">5만+</td><td>—</td><td>—</td></tr>
+<tr><td class="nw cell-b">카테고리 / 등급</td><td>소셜 / 12세 이상</td><td>데이트 / 청소년이용불가</td><td>라이프스타일 / 15+</td><td>소셜 네트워킹 / 19+</td></tr>
+<tr><td class="nw cell-b">최근 업데이트</td><td class="mono">2026-12-13</td><td class="mono">2026-12-13</td><td>6일 전(v1.8.132)</td><td>6일 전(v150.3.81)</td></tr>
+<tr><td class="nw cell-b">언어</td><td>한국어</td><td>한국어</td><td class="t-risk">영어만</td><td class="t-risk">영어만</td></tr>
+<tr><td class="nw cell-b">데이터 보안</td><td>위치·개인정보 수집, 암호화 안 됨 표기</td><td class="t-risk">금융정보 외 3종 제3자 공유, 암호화 안 됨 표기</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p class="src">평점 분포(Play): 시놀 5점 106·4점 30·3점 14·2점 3·1점 6(부정 3.8%) / 시럽 5점 274·4점 43·3점 14·2점 3·1점 29(<b>부정 7.9%</b>). 업데이트가 12/13까지 살아 있는 것은 ASO에서 가장 중요한 신호를 계속 공급하고 있다는 뜻입니다.</p>
+
+<h3>키워드 순위 · App Store, 2026-12-14, 상위 30위 기준</h3>
+<div class="tw"><table>
+<thead><tr><th>검색어</th><th class="num">시놀</th><th class="num">시럽</th><th>1~3위 경쟁 앱</th></tr></thead>
+<tbody>
+<tr><td class="cell-b">5060 모임</td><td class="num t-ok">1위</td><td class="num">4위</td><td>사계클럽, 대시, 시프</td></tr>
+<tr><td class="cell-b">시니어 모임</td><td class="num t-ok">1위</td><td class="num">4위</td><td>시프, 사계클럽, HIGHER</td></tr>
+<tr><td class="cell-b">액티브시니어</td><td class="num t-ok">1위</td><td class="num">4위</td><td>두칭, 오뉴</td></tr>
+<tr><td class="cell-b">50대 친구</td><td class="num">3위</td><td class="num">—</td><td>아마시아(평가 2,084), 행운의 친구, 썸데이(864)</td></tr>
+<tr><td class="cell-b">동호회</td><td class="num t-warn">14위</td><td class="num">—</td><td>소모임(8,802), 문토(6,508), 프립(6,749), 솜씨당(11,221), 밴드(59,988)</td></tr>
+<tr><td class="cell-b">소모임 / 취미 모임</td><td class="num t-risk">없음</td><td class="num t-risk">없음</td><td>소모임, 문토, 솜씨당, 프립, 밴드</td></tr>
+<tr><td class="cell-b">중장년 모임</td><td class="num t-risk">없음</td><td class="num t-risk">없음</td><td>영썬, 사계클럽, 히바, 모잇, 이음</td></tr>
+<tr><td class="cell-b">5060 친구만들기</td><td class="num t-risk">없음</td><td class="num">—</td><td>수다(54,088), Bumble, 톡친구만들기</td></tr>
+<tr><td class="cell-b">중년 만남</td><td class="num">—</td><td class="num">11위</td><td>중년만남(286), 대시, 은하수다방(11,806)</td></tr>
+<tr><td class="cell-b">중년 여가</td><td class="num">—</td><td class="num t-ok">1위</td><td>사계클럽, 오뉴</td></tr>
+<tr><td class="cell-b">황혼</td><td class="num">—</td><td class="num">19위</td><td>—</td></tr>
+<tr><td class="cell-b">50대 소개팅 / 5060 소개팅 / 돌싱 / 재혼 / 중년 채팅 / 시니어 소개팅</td><td class="num">—</td><td class="num t-risk">없음</td><td>썸데이, 대시, 아마시아, 은하수다방</td></tr>
+</tbody></table></div>
+<p class="src">Google Play: 「5060 모임」에서 소모임(1위)·모임즈(2위)·다모임(3위) 뒤 <b>시놀 4위</b>. 「중년 소개팅」은 상위 30위 내 <b>시럽 없음</b>(1위 중년천국, 2위 중년소개팅, 3위 여보랑, 4위 썸데이, 5위 중년톡). 시놀은 "50+ 전용" 독점 포지션은 확보했지만 범용 키워드(소모임·취미·동네)에서 소모임·문토에 밀리고, 시럽은 중년 데이팅 카테고리에서 키워드 자체를 점유하지 못한 상태입니다.</p>
+
+<h3>수정할 것 · A-1 ~ A-9</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>문제</th><th>근거</th><th>영향</th></tr></thead>
+<tbody>
+<tr><td class="num">A-1</td><td class="cell-b">iOS 언어 설정이 '영어'만</td><td>App Store 2종 언어 항목</td><td>한국어 검색 가중치·현지화 신뢰도 손실. 코드 수정 없이 메타데이터로 가능 — 최우선</td></tr>
+<tr><td class="num">A-2</td><td class="cell-b">시럽 Play 데이터 보안 '금융정보 외 3종 제3자 공유'</td><td>Play 데이터 보안 섹션</td><td>50~60대가 가장 민감한 항목. 결제·신뢰 직결</td></tr>
+<tr><td class="num">A-3</td><td class="cell-b">두 앱 모두 '데이터가 암호화되지 않음' 표기</td><td>Play 2종</td><td>실태와 다르면 신고 오류, 맞으면 즉시 조치 필요</td></tr>
+<tr><td class="num">A-4</td><td class="cell-b">「老맨스」가 스토어 설명과 홈페이지 양쪽에 남아 있음</td><td>시럽 Play 상세 첫머리 + 홈·<code>/silove</code> 섹션 제목 "老맨스가 필요할 땐?"</td><td>사내 폐기 표기와 정면 충돌 — 스토어·홈·<code>/silove</code> 세 곳 모두 교체 요청</td></tr>
+<tr><td class="num">A-5</td><td>부제·설명에 검색 키워드가 얇음</td><td>시놀 설명 '중장년·5060·여행·친구' 부족, 시럽 '재혼·돌싱·황혼·50대' 부재</td><td>키워드 순위 누락과 직결</td></tr>
+<tr><td class="num">A-6</td><td>시놀 앱 리뷰 모수 161개(다운로드 1만+)</td><td>리뷰/설치 약 1.6%</td><td>절대량이 적어 검색 노출·전환에 불리</td></tr>
+<tr><td class="num">A-7</td><td>리뷰 편중</td><td>2025-09-19 하루 5점 리뷰 5건 연속, 최신 리뷰 다수가 한 줄</td><td>진성 사용 리뷰 비중이 낮아 보이면 품질 신호·설득력 약화</td></tr>
+<tr><td class="num">A-8</td><td>부정 리뷰 대응이 단건·수동</td><td>시럽 1점 "탈퇴·고객센터 전화 무응답", 시놀 1점 "모임 개설 오류·채팅 상담 무응답"</td><td>미대응 1점 리뷰가 이후 유입 전환을 계속 깎음</td></tr>
+<tr><td class="num">A-9</td><td>시럽 iOS 19+ / 시놀 iOS 15+ / Play 12세</td><td>등급 불일치</td><td>같은 회사 앱인데 등급 기준이 제각각</td></tr>
+</tbody></table></div>
+
+<h3>제목·부제 교체안 · 메타데이터만으로 반영</h3>
+<div class="tw"><table>
+<thead><tr><th>앱</th><th>현재</th><th>제안</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">시놀 Play</td><td>시놀 - 50+ 친구만들기&amp;모임 취미 동호회</td><td><b>시놀 - 5060 모임·취미 동호회·동네 친구만들기</b>(30자 제한 내 조정)</td><td>실측에서 밀리는 키워드가 '5060·동네·취미'</td></tr>
+<tr><td class="nw cell-b">시놀 iOS</td><td>부제 "50+ 안전한 중년 이성친구 만남"(시럽 내용이 들어가 있음)</td><td><b>부제를 "50+ 모임·취미·여행 커뮤니티"로 교정</b></td><td>iOS 부제가 시럽 기능을 설명해 앱 정체성이 어긋남</td></tr>
+<tr><td class="nw cell-b">시럽 Play</td><td>시럽 - 중장년 안심 데이트 &amp; 이성 만남 앱</td><td><b>시럽 - 5060 중년 소개팅·돌싱·재혼 인연</b></td><td>'중년 소개팅' 키워드 미점유(30위 밖)</td></tr>
+<tr><td class="nw cell-b">시럽 iOS</td><td>시럽</td><td>부제에 <b>"중년·돌싱·재혼"</b> 포함</td><td>19+ 앱으로 등록된 만큼 성인 대상 명시가 검색에 유리</td></tr>
+</tbody></table></div>
+<h3>키워드 3층 구조</h3>
+<ol class="clean">
+<li><b>점유 방어층</b> — 5060 모임, 시니어 모임, 액티브시니어, 50대 친구. 현재 1~3위이므로 제목·부제에서 빼지 않습니다.</li>
+<li><b>공략층</b> — 동네 모임, 지역 모임, 취미 모임, 5060 여행, 시놀트립, 단체미팅, 50대 여행 모임.</li>
+<li><b>확장층</b> — 중년 소개팅, 돌싱, 재혼, 황혼, 50대 채팅(시럽) / 모임 통장, 회비 정산, 모임 개설(시놀 기능) / 운세·사주(앱 내 보유 기능).</li>
+</ol>
+
+<h3>리뷰 불만 유형 · 빈도순</h3>
+<div class="tw"><table>
+<thead><tr><th class="num">순위</th><th>유형</th><th>확인 건수</th><th>내용</th><th>걸리는 지표</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="cell-b">결제·과금 부담</td><td>시럽 3건(1점 2·3점 1)</td><td>"쪽지 1개에 2,500원", "월 25,000원이 아깝다"</td><td>시럽 구독 1.00억 레버 직결</td></tr>
+<tr><td class="num">2</td><td class="cell-b">지역 매칭 실패</td><td>시럽 2건 + 시놀 1건</td><td>"대구인데 경기도·전라도만 추천", "타지역 모임이 없고 검색 자체가 없다"</td><td>지방 회원 리텐션·재결제율</td></tr>
+<tr><td class="num">3</td><td class="cell-b">오류·속도</td><td>시놀 2건, 시럽 2건</td><td>"초기화면에서 좌/우 선택하면 404", "앱이 엄청 느리고 답답"</td><td>스토어 평점·이탈</td></tr>
+<tr><td class="num">4</td><td class="cell-b">탈퇴·해지·문의 응대</td><td>시럽 2건, 시놀 2건</td><td>"탈퇴하려 해도 전화를 안 받는다", "채팅 상담 답변 없음"</td><td>법적 리스크·평점</td></tr>
+<tr><td class="num">5</td><td class="cell-b">기능 결손</td><td>시놀 2건, 시럽 1건</td><td>"댓글 오타 수정하려니 삭제만 있다", "거리 설정 기능이 없다"</td><td>재사용률</td></tr>
+<tr><td class="num">6</td><td class="cell-b">콘텐츠·회원 밀도</td><td>시럽 2건</td><td>"카테고리가 빈약", "회원 수가 얼마 없다"</td><td>신규 유입 전환</td></tr>
+<tr><td class="num">7</td><td class="cell-b">잦은 업데이트 요구</td><td>시놀 1건(2점)</td><td>"수시로 업데이트 짜증"</td><td>—</td></tr>
+</tbody></table></div>
+<div class="note action"><span class="lbl">Product first</span>불만의 절반은 "사람"이 아니라 "거리"와 "돈"입니다. 이 둘은 앱 기능·정책 문제라 ASO 문구보다 제품 쪽에서 먼저 풀어야 평점이 오릅니다. 리뷰 요청은 단체미팅 참석자에게만 보내지 말고 모임 참여 완료 후·채팅 첫 답장 후로 옮기고, 부정 리뷰는 48시간 내 공개 답변(오류/과금/지역 템플릿 3종)을 붙입니다.</div>
+</section>
+
+<!-- 07 SNS·유튜브 -->
+<section role="tabpanel" id="pane-sns" aria-labelledby="tab-sns" tabindex="0" hidden>
+<div class="sec-head"><h2>SNS · 유튜브 · 숏폼</h2><span class="kicker">08 · Channels</span></div>
+<p class="src">사이트 17개 페이지의 헤더·푸터·버튼·본문 링크와 앱스토어 설명, 블로그, <code>litt.ly/sinor</code> 링크 허브를 전수 추출해 각 채널이 실제 어느 계정으로 가는지 하나씩 열어 확인했습니다(2026-12-14).</p>
+<div class="tw"><table>
+<thead><tr><th>채널</th><th>확인된 URL·ID</th><th>사이트 내 위치</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">인스타그램</td><td><code>instagram.com/sinor_silove</code> (팔로워 4,064)</td><td>푸터 16페이지 공통 + 유튜브 채널 링크란</td><td><span class="badge b-action">연결됨</span> 시럽인연 계정</td></tr>
+<tr><td class="nw cell-b">네이버 블로그</td><td><code>blog.naver.com/sinor88</code> (이웃 347)</td><td>푸터 16페이지 공통 + 언론 섹션</td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">카카오채널(시놀)</td><td><code>pf.kakao.com/_SBhxan</code> (친구 5,879)</td><td>푸터 16페이지 공통</td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">카카오채널(시럽인연 상담)</td><td><code>pf.kakao.com/_SuYxij</code></td><td><code>/hammanna-casting</code>, <code>litt.ly/sinor</code></td><td><span class="badge b-action">연결됨</span> 2번째 채널</td></tr>
+<tr><td class="nw cell-b">유튜브(자사)</td><td><b><code>youtube.com/channel/UCpyTmsvKHESJEWKehZTArDQ</code></b> 시놀사랑방</td><td class="t-risk">사이트·블로그·앱스토어·링크허브 모두 0건</td><td><span class="badge b-risk">미연결</span></td></tr>
+<tr><td class="nw cell-b">유튜브(파트너)</td><td><code>youtube.com/@celebkoreatvtv6495</code> 셀코TV</td><td><code>/hammanna-casting</code></td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">플레이스토어</td><td><code>com.sinor.gathering</code>(시놀) · <code>com.sinor_app_front</code>(시럽)</td><td>푸터 16페이지</td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">앱스토어</td><td><code>id6503413274</code>(시놀) · <code>id6474283649</code>(시럽)</td><td>4페이지</td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">링크 허브</td><td><code>litt.ly/sinor</code></td><td>인스타 프로필</td><td><span class="badge b-action">연결됨</span> 유튜브 없음</td></tr>
+<tr><td class="nw cell-b">톳스토어</td><td><code>tosto.re/sinorgather</code> · <code>tosto.re/sinorapp</code></td><td>유튜브 채널·<code>litt.ly</code></td><td><span class="badge b-ok">연결됨</span></td></tr>
+<tr><td class="nw cell-b">페이스북</td><td>페이지 링크 없음(픽셀·이벤트 코드만, <code>tr?id=696797638444685</code>)</td><td>전 페이지 스크립트</td><td><span class="badge b-risk">페이지 미운영</span></td></tr>
+<tr><td class="nw cell-b">네이버 카페 / X·틱톡·스레드</td><td>링크·검색 모두 확인 안 됨</td><td>—</td><td><span class="badge b-hold">미확인</span> / 미운영</td></tr>
+</tbody></table></div>
+<p class="src">브랜드 채널 3종(블로그·인스타·카카오)은 전 페이지에 빠짐없이 깔려 있는데 유튜브만 빠져 있습니다. 이 하나가 발견 경로 단절로 이어집니다.</p>
+
+<h3>공식 유튜브 「시놀사랑방」 · 전수 실측</h3>
+<div class="cards">
+<div class="card"><span class="k">채널명 / 핸들</span><span class="v serif" style="font-size:1.25rem">시놀사랑방</span><span class="n">@시놀사랑방 · 2025-09-04 개설</span></div>
+<div class="card"><span class="k">구독자</span><span class="v">38<span class="u">명</span></span><span class="n">최근 업로드 2026-11-16</span></div>
+<div class="card"><span class="k">업로드</span><span class="v">24<span class="u">편</span></span><span class="n">일반 5 · Shorts 19</span></div>
+<div class="card s-new"><span class="k">총 조회수</span><span class="v">6,870</span><span class="n">중간값 125회 · 최고 2,395회</span></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>날짜</th><th class="num">편수</th><th>구성</th><th>확인된 내용</th></tr></thead>
+<tbody>
+<tr><td class="nw mono">2025-11-03</td><td class="num">9</td><td>일반 2 + Shorts 7</td><td>AI 제작 8편을 16:46~17:21 30분 안에 일괄 업로드(각 30~76초). 같은 시각대에 「5060 버스팅 속초 소개팅여행」</td></tr>
+<tr><td class="nw mono">2025-11-05</td><td class="num">1</td><td>Shorts 1</td><td>「시럽인연 씁쓸한 인생에 스며든 달콤한 인연」 239회</td></tr>
+<tr><td class="nw mono">2026-03-16</td><td class="num">1</td><td>일반 1(0:31)</td><td>「시럽인연 인생 2막…」 <b>504회 — 일반 영상 최다</b></td></tr>
+<tr><td class="nw mono">2026-08-31</td><td class="num">1</td><td>일반 1(1:11)</td><td>「시놀X대한셔플댄스 여의도 한강공원」 169회, 설명란 공란</td></tr>
+<tr><td class="nw mono">2026-10-06</td><td class="num">9</td><td>Shorts 9</td><td>앱 사용법 가이드(시놀 5·시럽 4) 하루 일괄 업로드</td></tr>
+<tr><td class="nw mono">2026-10-20</td><td class="num">1</td><td>Shorts 1</td><td>「KBS 추적 60분이 찾아온 5060 부산 단체미팅」 128회</td></tr>
+<tr><td class="nw mono">2026-11-16</td><td class="num">1</td><td>Shorts 1</td><td>「시놀 X 시럽인연 추억의 단체미팅(41회차)」 119회 — 최근 업로드</td></tr>
+</tbody></table></div>
+<div class="note risk"><span class="lbl">Missing 3</span>① 24편 중 앱 링크를 넣은 편 <b>0편</b>(앱 가이드 9편은 해시태그·CTA도 없음) ② 제목이 전편 브랜드 대괄호 접두(<code>[시놀]</code>·<code>[시럽인연]</code>) + 감성 카피라 검색어가 뒤로 묻힘 ③ 고정댓글 운영 흐름이 없어 앱 설치·모임 링크를 둘 자리를 쓰지 않음. 개선은 신설이 아니라 연결·정비입니다 — 웹 푸터·앱스토어 설명·<code>llms.txt</code>·블로그 프로필에 채널 링크를 넣고, 설명란 첫 줄에 앱 링크, 고정댓글에 모임 링크를 기본값으로 둡니다.</div>
+
+<h3>블로그·인스타·카카오</h3>
+<div class="tw"><table>
+<thead><tr><th>채널</th><th>실측</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">네이버 블로그</td><td>이웃 347 · 최근 50건 2026-07-21~12-11 · 월별 7월 6·8월 3·9월 4·10월 15·11월 19·<b>12월 3</b> · 카테고리 시니어 칼럼 25·시놀 News 18·시럽인연 5·알쓸시잡 2</td><td><span class="badge b-ok">유지</span> 리듬 고정 — 가장 잘 돌아가는 채널</td></tr>
+<tr><td class="nw cell-b">인스타그램</td><td><code>@sinor_silove</code> 4,064 / <code>@sinor_official</code>은 무관 계정(bySÎNOR, 팔로워 3)인데 앱스토어 설명에 텍스트로만 적혀 있음</td><td><span class="badge b-action">정리</span> 링크·핸들 교정</td></tr>
+<tr><td class="nw cell-b">카카오 채널</td><td>「시놀」 친구 5,879(공식 인증) + 시럽인연 무료 상담 채널 별도</td><td><span class="badge b-action">동선</span> 친구 추가 유도 3곳 고정</td></tr>
+<tr><td class="nw cell-b">언론·제휴</td><td>보도 다수, 셀코TV 「함만나」 협업, 재생목록에 방송사 보도 10편</td><td><span class="badge b-ok">자산</span> E-E-A-T 근거로 재사용</td></tr>
+</tbody></table></div>
+
+<h3>재발행 파이프라인 · 1편 → 4채널</h3>
+<div class="flow">
+<div class="step"><span class="t">D+0</span><b>웹 아티클</b><span>제목·메타·H1·Q&amp;A·CTA 보완, sitemap 등재</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">D+3</span><b>네이버 블로그</b><span>700~900자 요약 + 핵심 3줄 + 원문 링크 + 모임 CTA</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">D+7</span><b>릴스 · 3040 자녀</b><span>30초, 첫 3초 훅 = 부모 걱정 문장, 자막 40px 이상</span></div>
+<div class="arrow">→</div>
+<div class="step"><span class="t">D+10</span><b>유튜브 쇼츠</b><span>기존 「시놀사랑방」에 업로드, 설명 첫 줄 앱 링크·고정댓글 모임 링크</span></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>주</th><th>웹 · 재발행</th><th>블로그</th><th>릴스</th><th>쇼츠</th><th>측정</th></tr></thead>
+<tbody>
+<tr><td class="num">1주</td><td>상위 20편 제목·메타·CTA 교체, sitemap 등재</td><td>3편</td><td>3편(자산·관계)</td><td>3편</td><td>GA4 이벤트 6종 배포</td></tr>
+<tr><td class="num">2주</td><td>H1·이미지 alt 20편</td><td>3편</td><td>3편</td><td>3편</td><td>아티클별 유입 첫 측정</td></tr>
+<tr><td class="num">3주</td><td>허브 1(상속·증여) + 링크 12편</td><td>3편</td><td>3편(건강)</td><td>3편</td><td>허브 유입·체류</td></tr>
+<tr><td class="num">4주</td><td>허브 2(치매·인지)</td><td>3편</td><td>3편</td><td>3편</td><td>4주 리뷰(중간 판정)</td></tr>
+<tr><td class="num">5~8주</td><td>허브 3~5, 전환형 10편</td><td>주 3편</td><td>주 3편</td><td>주 3편</td><td>스토어 유입 연결 측정</td></tr>
+<tr><td class="num">9~12주</td><td>전환형 20편, 아티클 2차 최적화</td><td>주 3편</td><td>주 3편</td><td>주 3편</td><td>12주 총괄(색인·유입·설치)</td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>단계</th><th>지표</th><th class="num">현재</th><th class="num">12주 목표</th></tr></thead>
+<tbody>
+<tr><td>색인</td><td>GSC 색인된 아티클 수</td><td class="num t-risk">0</td><td class="num">150편 이상</td></tr>
+<tr><td>유입</td><td>아티클 개별 세션/월</td><td class="num">미미</td><td class="num">1,500세션/월</td></tr>
+<tr><td>체류</td><td>아티클 평균 참여시간</td><td class="num">29초</td><td class="num">60초 이상</td></tr>
+<tr><td>전환</td><td>아티클 경유 스토어 클릭</td><td class="num">측정 불가</td><td class="num">주 100건</td></tr>
+<tr><td>SNS</td><td>릴스 평균 조회</td><td class="num">0</td><td class="num">3,000회/편</td></tr>
+</tbody></table></div>
+<p class="src">주당 필요 작업량(추정): 재발행 5편(각 30분) + 릴스 3편(촬영·편집 2시간) + 쇼츠 재편집 1시간 + 측정 점검 30분 ≈ 주 6~7시간. 1명이 반나절씩 쓰면 되는 규모입니다.</p>
+</section>
+
+<!-- 08 개발·기획 요청 -->
+<section role="tabpanel" id="pane-ticket" aria-labelledby="tab-ticket" tabindex="0" hidden>
+<div class="sec-head"><h2>적용 요청 티켓 · 개발·기획</h2><span class="kicker">09 · Requests</span></div>
+<p class="src">우선순위는 전채널 진단서의 P0(이번 주)·P1(30일)·P2(90일)를 그대로 따랐습니다. <b>담당은 제안</b>이고 12/15 주간회의에서 확정합니다. 상태는 2026-12-14 진단 시점 기준이며, 완료는 담당자가 이 표에서 직접 바꿉니다.</p>
+<div class="filters" role="group" aria-label="우선순위 필터">
+<button type="button" data-prio="all" aria-pressed="true">전체</button>
+<button type="button" data-prio="p0" aria-pressed="false">P0 · 이번 주</button>
+<button type="button" data-prio="p1" aria-pressed="false">P1 · 30일</button>
+<button type="button" data-prio="p2" aria-pressed="false">P2 · 90일</button>
+<span class="count" id="ticket-count"></span>
+</div>
+<div class="filters" role="group" aria-label="출처 필터">
+<button type="button" data-src="all" aria-pressed="true">출처 전체</button>
+<button type="button" data-src="diag" aria-pressed="false">전채널 진단 22건</button>
+<button type="button" data-src="live" aria-pressed="false">유튜브 라이브 적용안 8건</button>
+</div>
+<div class="tw"><table id="ticket-table">
+<thead><tr><th class="num">#</th><th>할 일</th><th>담당 (제안)</th><th>우선순위</th><th>상태</th><th>완료 기준</th></tr></thead>
+<tbody>
+<tr data-prio="p0"><td class="num">01</td><td><b>GA4 이벤트 6종 배포</b> — store_click(play/app), download_page_view, consult_submit, phone_click, kakao_click, article_scroll_75</td><td>우종선(개발) · 이정은(마케팅)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>7일 내 6종 수집 확인, 28일 후 전환 리포트 생성</td></tr>
+<tr data-prio="p0"><td class="num">02</td><td><b>Google Search Console 등록</b>(sinor.co.kr 도메인 속성) + sitemap 제출</td><td>우종선(개발) · 이정은(마케팅)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>3일 내 소유 확인, 1주 내 색인 수 리포트</td></tr>
+<tr data-prio="p0"><td class="num">03</td><td><b>네이버 서치어드바이저 등록</b> + 사이트맵 제출</td><td>이정은(마케팅)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>1주 내 수집 현황 확인</td></tr>
+<tr data-prio="p0"><td class="num">04</td><td><b>iOS 2종 언어 '한국어' 추가</b></td><td>스토어 권한자 <mark>[확인 필요]</mark></td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>반영 확인(검색 노출 변화 2주 관찰)</td></tr>
+<tr data-prio="p0"><td class="num">05</td><td><b>앱스토어 설명의 인스타 링크 교정</b>(<code>@sinor_official</code> → 실제 계정)</td><td>스토어 권한자 <mark>[확인 필요]</mark></td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>링크 정상 연결</td></tr>
+<tr data-prio="p0"><td class="num">06</td><td><b>아티클 상위 20편 제목·메타 교체</b></td><td>박희수 · 이정은</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>20편 반영, 2주 뒤 CTR 비교</td></tr>
+<tr data-prio="p0"><td class="num">07</td><td><b>「외부모임유치」 시트에 목표 부여</b> — 담당·목표 모임 수·목표 가입·기한</td><td>김미숙(모임)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>오프라인 「모임 대량유치 2,000명」과 숫자로 연결</td></tr>
+<tr data-prio="p0"><td class="num">08</td><td><b>「老맨스」 표기 삭제</b> — 시럽 Play 설명 + 홈·<code>/silove</code> 섹션 제목</td><td>박희수 · 우종선(웹)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>스토어·홈·<code>/silove</code> 세 곳에서 문자열 0건</td></tr>
+<tr data-prio="p1"><td class="num">09</td><td>아티클 전체 sitemap 등재(별도 XML + index 연결)</td><td>우종선(개발) · 임웹 확인</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>232편 등재, 색인 50% 이상</td></tr>
+<tr data-prio="p1"><td class="num">10</td><td>스키마 교체: OnlineStore 제거 → Organization·WebSite·MobileApplication·FAQPage·BreadcrumbList</td><td>우종선(개발)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>리치 결과 테스트 통과</td></tr>
+<tr data-prio="p1"><td class="num">11</td><td><code>/tour</code> 재구축(시놀트립 자체 페이지 + 예약 링크 분리)</td><td>최지영(기획) · 우종선(개발)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>시놀트립 검색 시 자사 페이지 노출</td></tr>
+<tr data-prio="p1"><td class="num">12</td><td>허브 2개(상속·증여 / 치매·인지) + 아티클 42편 링크</td><td>박희수 · 이정은</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>허브 유입 발생, 평균 체류 60초</td></tr>
+<tr data-prio="p1"><td class="num">13</td><td>시럽·시럽인연 도메인 정리(<code>silove.sinor.co.kr</code> 단일화)</td><td>우종선(개발)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>리다이렉트 오류 0건</td></tr>
+<tr data-prio="p1"><td class="num">14</td><td>리뷰 대응 체계: 48시간 공개 답변 + 템플릿 3종</td><td>박희수(CS)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>미답변 1점 리뷰 0건</td></tr>
+<tr data-prio="p1"><td class="num">15</td><td><b>상담 폼 슬랙 웹훅 서버 이전·스팸 차단</b>(웹훅 재발급 포함)</td><td>우종선(개발)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>소스 내 웹훅 문자열 제거</td></tr>
+<tr data-prio="p1"><td class="num">16</td><td>GA4 중복 속성 정리(정본 1개 지정)</td><td>이정은(마케팅)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>대시보드 기준 속성 고정</td></tr>
+<tr data-prio="p2"><td class="num">17</td><td>허브 5개 완성 + 전환형 콘텐츠 30편</td><td>박희수 · 이정은</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>허브·전환형 합산 월 2,000세션</td></tr>
+<tr data-prio="p2"><td class="num">18</td><td>릴스·쇼츠 주 3편 정착(12주 누적 72편)</td><td>이정은 · 김진희(촬영)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>편당 평균 조회 3,000회</td></tr>
+<tr data-prio="p2"><td class="num">19</td><td><b>유튜브 「시놀사랑방」 정비·연결</b> — 웹 푸터·앱스토어 설명·<code>llms.txt</code>·블로그 프로필 링크, 채널명·영문 핸들 정리, 설명란 CTA·고정댓글 표준화</td><td>이정은(마케팅) · 우종선(푸터)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>웹·앱·블로그에서 채널 유입 발생, 12주 12편 업로드</td></tr>
+<tr data-prio="p2"><td class="num">20</td><td>ASO 2차: 제목·부제 교체 후 순위 재측정</td><td>이정은(마케팅)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>「중년 소개팅」 Play 30위 내, 「동호회」 iOS 10위 내</td></tr>
+<tr data-prio="p2"><td class="num">21</td><td>앱 리뷰 모수 확대(리뷰 요청 동선 3곳)</td><td>최지영(기획) · 우종선(개발)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>시놀 iOS 50건·시럽 iOS 100건</td></tr>
+<tr data-prio="p2"><td class="num">22</td><td>지역 모임 공급 확대(비수도권) 캠페인 연동</td><td>김미숙(모임) · 이정은(광고)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>지방 회원 리뷰 내 '지역' 불만 비중 감소</td></tr>
+<tr data-prio="p0" data-src="live"><td class="num">23</td><td><b>싱크홀 6단계 퍼널 재정의</b> — 인지→호기심→정보→의심 해소→망설임 제거→결제 (Y1)</td><td>김연재(협업·지원) · 최지영(기획)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>단계별 전환율 정의·첫 측정 완료, 12/22 <mark>[확인 필요]</mark></td></tr>
+<tr data-prio="p0" data-src="live"><td class="num">24</td><td><b>전환 태그·UTM 복구와 6구간 측정</b> — 유입→가입→프로필→첫 모임→결제→재결제 (Y2)</td><td>우종선(개발 리드)</td><td><span class="badge b-risk">P0</span></td><td><span class="badge b-hold">미착수</span></td><td>GA4 주요 이벤트 0건 해소, 3주 실행 기간 내</td></tr>
+<tr data-prio="p1" data-src="live"><td class="num">25</td><td><b>회원 실제 질문·불안 콘텐츠 시리즈</b> — 안전·사기 걱정·혼자 가도 되는지 (Y3)</td><td>김미숙 이사 · 이정은 인턴</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>주 2회 <mark>[확인 필요]</mark> · 브랜드 검색량·체류·가입 전환</td></tr>
+<tr data-prio="p1" data-src="live"><td class="num">26</td><td><b>검색·AEO/GEO 자산 정비</b> — 홈페이지·블로그·후기 표기 일관화 (Y4)</td><td>최지영(기획) · 우종선(개발)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>AI 답변 인용 여부·검색 노출, 2027-01 <mark>[확인 필요]</mark></td></tr>
+<tr data-prio="p1" data-src="live"><td class="num">27</td><td><b>CRM·SMS 반박 제거 시퀀스</b> — 가입 직후→첫 모임 전→결제 망설임→이탈 징후 (Y5)</td><td>최지영 선임 매니저</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>첫 모임 신청률·재방문율, CRM 정비와 병행</td></tr>
+<tr data-prio="p1" data-src="live"><td class="num">28</td><td><b>데일리 마케팅 리포트</b> — 키워드 노출·많이 읽힌 콘텐츠·퍼널 이상치·오늘 실행 제안 (Y6)</td><td>김연재 부사장(마케팅 운영)</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>매일 아침 요약과 결합 · 리포트 발송·실행 완료율</td></tr>
+<tr data-prio="p2" data-src="live"><td class="num">29</td><td><b>신규 유입 서비스(일자리·사주·AI 안부 전화)를 재구매·확장 장치로 평가</b> (Y7)</td><td>김민지 대표(총괄)</td><td><span class="badge b-new">P2</span></td><td><span class="badge b-hold">미착수</span></td><td>2027 마일스톤 · 진성 회원 6,000명 <mark>[정의 확인 필요]</mark>·재참여율</td></tr>
+<tr data-prio="p1" data-src="live"><td class="num">30</td><td><b>온보딩 7일 챌린지와 운영자 피드백 환경 설계</b> (Y8)</td><td>김미숙 이사</td><td><span class="badge b-action">P1</span></td><td><span class="badge b-hold">미착수</span></td><td>7일 내 첫 경험 비율 60% 목표 · 기한 <mark>[확인 필요]</mark></td></tr>
+</tbody></table></div>
+
+<h3>이미 진행 중인 항목</h3>
+<div class="tw"><table>
+<thead><tr><th>항목</th><th>내용</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td class="nw cell-b">메타 UTM 누락 보완</td><td>메타 UTM 누락으로 전환 측정이 불가능했던 문제를 <b>2026-12-14부터 웹앱 회원가입 완료를 전환으로 추적</b>하는 방식으로 보완</td><td><span class="badge b-new">진행</span></td></tr>
+<tr><td class="nw cell-b">디맨드젠·메타 소재 테스트</td><td>디맨드젠(12/4~6) A안 CTR 3.95%·CPC 54원·전환 3건, C안 CTR 3.04%·CPC 71원. 메타(11/30~12/6) B안 CTR 9.3% 최고</td><td><span class="badge b-ok">완료</span> 테스트</td></tr>
+</tbody></table></div>
+<p class="src">새 요청은 <code>docs/templates/linear-ticket.md</code> 형식(가드레일 지표 포함)으로 옮겨 등록합니다. 이 화면의 표는 요청 목록이고, 실제 진행 관리는 Linear와 주간회의에서 합니다.</p>
+
+<h3>의견 남기기 · 회의 전 의견 수집</h3>
+<p class="src">등록한 의견은 이 브라우저에만 저장됩니다(서버 전송 없음). 회의 자료로 쓰려면 <b>목록 복사</b>로 문장을 복사해 공유해 주세요.</p>
+<div class="panel">
+<div class="fbform">
+<div><span class="lbl">영역</span><select id="fb-area" aria-label="의견 영역"><option>퍼널</option><option>예산</option><option>오프라인</option><option>일정</option><option>웹 SEO</option><option>앱 ASO</option><option>SNS</option><option>요청</option><option>기타</option></select></div>
+<div><span class="lbl">우선순위</span><select id="fb-prio" aria-label="우선순위"><option>P0</option><option>P1</option><option selected>P2</option></select></div>
+<div><span class="lbl">작성자</span><input id="fb-name" type="text" placeholder="이름 또는 팀" aria-label="작성자"></div>
+<textarea id="fb-text" placeholder="요청 내용 또는 피드백 (예: 상위 20편 제목 교체를 이번 주 안에)" aria-label="의견 내용"></textarea>
+<div class="fbact"><button class="btn" type="button" id="fb-add">등록</button><button class="btn ghost" type="button" id="fb-copy">목록 복사</button><span class="count" id="fb-count"></span></div>
+</div>
+<div class="filters" role="group" aria-label="의견 영역 필터" id="fb-filter">
+<button type="button" data-f="전체" aria-pressed="true">전체</button>
+<button type="button" data-f="퍼널" aria-pressed="false">퍼널</button>
+<button type="button" data-f="예산" aria-pressed="false">예산</button>
+<button type="button" data-f="웹 SEO" aria-pressed="false">웹 SEO</button>
+<button type="button" data-f="앱 ASO" aria-pressed="false">앱 ASO</button>
+<button type="button" data-f="SNS" aria-pressed="false">SNS</button>
+<button type="button" data-f="요청" aria-pressed="false">요청</button>
+</div>
+<div class="fblist" id="fb-list"></div>
+</div>
+
+<h3>요청할 때 함께 적어 주세요</h3>
+<ol class="clean">
+<li><b>무엇이 문제인지 실측 근거</b> — 예: "홈 2.75MB, 이미지 100장 중 23장 alt 누락"(W-8)</li>
+<li><b>완료를 어떻게 판정하는지</b> — 예: "리치 결과 테스트 통과", "232편 등재·색인 50%"</li>
+<li><b>가드레일</b> — 이 작업으로 깨지면 안 되는 것(예: 상담 폼 정상 동작, 결제 동선 무변경)</li>
+<li><b>기한과 담당</b> — 이 표의 담당은 제안이므로 회의에서 확정한 이름으로 바꿔 주세요</li>
+</ol>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+<span class="lbl">Sources &amp; Update rules</span>
+<div class="tw" style="margin-top:10px"><table>
+<thead><tr><th>자료</th><th>이 화면에서 쓴 부분</th></tr></thead>
+<tbody>
+<tr><td><code>시놀_Marketing_Plan_202612_latest.xlsx</code> · 9시트, 2026-12-14 19:31 수정본</td><td>요약·퍼포먼스·오프라인·일정·KPI트래킹·오프라인_조사·외부모임유치·UTM·외부모임 밍노트 → 02·03·04 탭</td></tr>
+<tr><td>「시놀 전채널 진단 — 웹(SEO·AEO/GEO) · 앱(ASO) · 블로그·SNS · GitHub」 2026-12-14</td><td>5채널 신호등, GA4 실측, W-1~W-11, A-1~A-9, 채널 연결표, 유튜브 실측, 재발행 계획 → 05·06·07 탭</td></tr>
+<tr><td>「시놀 Admin 통계·페이지 구조 분석」 2026-12-14</td><td>측정 공백의 원인(재결제율·결제 실패·지역 밀도·CS 소요시간 미계측) 판단 근거</td></tr>
+<tr><td>「유튜브 AI 마케팅 라이브 시놀 적용 분석」 2026-12-15 00:40</td><td>싱크홀 6단계 퍼널, 적용안 8건, 주의점 → 02 탭</td></tr>
+<tr><td>대표님 마케팅 구글 시트(2026-12-15 확정)</td><td>월 예산 5,050,000원·배분·예상 가입 7,283명·평균 CPA 693원 정본</td></tr>
+<tr><td><code>site/kpi/sinor-current-data.json</code></td><td>가입 목표·채널 목표값 참조. 예산은 505만 원 확정으로 이 화면이 우선. <code>/kpi/</code> 본문 표기는 이번 PR 미수정 [확인 필요]</td></tr>
+</tbody></table></div>
+<p><b>갱신 규칙</b> — ① 숫자는 원자료에 적힌 값을 그대로 옮기고 재계산하지 않습니다. ② 확정되지 않은 값은 지우지 않고 <mark>[확인 필요]</mark>로 남깁니다. ③ 예산·가입 목표가 바뀌면 이 화면과 <a href="/kpi/">KPI 대시보드</a>를 같은 커밋에서 함께 고칩니다. ④ 외부 공개용 숫자(MAU·재방문율·Q1 계약 건수·투자 조건)는 이 화면에 넣지 않습니다. ⑤ 근거 문서가 새 판으로 바뀌면 위 출처 표의 날짜를 함께 바꿉니다.</p>
+<p class="nprint">작성 김연재 부사장 · 2026-12-15 · 사내 전용(로그인 필요, 검색 노출 차단) · 관련 화면 <a href="/kpi/">KPI 대시보드 2027</a> · <a href="/plan/">2027 사업계획</a> · <a href="/learn/">SEO·AEO·GEO 학습</a> · <a href="/ga4/">GA4 학습</a></p>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  var panes=[].slice.call(document.querySelectorAll('[role=tabpanel]'));
+  function pick(id,updateHash){
+    if(!tabs.some(function(t){return t.getAttribute('data-tab')===id;})) return;
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-tab')===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+    });
+    panes.forEach(function(p){p.hidden=(p.id!=='pane-'+id);});
+    if(updateHash){try{history.replaceState(null,'','#'+id);}catch(e){}}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){pick(t.getAttribute('data-tab'),true);});
+    t.addEventListener('keydown',function(e){
+      var i=tabs.indexOf(t),n=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'){n=tabs[(i+1)%tabs.length];}
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){n=tabs[(i-1+tabs.length)%tabs.length];}
+      else if(e.key==='Home'){n=tabs[0];}
+      else if(e.key==='End'){n=tabs[tabs.length-1];}
+      if(n){e.preventDefault();n.focus();pick(n.getAttribute('data-tab'),true);}
+    });
+  });
+  var h=(location.hash||'').replace('#','');
+  pick(tabs.some(function(t){return t.getAttribute('data-tab')===h;})?h:'summary',false);
+
+  var prBtns=[].slice.call(document.querySelectorAll('.filters button[data-prio]'));
+  var srcBtns=[].slice.call(document.querySelectorAll('.filters button[data-src]'));
+  var rows=[].slice.call(document.querySelectorAll('#ticket-table tbody tr'));
+  var count=document.getElementById('ticket-count');
+  var prio='all', src='all';
+  function countRows(){
+    rows.forEach(function(r){
+      var okP=(prio==='all'||r.getAttribute('data-prio')===prio);
+      var rs=r.getAttribute('data-src')||'diag';
+      var okS=(src==='all'||rs===src);
+      r.classList.toggle('hide',!(okP&&okS));
+    });
+    var v=rows.filter(function(r){return !r.classList.contains('hide');}).length;
+    if(count) count.textContent=v+'건';
+  }
+  prBtns.forEach(function(b){b.addEventListener('click',function(){
+    prio=b.getAttribute('data-prio');
+    prBtns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    countRows();
+  });});
+  srcBtns.forEach(function(b){b.addEventListener('click',function(){
+    src=b.getAttribute('data-src');
+    srcBtns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    countRows();
+  });});
+  countRows();
+
+  /* ---- 의견 남기기 (localStorage) ---- */
+  var FKEY='synol-mkt-feedback-v2';
+  var items=[];
+  try{items=JSON.parse(localStorage.getItem(FKEY)||'[]');}catch(e){items=[];}
+  if(!Array.isArray(items)) items=[];
+  var fbList=document.getElementById('fb-list');
+  var fbCount=document.getElementById('fb-count');
+  var fbFilter='전체';
+  function fsave(){try{localStorage.setItem(FKEY,JSON.stringify(items));}catch(e){}}
+  function fesc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fdate(d){var x=new Date(d);var p=function(n){return (n<10?'0':'')+n;};return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());}
+  function frender(){
+    var shown=items.filter(function(i){return fbFilter==='전체'||i.area===fbFilter;});
+    if(fbCount) fbCount.textContent=shown.length+'건';
+    if(!shown.length){fbList.innerHTML='<p class="empty">등록한 의견이 없습니다. 회의 전에 한 줄씩 남겨 주세요.</p>';return;}
+    fbList.innerHTML=shown.map(function(i){
+      return '<div class="fbitem '+String(i.prio).toLowerCase()+'"><div class="top"><div><span class="badge b-'+
+        (i.prio==='P0'?'risk':i.prio==='P1'?'action':'new')+'">'+fesc(i.prio)+'</span> <span class="lbl">'+fesc(i.area)+'</span>'+
+        '<p class="body">'+fesc(i.text)+'</p>'+
+        '<div class="meta">'+fesc(i.name||'작성자 미기재')+' · '+fdate(i.at)+'</div></div>'+
+        '<button type="button" data-del="'+fesc(i.id)+'">삭제</button></div></div>';
+    }).join('');
+  }
+  var fbAdd=document.getElementById('fb-add');
+  if(fbAdd) fbAdd.addEventListener('click',function(){
+    var t=document.getElementById('fb-text');
+    if(!t.value.trim()){t.focus();return;}
+    items.unshift({id:String(Date.now()),area:document.getElementById('fb-area').value,prio:document.getElementById('fb-prio').value,name:document.getElementById('fb-name').value.trim(),text:t.value.trim(),at:Date.now()});
+    t.value='';fsave();frender();
+    if(fbCount) fbCount.textContent=items.filter(function(i){return fbFilter==='전체'||i.area===fbFilter;}).length+'건';
+  });
+  if(fbList) fbList.addEventListener('click',function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute('data-del');
+    if(!id) return;
+    items=items.filter(function(i){return String(i.id)!==String(id);});
+    fsave();frender();
+  });
+  [].slice.call(document.querySelectorAll('#fb-filter button')).forEach(function(b){
+    b.addEventListener('click',function(){
+      fbFilter=b.getAttribute('data-f');
+      [].slice.call(document.querySelectorAll('#fb-filter button')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      frender();
+    });
+  });
+  var fbCopy=document.getElementById('fb-copy');
+  if(fbCopy) fbCopy.addEventListener('click',function(){
+    var shown=items.filter(function(i){return fbFilter==='전체'||i.area===fbFilter;});
+    var txt=shown.length?shown.map(function(i){return '['+i.prio+'] '+i.area+' — '+i.text+' ('+(i.name||'작성자 미기재')+', '+fdate(i.at)+')';}).join('\n'):'등록된 의견이 없습니다.';
+    function done(){fbCopy.textContent='복사됨';setTimeout(function(){fbCopy.textContent='목록 복사';},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){window.prompt('아래 내용을 복사해 주세요',txt);});}
+    else{window.prompt('아래 내용을 복사해 주세요',txt);}
+  });
+  frender();
+})();
+</script>
+</body></html>
