@@ -128,6 +128,32 @@ async function readSession(env, request) {
     return s;
   } catch (e) { return null; }
 }
+async function readForm(request) {
+  // 본문을 한 번만 읽어 직접 해석합니다(multipart 포함). request.formData()가 본문 형식에 따라
+  // 예외를 내 400으로 막히는 일을 없애기 위한 것입니다.
+  const ct = request.headers.get('Content-Type') || '';
+  let raw = '';
+  try { raw = await request.text(); } catch (e) { return null; }
+  if (/^multipart\/form-data/i.test(ct)) {
+    try {
+      const src = new Response(raw, { headers: { 'Content-Type': ct } });
+      const fd = await src.formData();
+      const p = new URLSearchParams();
+      for (const [k, v] of fd) if (typeof v === 'string') p.append(k, v);
+      return p;
+    } catch (e) { return null; }
+  }
+  try { return new URLSearchParams(raw); } catch (e) { return null; }
+}
+function crossSite(request, url) {
+  // CSRF 방어: Sec-Fetch-Site(브라우저 표준 머리글)를 먼저 보고, 없으면 Origin을 봅니다.
+  // Referrer-Policy: no-referrer인 이 사이트에서는 Chrome이 같은 사이트 폼 제출에도 Origin: null을
+  // 보내므로, null은 같은 사이트 제출로 허용합니다.
+  const site = (request.headers.get('Sec-Fetch-Site') || '').toLowerCase();
+  if (site) return site !== 'same-origin' && site !== 'none';
+  const origin = request.headers.get('Origin');
+  return !!origin && origin !== 'null' && origin !== url.origin;
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function onRequest(context) {
@@ -152,10 +178,9 @@ export async function onRequest(context) {
   }
   if (path === '/auth/password') {
     if (request.method !== 'POST') return Response.redirect(`${url.origin}/auth/login`, 303);
-    const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return loginPage(403, '/', `로그인을 다시 시도해 주세요. [DBG origin=${origin} | url=${url.href} | sfs=${request.headers.get('Sec-Fetch-Site')} | host=${request.headers.get('Host')} | ct=${request.headers.get('Content-Type')}]`);
-    let form;
-    try { form = await request.formData(); } catch (e) { return loginPage(400, '/', '로그인을 다시 시도해 주세요.'); }
+    if (crossSite(request, url)) return loginPage(403, '/', '다른 사이트에서 보낸 로그인 요청입니다. 로그인 화면에서 다시 시도해 주세요.');
+    const form = await readForm(request);
+    if (!form) return loginPage(400, '/', '입력한 내용을 읽지 못했습니다. 로그인 화면에서 다시 시도해 주세요.');
     const nxt = safeNext(form.get('next'));
     if (!pwOn) return loginPage(503, nxt, '공용 아이디 로그인이 아직 설정되지 않았습니다.');
     const okU = await sameSecret(form.get('username') || '', env.DASHBOARD_USER);
