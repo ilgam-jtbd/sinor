@@ -274,7 +274,7 @@ footer.foot .lbl{display:block;margin-bottom:6px}
   a{text-decoration:none}
 }
 </style></head><body>
-<style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 직원용</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i on" href="/marketing/" aria-current=page>통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">스케쥴관리</a><a class="i" href="/learn/">SEO·AEO·GEO 학습</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
+<style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 직원용</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i on" href="/marketing/" aria-current=page>통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i" href="/board/">스케쥴관리</a><a class="i" href="/learn/">SEO-GEO-AEO-ASO</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
 
 <header class="cover">
 <div class="wrap">
@@ -316,7 +316,7 @@ footer.foot .lbl{display:block;margin-bottom:6px}
 <div class="rail-foot">
 <a href="/kpi/"><span>→</span>KPI 대시보드 2027</a>
 <a href="/plan/"><span>→</span>2027 사업계획</a>
-<a href="/learn/"><span>→</span>SEO·AEO·GEO 학습</a>
+<a href="/learn/"><span>→</span>SEO-GEO-AEO-ASO</a>
 </div>
 </aside>
 
@@ -1268,7 +1268,7 @@ footer.foot .lbl{display:block;margin-bottom:6px}
 <tr><td><code>site/kpi/sinor-current-data.json</code></td><td>가입 목표·채널 목표값 참조. 예산은 505만 원 확정으로 이 화면이 우선. <code>/kpi/</code> 본문 표기는 이번 PR 미수정 [확인 필요]</td></tr>
 </tbody></table></div>
 <p><b>갱신 규칙</b> — ① 숫자는 원자료에 적힌 값을 그대로 옮기고 재계산하지 않습니다. ② 확정되지 않은 값은 지우지 않고 <mark>[확인 필요]</mark>로 남깁니다. ③ 예산·가입 목표가 바뀌면 이 화면과 <a href="/kpi/">KPI 대시보드</a>를 같은 커밋에서 함께 고칩니다. ④ 외부 공개용 숫자(MAU·재방문율·Q1 계약 건수·투자 조건)는 이 화면에 넣지 않습니다. ⑤ 근거 문서가 새 판으로 바뀌면 위 출처 표의 날짜를 함께 바꿉니다.</p>
-<p class="nprint">작성 김연재 부사장 · 2026-12-15 · 사내 전용(로그인 필요, 검색 노출 차단) · 관련 화면 <a href="/kpi/">KPI 대시보드 2027</a> · <a href="/plan/">2027 사업계획</a> · <a href="/learn/">SEO·AEO·GEO 학습</a> · <a href="/ga4/">GA4 학습</a></p>
+<p class="nprint">작성 김연재 부사장 · 2026-12-15 · 사내 전용(로그인 필요, 검색 노출 차단) · 관련 화면 <a href="/kpi/">KPI 대시보드 2027</a> · <a href="/plan/">2027 사업계획</a> · <a href="/learn/">SEO-GEO-AEO-ASO</a> · <a href="/ga4/">GA4 학습</a></p>
 </footer>
 
 <script>
