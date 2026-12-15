@@ -55,3 +55,12 @@ Cloudflare Pages 출력 디렉터리는 `site/`입니다.
 ```bash
 bash dashboard-2027/scripts/run_weekly_refresh.sh manual
 ```
+
+## 기존 dashboard-2027과의 관계 (중복 아님)
+
+기본 브랜치(`claude/learning-session-b0yeka`)에는 PR #2로 머지된
+`dashboard-2027/index.html`(2026-12-13 시안 정적 HTML)과 README가 이미
+있습니다. 배포 브랜치 `sinor-staff-pages`에는 없었습니다. 이 폴더는 그
+시안과 별개로, 배포 화면(`/kpi/`, `/marketing/`)의 주간 스냅샷 동기화
+도구입니다. 두 브랜치를 합칠 때 `dashboard-2027/README.md` 충돌이
+생길 수 있으니 그때 이 문서로 통합하세요. [확인 필요]
