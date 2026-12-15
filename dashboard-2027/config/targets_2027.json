@@ -137,5 +137,60 @@
     "admin.senor.co.kr/web/pages 키워드 재분석 제외",
     "GA4 기반 키워드 재산정 제외"
   ],
-  "bundle_v7_verification": "2026-12-15 검증: 번들 board/learn 전체 교체본은 기존 기능 파괴로 제외하고 최소 삽입 적용. 번들 build_weekly_kpi.py는 기존 스크립트(sinor-current-data.json 우선)보다 후퇴해 제외. 스냅샷 경로는 site/kpi/ 기준 유지(번들의 site/ 루트 경로는 오류)."
+  "bundle_v7_verification": "2026-12-15 검증: 번들 board/learn 전체 교체본은 기존 기능 파괴로 제외하고 최소 삽입 적용. 번들 build_weekly_kpi.py는 기존 스크립트(sinor-current-data.json 우선)보다 후퇴해 제외. 스냅샷 경로는 site/kpi/ 기준 유지(번들의 site/ 루트 경로는 오류).",
+  "revenue_2027_krw": 1060000000,
+  "v9_extensions": {
+    "existing_json_key_priority": [
+      "revenue_2027_krw",
+      "monthly_signups_target",
+      "marketing_monthly_krw"
+    ],
+    "snapshot_paths": {
+      "kpi_json": "site/kpi/kpi_2027.json",
+      "kpi_url": "/kpi/kpi_2027.json",
+      "rr_json": "site/kpi/weekly_rr_2027.json",
+      "rr_url": "/kpi/weekly_rr_2027.json"
+    },
+    "logout_route": "/auth/logout",
+    "unconfirmed_items": {
+      "genuine_member_definition_and_6000_target": "[확인 필요]",
+      "nsm_8_to_18_rationale": "[확인 필요]",
+      "retention_47_pct_rationale": "[확인 필요]",
+      "first_meeting_success_95_pct_rationale": "[확인 필요]",
+      "qr_15_pct_threshold_rationale": "[확인 필요]",
+      "channel_expected_signups_and_cpa": "[확인 필요]",
+      "notion_and_sheet_sync_secrets": "[확인 필요]",
+      "improve_menu_exclusion_status": "[확인 필요]",
+      "post_login_full_page_rendering": "[확인 필요]",
+      "admin_senor_internal_api_behavior": "[확인 필요: 읽기 전용, 수정 금지]"
+    },
+    "phased_emoji_cleanup_order": [
+      {
+        "stage": 1,
+        "target": "learn",
+        "reported_count": 3
+      },
+      {
+        "stage": 2,
+        "target": "ga4",
+        "reported_count": 11
+      },
+      {
+        "stage": 3,
+        "target": "admin",
+        "reported_count": 22
+      },
+      {
+        "stage": 4,
+        "target": "brief",
+        "reported_count": 52
+      },
+      {
+        "stage": 5,
+        "target": "board",
+        "reported_count": 291
+      }
+    ]
+  },
+  "bundle_v9_verification": "2026-12-15 검증: v9 targets 전체 교체는 기존 키(annual_revenue_target_krw·north_star_metric·routes·shared_drive 등) 소실로 제외하고 v9_extensions만 덧붙임. v9 build 스크립트는 상대경로·스냅샷 필드 축소·rr_items 구조 변경으로 제외, 기존 스크립트 유지."
 }
