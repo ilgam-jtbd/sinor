@@ -3705,7 +3705,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
 <body><style id="snav-css">#snav{all:initial;display:block;position:relative;z-index:2147483000;background:#14213D;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}#snav *{box-sizing:border-box;font-family:inherit;margin:0;padding:0}#snav .w{display:flex;align-items:center;gap:4px;max-width:1440px;margin:0 auto;padding:0 12px;min-height:52px;overflow-x:auto;scrollbar-width:thin}#snav .b{color:#fff;font-weight:700;font-size:15px;white-space:nowrap;margin-right:10px;text-decoration:none}#snav a.i{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:#C9D3E6;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap}#snav a.i:hover{background:#22325A;color:#fff}#snav a.i.on{background:#fff;color:#14213D;font-weight:700}#snav a.o{margin-left:auto;color:#C9D3E6;font-size:14px;white-space:nowrap;text-decoration:none;padding:0 8px;min-height:44px;display:inline-flex;align-items:center}@media print{#snav{display:none}}</style><nav id="snav" aria-label="시놀 직원 페이지 메뉴"><div class="w"><a class="b" href="/kpi/">시놀 직원용</a><a class="i" href="/kpi/">KPI 대시보드</a><a class="i" href="/marketing/">통합 마케팅</a><a class="i" href="/plan/">2027 사업계획</a><a class="i" href="/brief/">제품 브리프</a><a class="i" href="/admin/">백오피스 목업</a><a class="i on" href="/board/" aria-current=page>스케쥴관리</a><a class="i" href="/learn/">SEO-GEO-AEO-ASO</a><a class="i" href="/ga4/">GA4 학습</a><a class="i" href="/v22/">v22 업그레이드 계획</a><a class="i" href="/devops/">개발팀 가이드</a><a class="o" href="/auth/logout">로그아웃</a></div></nav>
-<div id="yj-board-note" style="background:#f7f5f0;border-bottom:1px solid #e3dfd3;border-left:3px solid #c9a84c;padding:10px 16px;font:13px/1.5 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b2735">스케쥴관리(운영보드(예)) · <b>예시 데이터</b> — 내장 시드+localStorage 기반이며 Firebase 실시간 동기화는 동작하지 않습니다. 노션 주간회의·R&amp;R과 마케팅 구글 시트 실데이터 연동은 동기화 시크릿 확정 후 [확인 필요]. 스냅샷: <a href="/kpi/kpi_2027.json">kpi_2027.json</a> · <a href="/kpi/weekly_rr_2027.json">weekly_rr_2027.json</a> (기준: 연 10.6억 원, 월 가입 1만, 진성 6,000 정의 [확인 필요], 마케팅 월 505만 원 확정)</div>
+<div id="yj-board-note" style="background:#f7f5f0;border-bottom:1px solid #e3dfd3;border-left:3px solid #c9a84c;padding:10px 16px;font:13px/1.5 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b2735">스케쥴관리(운영보드(예)) · <b>실데이터 프로젝트</b> — 우선순위 5개 업무와 담당자, SEO·계측 작업이 스케줄·통계에 표시됩니다. Firebase 실시간 동기화는 동작하지 않습니다. 노션 주간회의·R&amp;R과 마케팅 구글 시트 실데이터 연동은 동기화 시크릿 확정 후 [확인 필요]. 스냅샷: <a href="/kpi/kpi_2027.json">kpi_2027.json</a> · <a href="/kpi/weekly_rr_2027.json">weekly_rr_2027.json</a> (기준: 연 10.6억 원, 월 가입 1만, 진성 6,000 정의 [확인 필요], 마케팅 월 505만 원 확정)</div>
 
 <section class="yj-scope" id="yj-board-realdata" aria-label="실데이터 스냅샷" style="background:#f7f5f0;border-bottom:1px solid #e3dfd3;padding:12px 16px;font:13px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1b2735">
   <div style="font-weight:700;color:#0d1b2a">실데이터 스냅샷 (노션 주간회의·R&amp;R · 마케팅 시트 기준)</div>
@@ -4856,14 +4856,17 @@
 
     const TEAM = [
       // ⚠️ email은 실제 구글 로그인 계정으로 교체하세요 (id는 영문 유지)
-      { id: 'ceo',      name: '김민지',        role: 'CEO · 의사결정·제안',        color: '#6366f1', email: 'ceo@sinor.co.kr' },
+      { id: 'ceo',      name: '김민지',        role: '대표 · 주간회의 주관·최종 의사결정', color: '#6366f1', email: 'ceo@sinor.co.kr' },
+      { id: 'yj',       name: '김연재',        role: '부사장 · 온라인 마케팅 총괄',  color: '#0d9488', email: 'yj.kim@sinor.co.kr' },
+      { id: 'misuk',    name: '김미숙',        role: '이사 · 오프라인 마케팅',      color: '#d97706', email: '' },
+      { id: 'jungeun',  name: '이정은',        role: '인턴 · 퍼포먼스 마케팅',      color: '#65a30d', email: '' },
       { id: 'coo',      name: '신진영',        role: 'COO · 총괄운영·시럽 영업',   color: '#8b5cf6', email: 'coo@sinor.co.kr' },
-      { id: 'po',       name: '최지영',        role: 'PO · UX 디자인',            color: '#ec4899', email: 'po@sinor.co.kr' },
-      { id: 'design',   name: '박희수',        role: '웹 디자인',                 color: '#f472b6', email: 'design@sinor.co.kr' },
+      { id: 'po',       name: '최지영',        role: '선임 매니저 · CRM·어드민 자동화',            color: '#ec4899', email: 'po@sinor.co.kr' },
+      { id: 'design',   name: '박희수',        role: '매니저 · 광고소재',                 color: '#f472b6', email: 'design@sinor.co.kr' },
       { id: 'mgr_lead', name: '시럽 매칭 관리자', role: '매칭 운영·배정',            color: '#f43f5e', email: 'match.lead@sinor.co.kr' },
       { id: 'mgr_a',    name: '시럽 매니저 A',   role: '시럽인연 상담·매칭',         color: '#fb7185', email: 'manager.a@sinor.co.kr' },
       { id: 'mgr_b',    name: '시럽 매니저 B',   role: '시럽인연 상담·매칭',         color: '#fda4af', email: 'manager.b@sinor.co.kr' },
-      { id: 'dev',      name: '우종선',        role: '개발 총괄 · 이슈·배포·릴리즈', color: '#0891b2', email: 'dev@sinor.co.kr' },
+      { id: 'dev',      name: '우종선',        role: '개발 리드 · 이슈·배포·릴리즈', color: '#0891b2', email: 'dev@sinor.co.kr' },
       { id: 'dev_app',  name: '앱 개발',        role: '시놀·시럽 앱',              color: '#06b6d4', email: 'dev.app@sinor.co.kr' },
       { id: 'dev_web',  name: '웹 개발',        role: 'sinor.co.kr',              color: '#0ea5e9', email: 'dev.web@sinor.co.kr' },
       { id: 'dev_adm',  name: '어드민 개발',     role: '어드민 · 백오피스',          color: '#10b981', email: 'dev.admin@sinor.co.kr' },
@@ -5716,11 +5719,7 @@
         '<div class="co cw">Firebase 보안 규칙이 올바르게 설정되어야 합니다. 규칙에 누락된 경로가 있으면 해당 기능의 읽기/쓰기가 차단됩니다.</div>' +
       '</div>' +
 
-      '</div>
-<!-- SINOR_V6_CONSISTENCY_BOARD -->
-<style>.yj-v6-card{background:#f7f5f0;border:1px solid #e5e0d5;border-left:3px solid #c9a84c;border-radius:10px;padding:18px 20px;margin:24px auto;max-width:960px;font-family:Pretendard,sans-serif;color:#0d1b2a}.yj-v6-card h2{font-size:19px;margin:0 0 8px}.yj-v6-card p{font-size:15px;line-height:1.7;margin:0}</style>
-<section class="yj-v6-card"><h2>스케쥴관리 정합성</h2><p>운영보드(예)는 예시 데이터이며 노션·구글 시트 동기화 시크릿은 [확인 필요]입니다. 스냅샷 경로와 로그아웃 경로 정합성을 유지합니다.</p></section>
-</body></html>');
+      '</div></body></html>');
       w.document.close();
     }
 
@@ -7783,6 +7782,37 @@
           }
         } catch(e) {}
       }
+      // 실데이터 이슈 시드: 저장된 이슈가 없으면 실제 작업 목록으로 채움 (통계 상태바 실값 표시)
+      if (!_issues.length) {
+        var _d = function(off) { var d = new Date(); d.setDate(d.getDate() + off); d.setHours(12,0,0,0); return d.toISOString(); };
+        var _iss = function(id, title, severity, status, assignees, verifier, deadline, createdOff, projectIds, note) {
+          return { id:id, title:title, type:'작업', severity:severity, priority:severity==='Block'?'P0':(severity==='Major'?'P1':'P2'),
+            status:status, environment:'운영', platforms:['Web'], platform:'Web', defectType:'',
+            projectIds:projectIds, projectId:projectIds[0]||'', serviceTypes:['시놀 웹'], serviceType:'시놀 웹',
+            buildCategory:'', assignees:assignees, assignee:assignees[0]||'', verifier:verifier,
+            references:[], relatedIssues:[], tcId:'', isRegression:'', deadline:deadline,
+            precondition:note||'', testSteps:'', expectedResult:'', actualResult:'', resolution:'',
+            reporter:'', attachments:[], comments:[], created:_d(createdOff), updated:_d(createdOff) };
+        };
+        _issues = [
+          _iss('SEO-01','네이버 서치어드바이저 등록·소유 확인 메타태그 발급 (시놀 공용 계정 필수)','Major','등록',['yj'],'dev','2026-12-16',0,['P06'],'개인 계정 등록 금지'),
+          _iss('SEO-02','시놀 웹 head에 소유 확인 메타태그 반영·배포','Major','등록',['dev'],'yj','2026-12-16',0,['P06'],''),
+          _iss('SEO-03','sitemap.xml·RSS 제출, robots.txt 수집 허용 확인','Minor','등록',['yj','dev'],'yj','2026-12-17',0,['P06'],'함만나 URL 추가·lastmod 포함'),
+          _iss('SEO-04','네이버 애널리틱스 등록·추적 스크립트 삽입','Major','등록',['yj','dev'],'yj','2026-12-16',0,['P06'],'실시간 방문 집계 확인'),
+          _iss('SEO-05','구글 서치콘솔 소유 확인·담당자 권한 추가','Minor','등록',['yj'],'yj','2026-12-16',0,['P06'],''),
+          _iss('GA-01','GA sign_up·purchase 이벤트 미기록 — 전환 계측 복구 (담당·기한 [확인 필요])','Block','작업 진행 중',['dev','yj'],'yj','',-1,['P06','P02'],'최근 90일 세션 19,853·click_btn 524'),
+          _iss('SEO-06','/events/ 설명·키워드·대표 이미지 미입력 보완','Minor','등록',['yj','dev'],'yj','',-2,['P06'],''),
+          _iss('SEO-07','/montly-promotion → /monthly-promotion 301 리다이렉트','Minor','등록',['dev'],'yj','',-2,['P06'],''),
+          _iss('SEO-08','robots.txt AI 크롤러 정책 결정 [확인 필요]','Major','검토 중',['ceo','yj'],'ceo','',-3,['P06'],''),
+          _iss('SEO-09','등록 1주 뒤 색인 수·상위 검색어 확인','Minor','등록',['yj'],'yj','2026-12-23',0,['P06'],''),
+          _iss('DONE-01','SEO 보고서 v7 동기화 (GSC 노출 1,512·클릭 49)','Minor','완료',['yj'],'yj','2026-12-16',-1,['P06'],''),
+          _iss('DONE-02','improve 키워드 조정 작업표·시럽인연 메타 반영','Minor','완료',['yj'],'yj','2026-12-16',-1,['P06'],'5060·결정사·재혼·돌싱·가격, 무료 상담 신청 CTA'),
+          _iss('DONE-03','board 실데이터 스냅샷 패널·오버레이 수정','Minor','완료',['yj','dev'],'yj','2026-12-16',0,['P01'],''),
+          _iss('DONE-04','마케팅 페이지 역할·담당 구조 반영','Minor','완료',['yj'],'ceo','2026-12-16',0,['P02'],'온라인 마케팅 총괄 김연재')
+        ];
+        try { localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(_issues)); } catch(e) {}
+      }
+      if (typeof updateQaStatusBar === 'function') updateQaStatusBar();
       // 2) Firebase 리스너 등록
       if (_fb.db) {
         dbRef('issues').on('value', function(snap) {
@@ -8751,7 +8781,7 @@
 
         // ===== CYCLE 1: QA 통계 상태바 업데이트 =====
     function updateQaStatusBar() {
-      if (!_issues || !_issues.length) return;
+      if (!_issues) _issues = [];
       var today = new Date(); today.setHours(0,0,0,0);
       var weekAgo = new Date(today); weekAgo.setDate(weekAgo.getDate() - 6);
       var todayNew = 0, blockOpen = 0, criticalOpen = 0, weekTotal = 0, weekResolved = 0;
@@ -13140,486 +13170,370 @@ function renderDeployBundles() {
     /* ========== PROJECT DATA ========== */
     function initProjects() {
       const DEFAULT_PROJECTS = [];
-    // 샘플 프로젝트 — 본인 팀 안건으로 교체하거나, 화면에서 "+ 안건 추가"로 등록하세요
+    // 실데이터 프로젝트 — 우선순위 5개 업무 + SEO·계측 복구 (스냅샷 2026-12-15 기준, 미확정 값 [확인 필요])
     DEFAULT_PROJECTS.push(...[
-  {
-    "id": "P01",
-    "name": "4대 메뉴 개편 — 홈·모임·여가·만남",
-    "tier": "CRITICAL",
-    "status": "진행",
-    "impact": 9,
-    "urgency": 9,
-    "complexity": 6,
-    "dependency": 8,
-    "score": 8.1,
-    "gmvImpact": "",
-    "deployDate": "2026-09-30",
-    "desc": "기능 중심 5탭(홈·내모임·스토리·대화방·내정보)을 목적 중심 4탭으로 재편. 홈 9섹션·수익카드 3종·대화 2탭은 그대로 상속. 대화는 하단 탭에서 빼고 맥락 진입으로 전환(라우팅 변경, 재개발 아님).",
-    "rationale": "30일 활성 [확인 필요] · 앱 내 검색 진입점 없음(28일 4,232명이 검색). 수익 서비스가 메뉴 밖에 있어 회원이 스스로 찾아야 함.",
-    "serviceTypes": [
-      "시놀 앱",
-      "시럽 앱",
-      "시놀 웹"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-03",
-        "end": "2026-08-14"
-      },
-      "design": {
-        "start": "2026-08-17",
-        "end": "2026-08-28"
-      },
-      "front": {
-        "start": "2026-08-31",
-        "end": "2026-09-11"
-      },
-      "back": {
-        "start": "2026-08-31",
-        "end": "2026-09-11"
-      },
-      "qa": {
-        "start": "2026-09-14",
-        "end": "2026-09-25"
-      }
+{
+  "id": "P01",
+  "name": "2027 마일스톤",
+  "tier": "CRITICAL",
+  "status": "진행",
+  "impact": 10,
+  "urgency": 9,
+  "complexity": 6,
+  "dependency": 9,
+  "score": 8.7,
+  "gmvImpact": "",
+  "deployDate": "",
+  "desc": "연 매출 목표 10.6억 원, 월 가입 1만 명, 진성 6,000명(정의 [확인 필요]) 기준 2027 마일스톤 확정. 주간회의 주관 김민지 대표, 김민지+김연재 공동 작업. 확정 기한 [확인 필요].",
+  "rationale": "스냅샷 기준(2026-12-15): 연 10.6억 원·월 가입 1만·마케팅 월 505만 원 확정. 2027년판 마일스톤 문서 확정 필요 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱",
+    "시럽 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-31"
     },
-    "assignments": {
-      "plan": [
-        "po"
-      ],
-      "design": [
-        "po",
-        "design"
-      ],
-      "front": [
-        "dev_app"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "ops"
-      ]
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "",
+      "end": ""
+    },
+    "back": {
+      "start": "",
+      "end": ""
+    },
+    "qa": {
+      "start": "2027-01-01",
+      "end": "2027-01-31"
     }
   },
-  {
-    "id": "P02",
-    "name": "측정 부착 — GA4·GTM·서치콘솔·전환추적",
-    "tier": "CRITICAL",
-    "status": "대기",
-    "impact": 9,
-    "urgency": 9,
-    "complexity": 3,
-    "dependency": 9,
-    "score": 8.4,
-    "gmvImpact": "",
-    "deployDate": "2026-08-31",
-    "desc": "purchase를 TossPayments·Play Billing 두 경로 모두 부착. 상담·단체미팅 신청 완료 이벤트, 네이버 검색광고 전환추적 3지점(상담·신청·결제).",
-    "rationale": "결제 완료가 7개월간 20건(구매자 16명)만 기록됨. 이 상태로는 매출 증감을 판정할 수 없음. 개발 공수 거의 없고 계정 권한만 필요 — 모든 개편의 선행 조건.",
-    "serviceTypes": [
-      "시놀 웹",
-      "시놀 앱",
-      "시럽 앱"
+  "assignments": {
+    "plan": [
+      "ceo",
+      "yj"
     ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-11",
-        "end": "2026-08-15"
-      },
-      "design": {
-        "start": "",
-        "end": ""
-      },
-      "front": {
-        "start": "2026-08-18",
-        "end": "2026-08-22"
-      },
-      "back": {
-        "start": "2026-08-18",
-        "end": "2026-08-29"
-      },
-      "qa": {
-        "start": "2026-08-25",
-        "end": "2026-08-29"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "po"
-      ],
-      "design": [],
-      "front": [
-        "dev_web"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "ops"
-      ]
-    }
-  },
-  {
-    "id": "P03",
-    "name": "어드민 운영 레이어 확장",
-    "tier": "TIER1",
-    "status": "진행",
-    "impact": 7,
-    "urgency": 7,
-    "complexity": 6,
-    "dependency": 6,
-    "score": 6.6,
-    "gmvImpact": "",
-    "deployDate": "2026-10-31",
-    "desc": "운영 중인 어드민 2종(시놀·시럽인연) 위에 운영 레이어 확장. 인구통계 그래프·월별 매칭 현황·매칭매니저별 현황·매니저 관리·월별 매출 추이 완료, 준회원 관리 진행 중.",
-    "rationale": "신설이 아니라 기존 어드민 확장. 홈 섹션 순서·수익카드 노출·이벤트 예산 같은 동적 제어가 현재 불가 — 운영 변경마다 개발이 필요해 개선 주기가 스프린트 단위로 늘어남.",
-    "serviceTypes": [
-      "시놀 어드민",
-      "시럽인연 어드민",
-      "백오피스"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-10",
-        "end": "2026-08-21"
-      },
-      "design": {
-        "start": "2026-08-24",
-        "end": "2026-09-04"
-      },
-      "front": {
-        "start": "2026-09-07",
-        "end": "2026-10-02"
-      },
-      "back": {
-        "start": "2026-09-07",
-        "end": "2026-10-16"
-      },
-      "qa": {
-        "start": "2026-10-19",
-        "end": "2026-10-30"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "coo"
-      ],
-      "design": [
-        "po"
-      ],
-      "front": [
-        "dev_adm"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "mgr_lead"
-      ]
-    }
-  },
-  {
-    "id": "P04",
-    "name": "검색 채널 최적화 — ASO·SEO·AEO·GEO",
-    "tier": "TIER1",
-    "status": "대기",
-    "impact": 8,
-    "urgency": 7,
-    "complexity": 4,
-    "dependency": 4,
-    "score": 6.6,
-    "gmvImpact": "",
-    "deployDate": "2026-09-15",
-    "desc": "App Store 한국어 로컬라이제이션(현재 영어만 등록), Play 데이터 안전 재제출, 페이지 제목 검색어 삽입, FAQPage 스키마, AI 크롤러 허용.",
-    "rationale": "유입의 57%가 검색. 시럽인연 메인은 조회 6,585(전체 45%)인데 제목이 브랜드만. 단체미팅은 제목에 5060·지역·월이 있어 이탈 12%로 최고 — 이 차이가 근거.",
-    "serviceTypes": [
-      "시놀 웹",
-      "시놀 앱",
-      "시럽 앱"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-18",
-        "end": "2026-08-22"
-      },
-      "design": {
-        "start": "",
-        "end": ""
-      },
-      "front": {
-        "start": "2026-08-25",
-        "end": "2026-09-05"
-      },
-      "back": {
-        "start": "2026-08-25",
-        "end": "2026-09-05"
-      },
-      "qa": {
-        "start": "2026-09-08",
-        "end": "2026-09-12"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "po"
-      ],
-      "design": [],
-      "front": [
-        "dev_web"
-      ],
-      "back": [
-        "dev_web"
-      ],
-      "qa": [
-        "ops"
-      ]
-    }
-  },
-  {
-    "id": "P05",
-    "name": "대화방 확장 — 여행·단체미팅 통합",
-    "tier": "TIER2",
-    "status": "대기",
-    "impact": 7,
-    "urgency": 5,
-    "complexity": 5,
-    "dependency": 5,
-    "score": 5.7,
-    "gmvImpact": "",
-    "deployDate": "2026-10-15",
-    "desc": "대화는 모임/1:1 2탭 유지하고 모임 탭 하위 필터(전체·취미모임·여행·단체미팅)로 구분. 운영 공지 표시·고정, 신청·결제 완료 회원 자동 초대.",
-    "rationale": "탭을 늘리면 알림이 분산돼 재방문이 줄어듦. 여행 전 공지로 노쇼 감소, 여행 후 후기로 재신청 — 일회성 결제를 지속 관계로 전환.",
-    "serviceTypes": [
-      "시놀 앱"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-09-14",
-        "end": "2026-09-25"
-      },
-      "design": {
-        "start": "2026-09-28",
-        "end": "2026-10-02"
-      },
-      "front": {
-        "start": "2026-10-05",
-        "end": "2026-10-16"
-      },
-      "back": {
-        "start": "2026-10-05",
-        "end": "2026-10-16"
-      },
-      "qa": {
-        "start": "2026-10-19",
-        "end": "2026-10-23"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "po"
-      ],
-      "design": [
-        "design"
-      ],
-      "front": [
-        "dev_app"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "ops"
-      ]
-    }
-  },
-  {
-    "id": "P06",
-    "name": "웹 플랫폼 이전 대응",
-    "tier": "CRITICAL",
-    "status": "진행",
-    "impact": 9,
-    "urgency": 10,
-    "complexity": 5,
-    "dependency": 7,
-    "score": 8.2,
-    "gmvImpact": "",
-    "deployDate": "2026-08-20",
-    "desc": "현 웹 플랫폼 종료 일정 확인 후 대응. 종료일·삭제 범위·sinor.co.kr 도착지 3가지 확인이 선행.",
-    "rationale": "종료 시 기존 색인 URL과 칼럼 191편(검색 유입 1위)이 영향받음. 색인 URL은 변경 금지, 불가피하면 301+캐노니컬.",
-    "serviceTypes": [
-      "시놀 웹"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-09",
-        "end": "2026-08-12"
-      },
-      "design": {
-        "start": "",
-        "end": ""
-      },
-      "front": {
-        "start": "2026-08-13",
-        "end": "2026-08-20"
-      },
-      "back": {
-        "start": "2026-08-13",
-        "end": "2026-08-20"
-      },
-      "qa": {
-        "start": "2026-08-19",
-        "end": "2026-08-20"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "coo"
-      ],
-      "design": [],
-      "front": [
-        "dev_web"
-      ],
-      "back": [
-        "dev_web"
-      ],
-      "qa": [
-        "ops"
-      ]
-    }
-  },
-  {
-    "id": "P07",
-    "name": "시럽인연 매칭 운영 고도화",
-    "tier": "TIER1",
-    "status": "진행",
-    "impact": 8,
-    "urgency": 7,
-    "complexity": 5,
-    "dependency": 5,
-    "score": 6.8,
-    "gmvImpact": "",
-    "deployDate": "2026-10-10",
-    "desc": "매칭 매니저별 배정·진행 현황을 어드민에서 관리. 상담 신청 → 배정 → 진행 → 성사 단계를 한 화면에서 추적.",
-    "rationale": "시럽인연이 매출의 절반. 상담 페이지 이탈 7.0%로 유입 전환은 잘 되는데 배정 이후가 수기 관리라 병목.",
-    "serviceTypes": [
-      "시럽인연 어드민",
-      "시럽 앱"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-08-17",
-        "end": "2026-08-28"
-      },
-      "design": {
-        "start": "2026-08-31",
-        "end": "2026-09-11"
-      },
-      "front": {
-        "start": "2026-09-14",
-        "end": "2026-10-02"
-      },
-      "back": {
-        "start": "2026-09-14",
-        "end": "2026-10-02"
-      },
-      "qa": {
-        "start": "2026-10-05",
-        "end": "2026-10-09"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "coo",
-        "mgr_lead"
-      ],
-      "design": [
-        "po"
-      ],
-      "front": [
-        "dev_adm"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "mgr_a"
-      ]
-    }
-  },
-  {
-    "id": "P08",
-    "name": "단체미팅 운영·모객 프로세스",
-    "tier": "TIER2",
-    "status": "대기",
-    "impact": 7,
-    "urgency": 6,
-    "complexity": 4,
-    "dependency": 4,
-    "score": 5.8,
-    "gmvImpact": "",
-    "deployDate": "2026-10-31",
-    "desc": "일정 등록·잔여석 관리·참가자 안내·후기 수집을 어드민에서 일괄 처리. 신청 완료 회원 대화방 자동 초대 연계.",
-    "rationale": "사이트 최고 구매 의도(이탈 12.0%)인데 운영이 수기. 미팅 후 후기 → 시럽인연 상담으로 이어지는 동선이 비어 있음.",
-    "serviceTypes": [
-      "시럽인연 어드민",
-      "시놀 웹"
-    ],
-    "links": [],
-    "tasks": [],
-    "phases": {
-      "plan": {
-        "start": "2026-09-21",
-        "end": "2026-10-02"
-      },
-      "design": {
-        "start": "2026-10-05",
-        "end": "2026-10-09"
-      },
-      "front": {
-        "start": "2026-10-12",
-        "end": "2026-10-23"
-      },
-      "back": {
-        "start": "2026-10-12",
-        "end": "2026-10-23"
-      },
-      "qa": {
-        "start": "2026-10-26",
-        "end": "2026-10-30"
-      }
-    },
-    "assignments": {
-      "plan": [
-        "coo"
-      ],
-      "design": [
-        "design"
-      ],
-      "front": [
-        "dev_adm"
-      ],
-      "back": [
-        "dev_adm"
-      ],
-      "qa": [
-        "mgr_b"
-      ]
-    }
+    "design": [],
+    "front": [],
+    "back": [],
+    "qa": [
+      "ceo",
+      "yj"
+    ]
   }
+},
+{
+  "id": "P02",
+  "name": "마케팅 월 가입 1만 명 플랜",
+  "tier": "CRITICAL",
+  "status": "진행",
+  "impact": 10,
+  "urgency": 10,
+  "complexity": 5,
+  "dependency": 8,
+  "score": 8.8,
+  "gmvImpact": "",
+  "deployDate": "2027-01-04",
+  "desc": "3주 실행 2026-12-15~2027-01-04. 마케팅 월 505만 원 확정(퍼포먼스 279.5만+오프라인 225.5만), 예상 가입 7,283명·CPA 693원(시트 표 값). 온라인 마케팅 총괄 김연재, 광고소재 박희수, 퍼포먼스 이정은, 오프라인 김미숙.",
+  "rationale": "목표 월 가입 1만 명 대비 예상 7,283명 — 전환 계측 복구가 선행 조건. GA 최근 90일 세션 19,853·click_btn 524, sign_up/purchase 미기록.",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱",
+    "시럽 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-19"
+    },
+    "design": {
+      "start": "2026-12-15",
+      "end": "2026-12-22"
+    },
+    "front": {
+      "start": "2026-12-16",
+      "end": "2027-01-04"
+    },
+    "back": {
+      "start": "2026-12-16",
+      "end": "2027-01-04"
+    },
+    "qa": {
+      "start": "2026-12-23",
+      "end": "2027-01-04"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "ceo",
+      "yj"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [
+      "jungeun",
+      "yj"
+    ],
+    "back": [
+      "misuk"
+    ],
+    "qa": [
+      "yj",
+      "misuk"
+    ]
+  }
+},
+{
+  "id": "P03",
+  "name": "CRM·SMS 정비 · 어드민 자동화",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 9,
+  "urgency": 8,
+  "complexity": 7,
+  "dependency": 7,
+  "score": 7.3,
+  "gmvImpact": "",
+  "deployDate": "",
+  "desc": "시럽인연 어드민 자동화, 시놀/시럽 어드민 자동화. 최지영 선임 매니저와 Naver Cloud Platform, 김연재 협업. 2027 카카오 알림톡 전환 방향, 전환 기한 [확인 필요].",
+  "rationale": "CRM·SMS 장애·요구 적체 해소와 알림톡 전환이 재방문·전환의 기반. 실시간 수치 연동 API·권한 [확인 필요].",
+  "serviceTypes": [
+    "시놀 어드민",
+    "시럽인연 어드민",
+    "백오피스"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-31"
+    },
+    "design": {
+      "start": "2026-12-22",
+      "end": "2027-01-15"
+    },
+    "front": {
+      "start": "2027-01-05",
+      "end": "2027-01-31"
+    },
+    "back": {
+      "start": "2027-01-05",
+      "end": "2027-01-31"
+    },
+    "qa": {
+      "start": "2027-01-20",
+      "end": "2027-02-15"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "po",
+      "yj"
+    ],
+    "design": [
+      "po"
+    ],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev",
+      "po"
+    ],
+    "qa": [
+      "po",
+      "yj"
+    ]
+  }
+},
+{
+  "id": "P04",
+  "name": "신규 유입 서비스 — 사주·AI 안부 전화",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 6,
+  "dependency": 6,
+  "score": 6.7,
+  "gmvImpact": "",
+  "deployDate": "2026-12-31",
+  "desc": "시놀사주(만세력 사주·커플 궁합·업무 궁합·작명소) 12월말 오픈 예정, AI 안부 전화는 TIPS와 연계. 김연재 관리. 정확한 오픈일 [확인 필요].",
+  "rationale": "운세·사주 검색 수요가 만남·모임보다 큼(네이버 실측). 유입 후 가입 CTA 연결이 과제.",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-22"
+    },
+    "design": {
+      "start": "2026-12-16",
+      "end": "2026-12-24"
+    },
+    "front": {
+      "start": "2026-12-18",
+      "end": "2026-12-31"
+    },
+    "back": {
+      "start": "2026-12-18",
+      "end": "2026-12-31"
+    },
+    "qa": {
+      "start": "2026-12-26",
+      "end": "2026-12-31"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "yj"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "yj"
+    ]
+  }
+},
+{
+  "id": "P05",
+  "name": "TIPS — AI 안부 전화 제안",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 9,
+  "urgency": 7,
+  "complexity": 7,
+  "dependency": 8,
+  "score": 7.3,
+  "gmvImpact": "",
+  "deployDate": "",
+  "desc": "TIPS 총괄 오너 김민지 대표, 김연재 협업·지원. AI 안부 전화 제안 준비. 범위·일정 확정 [확인 필요].",
+  "rationale": "스냅샷 기준 전화 운영 종료·발표 일정 확인 필요 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-16",
+      "end": "2026-12-31"
+    },
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "2027-01-01",
+      "end": "2027-01-31"
+    },
+    "back": {
+      "start": "2027-01-01",
+      "end": "2027-01-31"
+    },
+    "qa": {
+      "start": "2027-01-15",
+      "end": "2027-01-31"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "ceo",
+      "yj"
+    ],
+    "design": [],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "ceo",
+      "yj"
+    ]
+  }
+},
+{
+  "id": "P06",
+  "name": "SEO·계측 복구 — 네이버·구글 등록",
+  "tier": "CRITICAL",
+  "status": "진행",
+  "impact": 9,
+  "urgency": 10,
+  "complexity": 4,
+  "dependency": 9,
+  "score": 8.9,
+  "gmvImpact": "",
+  "deployDate": "2026-12-23",
+  "desc": "12/16 네이버 서치어드바이저·애널리틱스 등록(시놀 공용 계정 필수, 김연재 발급·우종선 삽입), 구글 서치콘솔 권한, sitemap 제출, GA sign_up/purchase 계측 복구. 12/23 전후 색인·상위 검색어 확인.",
+  "rationale": "GSC 28일 5개 키워드 노출 1,512·클릭 49. GA sign_up/purchase 미기록이라 전환 판정 불가 — 계측 복구 최우선.",
+  "serviceTypes": [
+    "시놀 웹"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-16",
+      "end": "2026-12-16"
+    },
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "2026-12-16",
+      "end": "2026-12-18"
+    },
+    "back": {
+      "start": "2026-12-16",
+      "end": "2026-12-18"
+    },
+    "qa": {
+      "start": "2026-12-23",
+      "end": "2026-12-23"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "yj"
+    ],
+    "design": [],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "yj",
+      "dev"
+    ]
+  }
+}
 ]);
       // 항상 기본 데이터로 시작 (localStorage 오염 방지)
       state.projects = DEFAULT_PROJECTS;
@@ -18042,10 +17956,25 @@ function renderNotifList() {
       if (savedTeam) {
         try { const t = JSON.parse(savedTeam); if (t.length) { TEAM.length = 0; TEAM.push(...t); } } catch(e) {}
       }
+      // 실데이터 담당자 병합: 저장된 팀에 없어도 우선순위 담당자는 항상 표시
+      [['ceo','김민지','대표 · 주간회의 주관·최종 의사결정','#6366f1'],
+       ['yj','김연재','부사장 · 온라인 마케팅 총괄','#0d9488'],
+       ['misuk','김미숙','이사 · 오프라인 마케팅','#d97706'],
+       ['jungeun','이정은','인턴 · 퍼포먼스 마케팅','#65a30d'],
+       ['po','최지영','선임 매니저 · CRM·어드민 자동화','#ec4899'],
+       ['design','박희수','매니저 · 광고소재','#f472b6'],
+       ['dev','우종선','개발 리드 · 이슈·배포·릴리즈','#0891b2']].forEach(function(s) {
+        var m = TEAM.find(function(x) { return x.id === s[0]; });
+        if (!m) { TEAM.push({ id:s[0], name:s[1], role:s[2], color:s[3], email:'' }); }
+        else { m.name = s[1]; m.role = s[2]; }
+      });
       _ensurePermissionField();
 
       // 1단계: 즉시 데이터 로드 및 렌더 (Firebase 무관하게 화면 먼저 표시)
       initProjects();
+      // 이슈·통계 실데이터 로드 (Firebase 로그인 경로를 타지 않는 배포에서도 통계 표시)
+      try { loadIssues(); } catch(e) { console.warn('loadIssues fail', e); }
+      try { updateQaStatusBar(); } catch(e) {}
       // 초기 렌더링 (현재 활성 탭 기준)
       if (state.currentTab === 'schedule') renderGantt();
       else if (state.currentTab === 'projects') renderProjects();
@@ -18539,5 +18468,8 @@ function renderNotifList() {
       init();
     }
   </script>
+<!-- SINOR_V6_CONSISTENCY_BOARD -->
+<style>.yj-v6-card{background:#f7f5f0;border:1px solid #e5e0d5;border-left:3px solid #c9a84c;border-radius:10px;padding:18px 20px;margin:24px auto;max-width:960px;font-family:Pretendard,sans-serif;color:#0d1b2a}.yj-v6-card h2{font-size:19px;margin:0 0 8px}.yj-v6-card p{font-size:15px;line-height:1.7;margin:0}</style>
+<section class="yj-v6-card"><h2>스케쥴관리 정합성</h2><p>운영보드(예)는 우선순위 5개 업무 실데이터 프로젝트를 표시하며 노션·구글 시트 실시간 동기화 시크릿은 [확인 필요]입니다. 스냅샷 경로와 로그아웃 경로 정합성을 유지합니다.</p></section>
 </body>
 </html>
