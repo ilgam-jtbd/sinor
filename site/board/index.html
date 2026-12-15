@@ -3749,6 +3749,20 @@
     </div>
   </div>
 
+<script>
+    // sinor-kpi.pages.dev: 미들웨어 세션으로 보호되며 Firebase는 placeholder라
+    // 연결 중 오버레이를 즉시 숨기고 예시 데이터 배지를 표시한다.
+    if ((window.location.hostname || '') === 'sinor-kpi.pages.dev') {
+      var _ov = document.getElementById('loginOverlay');
+      if (_ov) { _ov.classList.add('hidden'); _ov.style.display = 'none'; }
+      document.addEventListener('DOMContentLoaded', function() {
+        var o = document.getElementById('loginOverlay');
+        if (o) { o.classList.add('hidden'); o.style.display = 'none'; }
+        var s = document.getElementById('syncStatus');
+        if (s) { s.textContent = '예시 데이터'; s.style.background = '#faf3dc'; s.style.color = '#7a5f14'; }
+      });
+    }
+  </script>
   <div class="container">
     <!-- Header -->
     <div class="header">
@@ -7521,6 +7535,12 @@
 
     // Firebase 초기화 (SDK는 head에서 정적 로딩됨)
     function _bootFirebase() {
+      // sinor-kpi.pages.dev에서는 Firebase placeholder 동기화를 시도하지 않음
+      if ((window.location.hostname || '') === 'sinor-kpi.pages.dev') {
+        _updateSync('예시 데이터', '#faf3dc', '#7a5f14');
+        hideLoginScreen();
+        return;
+      }
       if (typeof firebase === 'undefined') {
         console.error('Firebase SDK not loaded');
         _updateSync('로컬 모드', '#fef3c7', '#d97706');
