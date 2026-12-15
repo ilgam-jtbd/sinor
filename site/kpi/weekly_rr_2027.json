@@ -1,0 +1,39 @@
+{
+  "year": 2027,
+  "updated_at_utc": "2026-12-15T03:13:15.505136+00:00",
+  "meeting_cadence": {
+    "monday_sync": "매주 월요일 08:00 KST 정기 갱신",
+    "tuesday_pre_meeting_sync": "매주 화요일 08:30 KST 주간 미팅 직전 재갱신"
+  },
+  "rr_items": [
+    {
+      "area": "주간회의·총괄/R&R",
+      "owner": "김연재 부사장",
+      "due": "매주 월·화",
+      "deliverable": "주간회의 안건·결정사항, 담당/기한 확정",
+      "status": "진행중"
+    },
+    {
+      "area": "프로덕트·개발",
+      "owner": "우종선 개발 리드",
+      "due": "주간 스프린트",
+      "deliverable": "GA4 전환 태그·UTM 복구, /kpi/·/marketing/#plan 스냅샷 연동 유지",
+      "status": "진행중"
+    },
+    {
+      "area": "마케팅·그로스",
+      "owner": "[확인 필요]",
+      "due": "주간 단위",
+      "deliverable": "채널별 가입·전환 점검, 시트(01~04) 목표·실적 업데이트",
+      "status": "[확인 필요]"
+    },
+    {
+      "area": "시트·노션 동기화",
+      "owner": "[확인 필요]",
+      "due": "월 08:00 / 화 08:30 KST",
+      "deliverable": "GOOGLE_SHEET_ID_2027·NOTION_TOKEN 설정 후 실제 동기화 구현",
+      "status": "[확인 필요]"
+    }
+  ],
+  "note": "R&R 담당·상태는 확정 문서 대조 전 [확인 필요] 항목을 포함합니다. 노션/시트 동기화 후 이 파일이 갱신됩니다."
+}
