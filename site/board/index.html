@@ -7787,6 +7787,33 @@
         ];
         try { localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(_issues)); } catch(e) {}
       }
+      // 2026-12-15 주간회의 이슈 병합: 저장된 이슈가 있어도 누락분 추가
+      (function() {
+        var _d2 = function(off) { var d = new Date(); d.setDate(d.getDate() + off); d.setHours(12,0,0,0); return d.toISOString(); };
+        var _iss2 = function(id, title, severity, status, assignees, verifier, deadline, projectIds, note) {
+          return { id:id, title:title, type:'작업', severity:severity, priority:severity==='Block'?'P0':(severity==='Major'?'P1':'P2'),
+            status:status, environment:'운영', platforms:['Web'], platform:'Web', defectType:'',
+            projectIds:projectIds, projectId:projectIds[0]||'', serviceTypes:['시놀 웹'], serviceType:'시놀 웹',
+            buildCategory:'', assignees:assignees, assignee:assignees[0]||'', verifier:verifier,
+            references:[], relatedIssues:[], tcId:'', isRegression:'', deadline:deadline,
+            precondition:note||'', testSteps:'', expectedResult:'', actualResult:'', resolution:'',
+            reporter:'', attachments:[], comments:[], created:_d2(0), updated:_d2(0) };
+        };
+        var _weekly = [
+          _iss2('WM-01','시놀트립 2027 연간 일정·멤버십 페이지 이번 주 반영 (49,900원 1월 말까지, 2/1부터 99,000원)','Major','등록',['yj','dev'],'yj','2026-12-20',['P07'],'정확한 반영일 [확인 필요]'),
+          _iss2('WM-02','시놀 사주 완성·정확도 검증 (마케팅 준비 1주 남기고 완성)','Major','등록',['yj','dev'],'yj','',['P08','P04'],'오픈일·검증 기준 [확인 필요]'),
+          _iss2('WM-03','하나은행 모임통장 이벤트 1/20~3/31 준비 (모임 600~1,000개 목표, 난수 쿠폰 1,000개)','Major','등록',['yj','misuk'],'ceo','2027-01-20',['P09'],'쿠폰 발급 방식 [확인 필요]'),
+          _iss2('WM-04','시놀 아트 모임 1/7 런칭 준비','Minor','등록',['misuk'],'yj','2027-01-07',['P10'],'장소·모집 규모 [확인 필요]'),
+          _iss2('WM-05','시럽인연 단체미팅 1/8 세종대 준비물 12월 말 확정','Major','등록',['misuk','po'],'yj','2026-12-31',['P11'],'준비물 목록 [확인 필요]'),
+          _iss2('WM-06','UTM 관리 기능 LED 광고 게재 전 완성','Block','등록',['dev','yj'],'yj','2026-12-20',['P12','P02'],'LED 게재일 기준 마감 [확인 필요]'),
+          _iss2('WM-07','인쇄물 외주 여부 대표·이사 결정','Major','검토 중',['ceo','misuk'],'ceo','',['P13'],'결정 기한 [확인 필요]')
+        ];
+        var _added = false;
+        _weekly.forEach(function(w) {
+          if (!_issues.some(function(i) { return i && i.id === w.id; })) { _issues.push(w); _added = true; }
+        });
+        if (_added) { try { localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(_issues)); } catch(e) {} }
+      })();
       if (typeof updateQaStatusBar === 'function') updateQaStatusBar();
       // 2) Firebase 리스너 등록
       if (_fb.db) {
@@ -13507,6 +13534,416 @@ function renderDeployBundles() {
       "yj",
       "dev"
     ]
+  }
+},
+{
+  "id": "P07",
+  "name": "시놀트립 연간 일정·멤버십 페이지",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "2026-12-20",
+  "desc": "2026-12-15 주간회의: 2027년 연간 일정·멤버십 페이지를 이번 주 안에 반영. 멤버십 49,900원은 1월 말까지, 2월 1일부터 99,000원.",
+  "rationale": "주간회의 핵심 사항. 정확한 반영일 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-16"
+    },
+    "design": {
+      "start": "2026-12-16",
+      "end": "2026-12-18"
+    },
+    "front": {
+      "start": "2026-12-17",
+      "end": "2026-12-20"
+    },
+    "back": {
+      "start": "",
+      "end": ""
+    },
+    "qa": {
+      "start": "2026-12-19",
+      "end": "2026-12-20"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "yj",
+      "misuk"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [
+      "dev"
+    ],
+    "back": [],
+    "qa": [
+      "yj"
+    ]
+  }
+},
+{
+  "id": "P08",
+  "name": "시놀 사주 완성·정확도 검증",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "",
+  "desc": "2026-12-15 주간회의: 12월 말 오픈이 아니라 마케팅 준비 기간 1주일을 남기고 먼저 완성. 정확도 검증 선행.",
+  "rationale": "오픈일·검증 기준 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-18"
+    },
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "2026-12-16",
+      "end": "2026-12-24"
+    },
+    "back": {
+      "start": "2026-12-16",
+      "end": "2026-12-24"
+    },
+    "qa": {
+      "start": "2026-12-20",
+      "end": "2026-12-24"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "yj"
+    ],
+    "design": [],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "yj"
+    ]
+  }
+},
+{
+  "id": "P09",
+  "name": "하나은행 모임통장 이벤트",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "2027-01-20",
+  "desc": "2026-12-15 주간회의: 1월 20일~3월 31일, 모임 600~1,000개 개설 목표. 난수 쿠폰 1,000개 발급 필요.",
+  "rationale": "이벤트 총비용·쿠폰 발급 방식 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2027-01-09"
+    },
+    "design": {
+      "start": "2027-01-04",
+      "end": "2027-01-15"
+    },
+    "front": {
+      "start": "2027-01-11",
+      "end": "2027-01-19"
+    },
+    "back": {
+      "start": "2027-01-11",
+      "end": "2027-01-19"
+    },
+    "qa": {
+      "start": "2027-01-18",
+      "end": "2027-03-31"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "ceo",
+      "yj",
+      "misuk"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "yj",
+      "misuk"
+    ]
+  }
+},
+{
+  "id": "P10",
+  "name": "시놀 아트 모임 런칭",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "2027-01-07",
+  "desc": "2026-12-15 주간회의: 1월 7일 시놀 아트 모임 런칭.",
+  "rationale": "장소·모집 규모 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-31"
+    },
+    "design": {
+      "start": "2026-12-20",
+      "end": "2027-01-05"
+    },
+    "front": {
+      "start": "",
+      "end": ""
+    },
+    "back": {
+      "start": "",
+      "end": ""
+    },
+    "qa": {
+      "start": "2027-01-05",
+      "end": "2027-01-07"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "misuk",
+      "yj"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [],
+    "back": [],
+    "qa": [
+      "misuk"
+    ]
+  }
+},
+{
+  "id": "P11",
+  "name": "시럽인연 단체미팅 — 세종대",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "2027-01-08",
+  "desc": "2026-12-15 주간회의: 1월 8일 시럽인연 단체미팅(세종대), 준비물은 12월 말까지 확정.",
+  "rationale": "준비물 목록·참가 규모 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-31"
+    },
+    "design": {
+      "start": "2026-12-20",
+      "end": "2027-01-05"
+    },
+    "front": {
+      "start": "",
+      "end": ""
+    },
+    "back": {
+      "start": "",
+      "end": ""
+    },
+    "qa": {
+      "start": "2027-01-06",
+      "end": "2027-01-08"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "misuk",
+      "po"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [],
+    "back": [],
+    "qa": [
+      "po",
+      "misuk"
+    ]
+  }
+},
+{
+  "id": "P12",
+  "name": "UTM 관리 기능 — LED 광고 전 완성",
+  "tier": "CRITICAL",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "2026-12-20",
+  "desc": "2026-12-15 주간회의: UTM 관리 기능은 LED 광고 게재 전에 완성.",
+  "rationale": "LED 게재일 기준 마감 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-16"
+    },
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "2026-12-16",
+      "end": "2026-12-20"
+    },
+    "back": {
+      "start": "2026-12-16",
+      "end": "2026-12-20"
+    },
+    "qa": {
+      "start": "2026-12-19",
+      "end": "2026-12-20"
+    }
+  },
+  "assignments": {
+    "plan": [
+      "yj"
+    ],
+    "design": [],
+    "front": [
+      "dev"
+    ],
+    "back": [
+      "dev"
+    ],
+    "qa": [
+      "yj",
+      "dev"
+    ]
+  }
+},
+{
+  "id": "P13",
+  "name": "인쇄물 외주 여부 결정",
+  "tier": "TIER1",
+  "status": "진행",
+  "impact": 8,
+  "urgency": 8,
+  "complexity": 5,
+  "dependency": 6,
+  "score": 7.0,
+  "gmvImpact": "",
+  "deployDate": "",
+  "desc": "2026-12-15 주간회의: 디자인 업무는 기획·디자인 일정을 처음에 함께 정하기. 인쇄물 외주 여부는 대표·이사 결정 필요.",
+  "rationale": "결정 기한 [확인 필요].",
+  "serviceTypes": [
+    "시놀 웹",
+    "시놀 앱"
+  ],
+  "links": [],
+  "tasks": [],
+  "phases": {
+    "plan": {
+      "start": "2026-12-15",
+      "end": "2026-12-19"
+    },
+    "design": {
+      "start": "",
+      "end": ""
+    },
+    "front": {
+      "start": "",
+      "end": ""
+    },
+    "back": {
+      "start": "",
+      "end": ""
+    },
+    "qa": {
+      "start": "",
+      "end": ""
+    }
+  },
+  "assignments": {
+    "plan": [
+      "ceo",
+      "misuk",
+      "yj"
+    ],
+    "design": [
+      "design"
+    ],
+    "front": [],
+    "back": [],
+    "qa": []
   }
 }
 ]);
