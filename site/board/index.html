@@ -7820,6 +7820,17 @@
             _added = true;
           }
         });
+        // 담당 정정: 사주·UTM은 김연재 단독이 아니라 개발 리드와 공동 (저장된 데이터 포함)
+        ['WM-02','WM-06'].forEach(function(id) {
+          var it = _issues.find(function(i) { return i && i.id === id; });
+          if (it) {
+            if (!Array.isArray(it.assignees)) it.assignees = [];
+            if (it.assignees.indexOf('dev') === -1) it.assignees.unshift('dev');
+            it.assignee = it.assignees[0] || '';
+            it.verifier = 'dev';
+            _added = true;
+          }
+        });
         if (_added) { try { localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(_issues)); } catch(e) {} }
       })();
       if (typeof updateQaStatusBar === 'function') updateQaStatusBar();
@@ -13234,8 +13245,7 @@ function renderDeployBundles() {
     "front": [],
     "back": [],
     "qa": [
-      "ceo",
-      "yj"
+      "ceo"
     ]
   }
 },
@@ -13291,15 +13301,14 @@ function renderDeployBundles() {
       "design"
     ],
     "front": [
-      "jungeun",
-      "yj"
+      "jungeun"
     ],
     "back": [
       "misuk"
     ],
     "qa": [
       "yj",
-      "misuk"
+      "jungeun"
     ]
   }
 },
@@ -13379,7 +13388,7 @@ function renderDeployBundles() {
   "score": 6.7,
   "gmvImpact": "",
   "deployDate": "2026-12-31",
-  "desc": "시놀사주(만세력 사주·커플 궁합·업무 궁합·작명소) 12월말 오픈 예정, AI 안부 전화는 TIPS와 연계. 김연재 관리. 정확한 오픈일 [확인 필요].",
+  "desc": "시놀사주(만세력 사주·커플 궁합·업무 궁합·작명소) 12월말 오픈 예정, AI 안부 전화는 TIPS와 연계. 김연재는 온라인 유입·마케팅 관리, 개발·정확도 검증은 우종선 개발 리드와 공동. 정확한 오픈일 [확인 필요].",
   "rationale": "운세·사주 검색 수요가 만남·모임보다 큼(네이버 실측). 유입 후 가입 CTA 연결이 과제.",
   "serviceTypes": [
     "시놀 웹",
@@ -13411,6 +13420,7 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
+      "ceo",
       "yj"
     ],
     "design": [
@@ -13423,6 +13433,7 @@ function renderDeployBundles() {
       "dev"
     ],
     "qa": [
+      "dev",
       "yj"
     ]
   }
@@ -13481,8 +13492,7 @@ function renderDeployBundles() {
       "dev"
     ],
     "qa": [
-      "ceo",
-      "yj"
+      "ceo"
     ]
   }
 },
@@ -13529,7 +13539,8 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
-      "yj"
+      "yj",
+      "dev"
     ],
     "design": [],
     "front": [
@@ -13613,7 +13624,7 @@ function renderDeployBundles() {
   "score": 7.0,
   "gmvImpact": "",
   "deployDate": "",
-  "desc": "2026-12-15 주간회의: 12월 말 오픈이 아니라 마케팅 준비 기간 1주일을 남기고 먼저 완성. 정확도 검증 선행.",
+  "desc": "2026-12-15 주간회의: 12월 말 오픈이 아니라 마케팅 준비 기간 1주일을 남기고 먼저 완성. 정확도 검증 선행. 김연재는 온라인 마케팅 준비, 완성·검증은 우종선 개발 리드와 공동, 검증 담당 확정 [확인 필요].",
   "rationale": "오픈일·검증 기준 [확인 필요].",
   "serviceTypes": [
     "시놀 웹",
@@ -13645,7 +13656,8 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
-      "yj"
+      "yj",
+      "dev"
     ],
     "design": [],
     "front": [
@@ -13655,6 +13667,7 @@ function renderDeployBundles() {
       "dev"
     ],
     "qa": [
+      "dev",
       "yj"
     ]
   }
@@ -13846,7 +13859,7 @@ function renderDeployBundles() {
   "score": 7.0,
   "gmvImpact": "",
   "deployDate": "2026-12-20",
-  "desc": "2026-12-15 주간회의: UTM 관리 기능은 LED 광고 게재 전에 완성.",
+  "desc": "2026-12-15 주간회의: UTM 관리 기능은 LED 광고 게재 전에 완성. 구현은 우종선 개발 리드, 김연재는 온라인 계측 기준 협업.",
   "rationale": "LED 게재일 기준 마감 [확인 필요].",
   "serviceTypes": [
     "시놀 웹",
@@ -13878,6 +13891,7 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
+      "dev",
       "yj"
     ],
     "design": [],
@@ -13951,6 +13965,18 @@ function renderDeployBundles() {
 ]);
       // 항상 기본 데이터로 시작 (localStorage 오염 방지)
       state.projects = DEFAULT_PROJECTS;
+      // 담당 정정 마이그레이션: 저장된 프로젝트에도 역할 기준 담당을 병합·교체
+      try {
+        var _savedProj = JSON.parse(localStorage.getItem('sinor_projects') || '[]');
+        if (Array.isArray(_savedProj) && _savedProj.length) {
+          var _assignById = {};
+          DEFAULT_PROJECTS.forEach(function(p) { _assignById[p.id] = p.assignments; });
+          _savedProj.forEach(function(p) {
+            if (p && _assignById[p.id]) p.assignments = JSON.parse(JSON.stringify(_assignById[p.id]));
+          });
+          localStorage.setItem('sinor_projects', JSON.stringify(_savedProj));
+        }
+      } catch(e) {}
       console.log('프로젝트 로드 완료:', state.projects.length, '건');
     }
 
