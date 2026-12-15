@@ -1,1 +1,141 @@
-{"annual_revenue_target_krw":1060000000,"excluded_items":["결혼정보회사 프랜차이즈"],"first_meeting_success_target":0.95,"live_sync":{"notion_note":"[확인 필요] 노션 토큰(NOTION_TOKEN)과 데이터베이스/페이지 ID 확정 후 실제 동기화 구현 필요. 현재 sync 스크립트는 설정 여부만 점검합니다.","notion_ref":"1dd73630baf680fea1cdebfeb070b50f","rr_snapshot_path":"site/kpi/weekly_rr_2027.json","rr_snapshot_url":"/kpi/weekly_rr_2027.json","snapshot_path":"site/kpi/kpi_2027.json","snapshot_url":"/kpi/kpi_2027.json"},"north_star_metric":{"baseline_monthly":8,"name":"월간 유료 고객 수","target_monthly":18,"verification":"[확인 필요] 번들 v6 기준값. 확정 문서 대조 후 갱신"},"qr_7d_activity_kill_threshold":0.15,"retention_target":0.47,"routes":{"default_kpi":"/kpi/","marketing":"/marketing/","marketing_plan_anchor":"/marketing/#plan","weekly_meeting_rr_section":"/kpi/#weekly-rr"},"shared_drive":{"consolidate_legacy_and_final_plan":true,"folder_id":"1750ti5S_65iTqsMjRROdq6zIuzZyXha4","folder_url":"https://drive.google.com/drive/folders/1750ti5S_65iTqsMjRROdq6zIuzZyXha4","note":"기존 구글 시트는 복사본이 아닌 바로가기로 연결합니다. 바로가기 배치 여부는 [확인 필요].","shortcut_mode":"use_shortcut_to_existing_sheet_in_shared_folder"},"source_of_truth":{"excel_template":"시놀_2027_사업계획_주간대시보드_양식.xlsx","excel_template_note":"xlsx 바이너리는 GitHub 커넥터 push_files(UTF-8 텍스트 전용)로 올릴 수 없어 이 PR에서 제외했습니다. 공유 드라이브 통합 폴더에 배치하세요.","google_sheet_id":"[확인 필요] GOOGLE_SHEET_ID_2027 시크릿/변수 설정 필요","primary_sheet_mode":"always_updatable_sheet_first","sheets":{"executive":"01_Executive_Summary","monthly":"02_Monthly_Plan_2027","notion_ops":"04_Notion_Weekly_Ops","weekly":"03_Weekly_W1_W52"}},"targets_verification":"[확인 필요] 재결제율·첫 만남 성사율·QR 임계값은 번들 v6 기준값이며 확정 문서 대조가 필요합니다.","weekly_schedule_kst":{"monday_sync":"월요일 08:00 KST (일요일 23:00 UTC)","tuesday_pre_meeting_sync":"화요일 08:30 KST (월요일 23:30 UTC)"},"year":2027}
+{
+  "annual_revenue_target_krw": 1060000000,
+  "excluded_items": [
+    "결혼정보회사 프랜차이즈"
+  ],
+  "first_meeting_success_target": 0.95,
+  "live_sync": {
+    "notion_note": "[확인 필요] 노션 토큰(NOTION_TOKEN)과 데이터베이스/페이지 ID 확정 후 실제 동기화 구현 필요. 현재 sync 스크립트는 설정 여부만 점검합니다.",
+    "notion_ref": "1dd73630baf680fea1cdebfeb070b50f",
+    "rr_snapshot_path": "site/kpi/weekly_rr_2027.json",
+    "rr_snapshot_url": "/kpi/weekly_rr_2027.json",
+    "snapshot_path": "site/kpi/kpi_2027.json",
+    "snapshot_url": "/kpi/kpi_2027.json"
+  },
+  "north_star_metric": {
+    "baseline_monthly": 8,
+    "name": "월간 유료 고객 수",
+    "target_monthly": 18,
+    "verification": "[확인 필요] 번들 v6 기준값. 확정 문서 대조 후 갱신"
+  },
+  "qr_7d_activity_kill_threshold": 0.15,
+  "retention_target": 0.47,
+  "routes": {
+    "default_kpi": "/kpi/",
+    "marketing": "/marketing/",
+    "marketing_plan_anchor": "/marketing/#plan",
+    "weekly_meeting_rr_section": "/kpi/#weekly-rr",
+    "schedule_board": "/board/",
+    "seo_geo_aeo_aso": "/learn/"
+  },
+  "shared_drive": {
+    "consolidate_legacy_and_final_plan": true,
+    "folder_id": "1750ti5S_65iTqsMjRROdq6zIuzZyXha4",
+    "folder_url": "https://drive.google.com/drive/folders/1750ti5S_65iTqsMjRROdq6zIuzZyXha4",
+    "note": "기존 구글 시트는 복사본이 아닌 바로가기로 연결합니다. 바로가기 배치 여부는 [확인 필요].",
+    "shortcut_mode": "use_shortcut_to_existing_sheet_in_shared_folder"
+  },
+  "source_of_truth": {
+    "excel_template": "시놀_2027_사업계획_주간대시보드_양식.xlsx",
+    "excel_template_note": "xlsx 바이너리는 GitHub 커넥터 push_files(UTF-8 텍스트 전용)로 올릴 수 없어 이 PR에서 제외했습니다. 공유 드라이브 통합 폴더에 배치하세요.",
+    "google_sheet_id": "[확인 필요] GOOGLE_SHEET_ID_2027 시크릿/변수 설정 필요",
+    "primary_sheet_mode": "always_updatable_sheet_first",
+    "sheets": {
+      "executive": "01_Executive_Summary",
+      "monthly": "02_Monthly_Plan_2027",
+      "notion_ops": "04_Notion_Weekly_Ops",
+      "weekly": "03_Weekly_W1_W52"
+    }
+  },
+  "targets_verification": "[확인 필요] 재결제율·첫 만남 성사율·QR 임계값은 번들 v6 기준값이며 확정 문서 대조가 필요합니다.",
+  "weekly_schedule_kst": {
+    "monday_sync": "월요일 08:00 KST (일요일 23:00 UTC)",
+    "tuesday_pre_meeting_sync": "화요일 08:30 KST (월요일 23:30 UTC)"
+  },
+  "year": 2027,
+  "monthly_signups_target": 10000,
+  "genuine_members_target": 6000,
+  "genuine_members_definition": "[확인 필요]",
+  "marketing_monthly_krw": 5050000,
+  "marketing_monthly_status": "확정 (5,050,000원 · 2026-12-15)",
+  "design_system": {
+    "name": "YJ Kim Design System",
+    "colors": {
+      "navy": "#0d1b2a",
+      "cream": "#f7f5f0",
+      "gold": "#c9a84c",
+      "teal": "#2dd4bf"
+    },
+    "fonts": [
+      "DM Serif Display",
+      "DM Mono",
+      "Pretendard"
+    ],
+    "card_radius_px": 10,
+    "left_accent_border_px": 3,
+    "rules": [
+      "이모지 금지",
+      "보라 그라데이션 금지",
+      "과도한 그림자 금지",
+      "미확정 수치는 [확인 필요] 표기"
+    ],
+    "css_reference": "dashboard-2027/site-upgrade/yj-design-system.css (전역 셀렉터라 전 페이지 일괄 적용 시 기존 화면 파괴 위험 — 페이지별 최소 침습 적용)"
+  },
+  "menu_order": [
+    {
+      "label": "시놀 직원용",
+      "route": "/kpi/"
+    },
+    {
+      "label": "KPI 대시보드",
+      "route": "/kpi/"
+    },
+    {
+      "label": "통합 마케팅",
+      "route": "/marketing/"
+    },
+    {
+      "label": "2027 사업계획",
+      "route": "/plan/"
+    },
+    {
+      "label": "제품 브리프",
+      "route": "/brief/"
+    },
+    {
+      "label": "백오피스 목업",
+      "route": "/admin/"
+    },
+    {
+      "label": "스케쥴관리",
+      "route": "/board/"
+    },
+    {
+      "label": "SEO-GEO-AEO-ASO",
+      "route": "/learn/"
+    },
+    {
+      "label": "GA4 학습",
+      "route": "/ga4/"
+    },
+    {
+      "label": "v22 업그레이드 계획",
+      "route": "/v22/"
+    },
+    {
+      "label": "개발팀 가이드",
+      "route": "/devops/"
+    },
+    {
+      "label": "로그아웃",
+      "route": "/auth/logout"
+    }
+  ],
+  "scope_exclusions": [
+    "admin.senor.co.kr 및 /web 수정 금지(읽기 전용)",
+    "sinorCorporation GitHub 읽기 전용",
+    "admin.senor.co.kr/web/pages 키워드 재분석 제외",
+    "GA4 기반 키워드 재산정 제외"
+  ],
+  "bundle_v7_verification": "2026-12-15 검증: 번들 board/learn 전체 교체본은 기존 기능 파괴로 제외하고 최소 삽입 적용. 번들 build_weekly_kpi.py는 기존 스크립트(sinor-current-data.json 우선)보다 후퇴해 제외. 스냅샷 경로는 site/kpi/ 기준 유지(번들의 site/ 루트 경로는 오류)."
+}

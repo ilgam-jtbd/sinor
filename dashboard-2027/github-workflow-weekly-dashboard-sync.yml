@@ -1,0 +1,29 @@
+name: SINOR 2027 Weekly Dashboard & Snapshot Sync
+
+on:
+  schedule:
+    - cron: '0 23 * * 0'   # Monday 08:00 KST (UTC Sunday 23:00)
+    - cron: '30 23 * * 1'  # Tuesday 08:30 KST pre-meeting sync (UTC Monday 23:30)
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Sync stage (monday_1st, tuesday_2nd, manual)'
+        required: false
+        default: 'manual'
+
+jobs:
+  sync-snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl
+      - env:
+          SYNC_STAGE: ${{ github.event.inputs.stage || 'scheduled' }}
+          NOTION_API_TOKEN: ${{ secrets.NOTION_API_TOKEN }}
+          GOOGLE_SHEET_ID_2027: ${{ secrets.GOOGLE_SHEET_ID_2027 }}
+        run: |
+          cd dashboard-2027
+          bash scripts/run_weekly_refresh.sh "$SYNC_STAGE"
