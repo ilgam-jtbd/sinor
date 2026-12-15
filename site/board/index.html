@@ -7800,17 +7800,26 @@
             reporter:'', attachments:[], comments:[], created:_d2(0), updated:_d2(0) };
         };
         var _weekly = [
-          _iss2('WM-01','시놀트립 2027 연간 일정·멤버십 페이지 이번 주 반영 (49,900원 1월 말까지, 2/1부터 99,000원)','Major','등록',['yj','dev'],'yj','2026-12-20',['P07'],'정확한 반영일 [확인 필요]'),
+          _iss2('WM-01','시놀트립 2027 연간 일정·멤버십 페이지 이번 주 반영 (49,900원 1월 말까지, 2/1부터 99,000원)','Major','등록',['misuk','dev'],'misuk','2026-12-20',['P07'],'정확한 반영일 [확인 필요]'),
           _iss2('WM-02','시놀 사주 완성·정확도 검증 (마케팅 준비 1주 남기고 완성)','Major','등록',['yj','dev'],'yj','',['P08','P04'],'오픈일·검증 기준 [확인 필요]'),
-          _iss2('WM-03','하나은행 모임통장 이벤트 1/20~3/31 준비 (모임 600~1,000개 목표, 난수 쿠폰 1,000개)','Major','등록',['yj','misuk'],'ceo','2027-01-20',['P09'],'쿠폰 발급 방식 [확인 필요]'),
-          _iss2('WM-04','시놀 아트 모임 1/7 런칭 준비','Minor','등록',['misuk'],'yj','2027-01-07',['P10'],'장소·모집 규모 [확인 필요]'),
-          _iss2('WM-05','시럽인연 단체미팅 1/8 세종대 준비물 12월 말 확정','Major','등록',['misuk','po'],'yj','2026-12-31',['P11'],'준비물 목록 [확인 필요]'),
+          _iss2('WM-03','하나은행 모임통장 이벤트 1/20~3/31 준비 (모임 600~1,000개 목표, 난수 쿠폰 1,000개)','Major','등록',['misuk'],'ceo','2027-01-20',['P09'],'쿠폰 발급 방식 [확인 필요]'),
+          _iss2('WM-04','시놀 아트 모임 1/7 런칭 준비','Minor','등록',['misuk'],'misuk','2027-01-07',['P10'],'장소·모집 규모 [확인 필요]'),
+          _iss2('WM-05','시럽인연 단체미팅 1/8 세종대 준비물 12월 말 확정','Major','등록',['misuk','po'],'misuk','2026-12-31',['P11'],'준비물 목록 [확인 필요]'),
           _iss2('WM-06','UTM 관리 기능 LED 광고 게재 전 완성','Block','등록',['dev','yj'],'yj','2026-12-20',['P12','P02'],'LED 게재일 기준 마감 [확인 필요]'),
           _iss2('WM-07','인쇄물 외주 여부 대표·이사 결정','Major','검토 중',['ceo','misuk'],'ceo','',['P13'],'결정 기한 [확인 필요]')
         ];
         var _added = false;
         _weekly.forEach(function(w) {
           if (!_issues.some(function(i) { return i && i.id === w.id; })) { _issues.push(w); _added = true; }
+        });
+        // 김연재는 온라인 업무만: 오프라인 주간회의 이슈에서 제외 (저장된 데이터 포함)
+        ['WM-01','WM-03','WM-04','WM-05','WM-07'].forEach(function(id) {
+          var it = _issues.find(function(i) { return i && i.id === id; });
+          if (it) {
+            if (Array.isArray(it.assignees)) it.assignees = it.assignees.filter(function(a) { return a !== 'yj'; });
+            if (it.reporter === 'yj') it.reporter = 'misuk';
+            _added = true;
+          }
         });
         if (_added) { try { localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(_issues)); } catch(e) {} }
       })();
@@ -13580,7 +13589,6 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
-      "yj",
       "misuk"
     ],
     "design": [
@@ -13591,7 +13599,6 @@ function renderDeployBundles() {
     ],
     "back": [],
     "qa": [
-      "yj"
     ]
   }
 },
@@ -13698,7 +13705,6 @@ function renderDeployBundles() {
   "assignments": {
     "plan": [
       "ceo",
-      "yj",
       "misuk"
     ],
     "design": [
@@ -13711,7 +13717,6 @@ function renderDeployBundles() {
       "dev"
     ],
     "qa": [
-      "yj",
       "misuk"
     ]
   }
@@ -13760,8 +13765,7 @@ function renderDeployBundles() {
   },
   "assignments": {
     "plan": [
-      "misuk",
-      "yj"
+      "misuk"
     ],
     "design": [
       "design"
@@ -13935,8 +13939,7 @@ function renderDeployBundles() {
   "assignments": {
     "plan": [
       "ceo",
-      "misuk",
-      "yj"
+      "misuk"
     ],
     "design": [
       "design"
