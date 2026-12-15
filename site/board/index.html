@@ -5105,6 +5105,8 @@
       // 예시(데모) 배포는 로그인 없이 열람 — GitHub Pages 호스트는 자동 스킵
       var host = window.location.hostname || '';
       if (host.endsWith('github.io')) return true;
+      // sinor-kpi.pages.dev는 미들웨어 세션으로 이미 보호됨 — 보드 자체 Firebase 로그인 생략
+      if (host === 'sinor-kpi.pages.dev') return true;
       return url.startsWith('http://localhost') || url.startsWith('file://');
     }
 
@@ -17996,6 +17998,9 @@ function renderNotifList() {
       else if (state.currentTab === 'projects') renderProjects();
       else if (state.currentTab === 'overview') renderOverview();
       else if (state.currentTab === 'team') renderTeam();
+
+      // 미들웨어 세션으로 보호되는 배포에서는 로그인 오버레이를 즉시 숨김
+      if (_isLocalMode()) hideLoginScreen();
 
       // 2단계: Firebase 초기화 (SDK는 head에서 이미 로딩됨)
       _bootFirebase();
