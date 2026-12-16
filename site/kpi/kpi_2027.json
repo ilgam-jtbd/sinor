@@ -1,8 +1,8 @@
 {
   "year": 2027,
-  "updated_at_utc": "2026-12-15T03:13:15.505136+00:00",
+  "updated_at_utc": "2026-12-16T01:42:00Z",
   "source_note": "확정 수치는 site/kpi/sinor-current-data.json, 번들 목표는 dashboard-2027/config/targets_2027.json 기준",
-  "current_data_as_of": "2026-12-15 00:10 KST",
+  "current_data_as_of": "2026-12-16 KST",
   "annual_revenue_target_krw": 1060000000,
   "default_weekly_target_krw": 20384615,
   "monthly_signups_target": 10000,
