@@ -54,5 +54,24 @@
       "reviews": 220,
       "unanswered": 0
     }
+  },
+  "work_history_2026_12_18_19": {
+    "seo_meta_pages": 35,
+    "sitemaps": [
+      258,
+      34,
+      233
+    ],
+    "blog_done": 107,
+    "blog_total": 482,
+    "onelink": true,
+    "remaining": [
+      "silove GTM",
+      "iOS 적용",
+      "www 301",
+      "GTM-KHSZLVJ",
+      "Google Payments",
+      "Looker Studio 결정"
+    ]
   }
 }
